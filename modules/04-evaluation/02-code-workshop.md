@@ -14,6 +14,8 @@ Compare errors with different business consequences, including unnecessary revie
 
 [Company and supply-chain context](../../HARBOUR.md) · [Module 4 business situation](../../reference/harbour-learning-journey.md#module-4)
 
+Write the expected routes on one line and the predictions on another. First mark equal and unequal entries. Then read the loss rule to see how it assigns a cost to each type of mismatch.
+
 ## Practical activity: Compare identical accuracy with different consequences.
 
 
@@ -30,6 +32,8 @@ assert a["accuracy"] == b["accuracy"]
 assert a["illustrative_loss"] > b["illustrative_loss"]
 ```
 
+Both runs of `score` use the same two correct labels. The first candidate clears everyone and the second sends everyone to review. Each gets one case right. Trace the wrong case in each run. The helper assigns an unsafe clearance a loss of 20 and an unnecessary review a loss of one by default. Change that assumption to one for both and reconsider the choice.
+
 ### Complete the exercise
 
 **Worked answer.** a has the larger loss because it clears a case requiring review. The penalty remains an explicit assumption.
@@ -40,6 +44,16 @@ The notebook has a cell for checking an independent answer. For the business dec
 The [further learning guide](../../reference/further-learning.md) offers optional alternative explanations. The full shared implementation is included in the checkout; no source course is needed to run this lesson.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Set missed-review and unnecessary-review penalties equal for two systems with the same number of errors. Predict what happens and explain who should choose the penalties.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+They tie if all errors receive the same penalty. The process owner and receiving teams should agree the actual relative costs and record the assumptions.
 
 ## What to remember
 

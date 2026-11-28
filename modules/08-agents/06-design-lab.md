@@ -89,6 +89,8 @@ design = {"contribution":"investigation draft","acceptance_owner":"investigator"
 print(design)
 ```
 
+Trace a disputed claim through the four named roles in the design record. The investigator can reject a draft and ask for evidence, the record owner can correct the source, and the manager can decide a remedy. Printing the dictionary records a proposed division of work. What observable handoff would show that someone had accepted it in practice?
+
 ### Use the live model
 
 After [API setup](../../reference/live-model-guide.md), live mode sends an actual request with the exercise’s fictional data. With live mode off, this block reports that it skipped the request. When a result is returned, read its status and any facts separately from the wording.
@@ -112,6 +114,16 @@ A failed or incomplete result must remain visible. The [live-model guide](../../
 The notebook has a cell for checking an independent answer. For the business decision, also identify who receives the work, how they decide whether to accept it and what they do if it needs correction.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Prepare an operating response to a case waiting for the carrier beyond the agreed interval.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Record the missing evidence and last contact, leave a named case owner, escalate through the carrier contact route and tell the customer when to expect a confirmed update.
 
 ## What to remember
 

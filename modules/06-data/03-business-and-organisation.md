@@ -93,6 +93,8 @@ print(annotation)
 assert len(annotation["specialists"]) == 2
 ```
 
+The intake owner is a single value while the specialists are a list. `len` counts entries in that list. A message about damaged goods and an invoice can need two specialists while still having one first accountable recipient. Trace which of these fields a training example should use if the job is initial routing.
+
 ### Complete the exercise
 
 **Worked answer.** Two. That does not require two competing accountable owners for the first response.
@@ -118,6 +120,16 @@ Other arrangements can be defensible. Check that the proposal names who accepts 
 ## Research extension: examine the wider arrangement
 
 [Infrastructure and standards](../../reference/research/07-infrastructure-and-standards.md#classification-changes-what-an-organisation-can-see). A classifier can match labels while routing work badly. Examine the category scheme, cross-functional cases and ownership of the residual category.
+
+## Apply it to a new case
+
+Create two plausible labels for a damaged shipment and identify the operational rule needed to resolve the difference.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Warehouse might supply condition evidence and customer service might own the claim. Define whether the target identifies the next contributor or final owner before labelling.
 
 ## What to remember
 

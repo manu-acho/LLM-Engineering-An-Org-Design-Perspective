@@ -14,6 +14,8 @@ Inspect actual response status, model identity, usage and elapsed time.
 
 [Company and supply-chain context](../../HARBOUR.md) · [Module 16 business situation](../../reference/harbour-learning-journey.md#module-16)
 
+Find the input and output counts in the provider record. Keep them separate from elapsed time and estimated cost. If a usage value is missing, preserve that fact.
+
 ## Practical activity: Measure actual provider usage for a live contribution.
 
 
@@ -36,6 +38,8 @@ Are token counts supplied by the provider the same as a complete service cost?
 ```python
 print("The live cell records the returned model, response ID, status, tokens and duration.")
 ```
+
+The offline line describes the information a future request could record. Once the live request returns, separate `answer.text` from the run record. The text is what an adviser might read. The model identifier, status, token counts and duration help an engineer investigate what happened. If the call was skipped there is no measured duration or usage for it.
 
 ### Use the live model
 
@@ -63,6 +67,22 @@ The notebook has a cell for checking an independent answer. For the business dec
 The [further learning guide](../../reference/further-learning.md) offers optional alternative explanations. The full shared implementation is included in the checkout; no source course is needed to run this lesson.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Estimate the price of 1,000 input and 200 output tokens at 1 and 4 units per million respectively. Give a sentence to explain the scope.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+The estimate is 0.0018 units under those rates. It covers the assumed model usage and leaves review, storage and failed-case handling to be counted separately.
+
+```python
+from ai_orgdesign.labs.m16 import estimate_cost
+
+assert abs(estimate_cost(1000, 200, 1, 4) - 0.0018) < 1e-12
+```
 
 ## What to remember
 

@@ -92,6 +92,8 @@ with TemporaryDirectory() as directory:
         raise AssertionError("Old owner finished reclaimed work")
 ```
 
+Trace the job labelled “job”. The first worker claims it at time zero for ten seconds. A second attempt can claim it after eleven seconds. If the first worker then reports completion, the store must compare its attempt identifier with the current one. Otherwise a slow worker could overwrite the result from the worker now responsible.
+
 ### Complete the exercise
 
 **Worked answer.** attempt-b owns it in this local exercise. External effects need their own identity and reconciliation arrangements.
@@ -99,6 +101,16 @@ with TemporaryDirectory() as directory:
 The notebook has a cell for checking an independent answer. For the business decision, also identify who receives the work, how they decide whether to accept it and what they do if it needs correction.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+A send operation times out and the case has no final outcome. Describe what to inspect before restarting work.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Find the command identity and check the receiving system for a receipt. If the effect remains unknown, route it for reconciliation. Decide whether retry is safe only after that check.
 
 ## What to remember
 

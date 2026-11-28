@@ -14,6 +14,8 @@ Inspect trusted regional scope and permitted case reads.
 
 [Company and supply-chain context](../../HARBOUR.md) · [Module 18 business situation](../../reference/harbour-learning-journey.md#module-18)
 
+Follow case identity and caller region into context preparation. The scope check must run before protected text is gathered. Compare the allowed case with the denied case.
+
 ## Practical activity: Deny a wrong-region case before preparing a prompt.
 
 
@@ -31,6 +33,8 @@ else:
     raise AssertionError("Scope failed")
 ```
 
+Follow H-18 and north into `get_case`. The scope check refuses the read, so no returned record can be added to a prompt along this path. The `else` block makes an unexpected successful read a failed test. What should an operator log to diagnose the denial while keeping the other region's record private?
+
 ### Complete the exercise
 
 **Worked answer.** No. Authentication and resource-specific authorisation are different checks.
@@ -41,6 +45,28 @@ The notebook has a cell for checking an independent answer. For the business dec
 The [further learning guide](../../reference/further-learning.md) offers optional alternative explanations. The full shared implementation is included in the checkout; no source course is needed to run this lesson.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Write tests for a valid north lookup and a north caller attempting to read a south case. State what the second test must prove.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+The first gets the permitted evidence. The second is denied before assembling any prompt with the protected data.
+
+```python
+from ai_orgdesign.labs.m18 import context
+
+assert context("H-17", "north")["case"]
+try:
+    context("H-18", "north")
+except PermissionError:
+    pass
+else:
+    raise AssertionError("Protected context should not be assembled")
+```
 
 ## What to remember
 

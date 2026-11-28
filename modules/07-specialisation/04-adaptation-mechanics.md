@@ -66,6 +66,8 @@ print("Answer-only loss:", loss)
 assert abs(loss + math.log(0.8)) < 1e-12
 ```
 
+Multiply each word's loss by the corresponding entry in `mask`. With 0, 0 and 1, only the third word contributes. Dividing by the sum of the mask divides by one here. Predict the denominator if the second word is included too. Choosing the mask decides which part of a worked response the model is trained to reproduce.
+
 ### Complete the exercise
 
 **Worked answer.** One. A loss mask selects grading positions; it is different from the attention mask controlling which positions participate in relevant model operations.
@@ -89,6 +91,16 @@ assert masked_mean([10.,2.],[1,1]) == 6.
 ```
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Move a completion boundary one position later in a simple mask. Predict how many scored positions are lost and why a process owner should care.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+One position is excluded. If it carries part of the intended answer, the objective stops grading that part. Confirm the boundary against examples of the desired output.
 
 ## What to remember
 

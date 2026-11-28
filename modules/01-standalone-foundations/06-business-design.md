@@ -80,6 +80,20 @@ Customer service records the report; warehouse and transport contacts examine th
 
 Other arrangements can be defensible. Check that the proposal names who accepts the work, preserves unavailable evidence and distinguishes technical execution from a business outcome.
 
+## Apply it to a new case
+
+Sketch a new draft-to-investigator handoff for a day when the carrier cannot answer until tomorrow. Specify what the investigator receives and what customer service can promise.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Pass the brief with source labels, mark the carrier record outstanding, name the investigation owner and set a time for the next update. Customer service can promise an update, while any remedy depends on further evidence and review.
+
+### Follow the values in the notebook
+
+Each entry in `manual_minutes` represents one observed time in the fictional exercise. Add the four entries and divide by four to check what `mean` does. Repeat for the assisted times. Ask what the stopwatch covered. If it stopped before the investigator checked the brief, you would need a second measurement to judge the effect on the whole case.
+
 ## What to remember
 
 An adviser needs contributions from the warehouse, carrier and other roles. Splitting the work creates a need to reconnect those contributions around the case.

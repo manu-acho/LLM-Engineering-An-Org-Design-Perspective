@@ -76,6 +76,8 @@ else:
     raise AssertionError("Unsupported contribution accepted")
 ```
 
+The candidate result uses the correct case ID but gives “invented” as its source. The validator receives the case and its allowed source IDs alongside the candidate. Track the invented value to the exception. If you repaired only the spelling of a field name, the evidence problem would still remain.
+
 ### Complete the exercise
 
 **Worked answer.** No. This second check rejects unsupported source membership; it still cannot prove every sentence follows from an allowed source.
@@ -83,6 +85,16 @@ else:
 The notebook has a cell for checking an independent answer. For the business decision, also identify who receives the work, how they decide whether to accept it and what they do if it needs correction.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Sketch three trace entries for a contribution that arrived and passed a format check but failed an evidence check.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+The events are contribution returned, format accepted, and evidence refused with reason and case identifier. Nothing in this sequence records acceptance of the work.
 
 ## What to remember
 

@@ -64,6 +64,8 @@ print([p["id"] for p in context])
 assert "P-old" not in [p["id"] for p in context]
 ```
 
+Read the filter aloud for each policy. Keep it only if its region is north and its active flag is true. The second list expression then extracts IDs. Both tests matter. A retired local policy and a current south policy fail for different reasons even if their wording matches the query perfectly.
+
 ### Complete the exercise
 
 **Worked answer.** No. Its retired status excludes it from current context.
@@ -71,6 +73,16 @@ assert "P-old" not in [p["id"] for p in context]
 The notebook has a cell for checking an independent answer. For the business decision, also identify who receives the work, how they decide whether to accept it and what they do if it needs correction.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Describe the model input for a relevant but retired policy and an instruction embedded in the customer report.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Exclude the retired policy. If authorised, preserve the customer's text as evidence while the application enforces its tool and permission rules separately.
 
 ## What to remember
 

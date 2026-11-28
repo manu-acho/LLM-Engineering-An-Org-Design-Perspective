@@ -14,6 +14,8 @@ Inspect authentication, scoped reads and versioned simulated decisions.
 
 [Company and supply-chain context](../../HARBOUR.md) · [Module 19 business situation](../../reference/harbour-learning-journey.md#module-19)
 
+Read the request path and the status code together. A 401 means that this request did not establish identity. The allowed read returns a record only after the service checks the caller.
+
 ## Practical activity: Authenticate a local request before reading case state.
 
 
@@ -36,6 +38,8 @@ with TemporaryDirectory() as directory:
         print(response.json())
 ```
 
+Follow the token through the example. The application is created with a mapping from a fictional token to an identity, role and region. The test client can first omit that token and then include it in a header. Compare the statuses on the same case path. This isolates authentication from changes to the case or the request target.
+
 ### Complete the exercise
 
 **Worked answer.** 401. The token in this cell is an explicit fictional fixture, not a credential for a real service.
@@ -46,6 +50,24 @@ The notebook has a cell for checking an independent answer. For the business dec
 The [further learning guide](../../reference/further-learning.md) offers optional alternative explanations. The full shared implementation is included in the checkout; no source course is needed to run this lesson.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Send or trace two local reads, with and without a valid teaching credential. Compare the responses without printing the credential.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+An allowed read succeeds. The unauthenticated one returns 401 and does not disclose case evidence.
+
+```python
+from ai_orgdesign.labs.m19 import demo
+
+local_result = demo()
+assert local_result["unauthenticated"] == 401
+assert local_result["authorised"] == 200
+```
 
 ## What to remember
 

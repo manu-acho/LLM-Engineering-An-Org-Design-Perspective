@@ -93,6 +93,8 @@ else:
     print("Run the preceding download-and-training exercise to obtain an actual adaptation record.")
 ```
 
+The baseline produces predictions immediately from the supplied examples. The adapter comparison also needs a saved experiment file. Follow the `path.exists()` branch before interpreting the output. If the file is absent, you have a baseline result and an unmeasured alternative. Record that difference in the evaluation.
+
 ### Complete the exercise
 
 **Worked answer.** No. It demonstrates the experiment mechanics on the declared tiny invented split.
@@ -100,6 +102,16 @@ else:
 The notebook has a cell for checking an independent answer. For the business decision, also identify who receives the work, how they decide whether to accept it and what they do if it needs correction.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+You can get the same four test answers with prompting or an adapter. Write what you need to decide between them.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Broaden the held-out comparison, include difficult cases, and compare latency, maintenance, review and ownership. Prefer the option whose observed benefit supports its operating cost.
 
 ## What to remember
 

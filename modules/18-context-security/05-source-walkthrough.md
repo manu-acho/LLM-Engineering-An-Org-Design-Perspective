@@ -14,6 +14,8 @@ Trace policy selection, validation and failure handling through the actual imple
 
 [Company and supply-chain context](../../HARBOUR.md) · [Module 18 business situation](../../reference/harbour-learning-journey.md#module-18)
 
+Read the case version and policy version separately. Hold the case version fixed while sending an old policy version to see which check refuses the decision.
+
 ## Practical activity: Reject a decision made against an obsolete policy version.
 
 
@@ -34,6 +36,8 @@ with TemporaryDirectory() as directory:
     else:
         raise AssertionError("Stale policy accepted")
 ```
+
+The decision request names a case version and a policy version. Trace the old policy version into the error branch and inspect the case afterwards. Refusal should leave its state unchanged. An engineer diagnosing this response should establish which policy the reviewer saw before allowing a fresh decision.
 
 ### Complete the exercise
 
@@ -59,6 +63,38 @@ assert current(1,2) is False
 The [further learning guide](../../reference/further-learning.md) offers optional alternative explanations. The full shared implementation is included in the checkout; no source course is needed to run this lesson.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Test a decision that has a current case revision but an old policy version. State the expected outcome and who resolves the transition.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+The service refuses the outdated basis. The policy owner decides transition rules, and the authorised reviewer acts under current rules.
+
+```python
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from ai_orgdesign.business import CaseStore
+
+with TemporaryDirectory() as folder:
+    store = CaseStore(Path(folder) / "old-policy.db")
+    store.seed()
+    before = store.read("H-17", "north")
+    try:
+        store.decide(
+            "H-17", "north", "reviewer", "manager", before["version"],
+            "return", "policy-test", policy_version=before["policy_version"] - 1,
+        )
+    except ValueError as error:
+        assert "Policy changed" in str(error)
+    else:
+        raise AssertionError("An old policy must be refused")
+    assert store.read("H-17", "north") == before
+```
 
 ## What to remember
 

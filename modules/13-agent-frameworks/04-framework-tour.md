@@ -68,6 +68,8 @@ from ai_orgdesign.investigation import Brief
 print("Shared output fields:",list(Brief.model_fields))
 ```
 
+The offline cell lists the fields of the shared brief. Use it as a checklist. When a framework returns a result, inspect where its case identity, quantities and uncertainty came from. Producing a field of the right type is the first check. Its value still needs to agree with the case.
+
 ### Use the live model
 
 After [API setup](../../reference/live-model-guide.md), live mode sends an actual request with the exercise’s fictional data. With live mode off, this block reports that it skipped the request. When a result is returned, read its status and any facts separately from the wording.
@@ -91,6 +93,16 @@ A failed or incomplete result must remain visible. The [live-model guide](../../
 The notebook has a cell for checking an independent answer. For the business decision, also identify who receives the work, how they decide whether to accept it and what they do if it needs correction.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Define a failure comparison for the same input in two runtimes, using a missing source.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Both should expose the missing source and leave the case unresolved. Compare visible stop status and who receives the failure, even if the error details differ.
 
 ## What to remember
 

@@ -93,6 +93,8 @@ print(normalise({"state":"pending"}))
 assert normalise({"state":"pending"})["value"] is None
 ```
 
+The small normalising function checks the incoming state against two allowed values before constructing its output. For a pending message without a value, `.get` returns `None`. An unknown state takes the error branch instead. Try tracing “pending” and a misspelled state. Which one should a receiving team treat as a valid wait?
+
 ### Complete the exercise
 
 **Worked answer.** None preserves absence. It should not become an invented success or a zero-valued result.
@@ -114,6 +116,16 @@ assert adapt_pending({"state":"complete","value":0})["value"] == 0
 ```
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+An adapter turns a missing count into zero and accepts an expired worker's reply. Write one check for each defect.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Check that absence survives translation, and validate the current lease or claim before accepting output. Either failure should block the affected contribution.
 
 ## What to remember
 

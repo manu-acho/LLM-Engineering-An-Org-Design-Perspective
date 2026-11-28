@@ -14,6 +14,8 @@ Trace proposal, promotion and rollback without treating a candidate as already i
 
 [Company and supply-chain context](../../HARBOUR.md) · [Module 20 business situation](../../reference/harbour-learning-journey.md#module-20)
 
+Follow the active version before and after rollback. Check that the prior configuration becomes active while the history remains available to investigate affected cases.
+
 ## Practical activity: Keep a rollback target without rewriting immutable versions.
 
 
@@ -33,6 +35,8 @@ with TemporaryDirectory() as directory:
     print("Rollback target selected:",registry.rollback(human_approved=True))
 ```
 
+Track the registry's current version before a candidate is selected and after rollback. Compare this saved state with the evaluation report supplied to the decision. The report describes the reasons for change, while the registry determines which version will be selected next. Restoring the selection still leaves earlier customer work to review.
+
 ### Complete the exercise
 
 **Worked answer.** No. It changes the selected configuration; external consequences require reconciliation.
@@ -43,6 +47,16 @@ The notebook has a cell for checking an independent answer. For the business dec
 The [further learning guide](../../reference/further-learning.md) offers optional alternative explanations. The full shared implementation is included in the checkout; no source course is needed to run this lesson.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+After restoring the previous configuration, identify an action that recovery must still handle.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Check whether customers received an unsupported update during the faulty release. Assign the case owner to verify and correct those messages as needed.
 
 ## What to remember
 

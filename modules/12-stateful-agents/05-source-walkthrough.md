@@ -14,6 +14,8 @@ Reopen saved state from another process and distinguish graph state from the bus
 
 [Company and supply-chain context](../../HARBOUR.md) · [Module 12 business situation](../../reference/harbour-learning-journey.md#module-12)
 
+A new process opens the same checkpoint path. Check whether it can read the saved draft without calling the model again. Any decision still needs current case and policy checks.
+
 ## Practical activity: Reopen an actual graph checkpoint from a separate process.
 
 
@@ -40,6 +42,8 @@ review_path=ROOT/"outputs"/("restart-"+uuid4().hex+".db")
 review_path.parent.mkdir(exist_ok=True)
 print("The live cell prepares state, then a child Python process reads it without an API call.")
 ```
+
+The unique database path gives the two processes a meeting point. The first prepares the state. The child process in the live branch has a fresh Python memory space and must recover the state from storage. This is a stronger check than reading the same variable twice. Track the path across the process boundary.
 
 ### Use the live model
 
@@ -69,6 +73,16 @@ The notebook has a cell for checking an independent answer. For the business dec
 The [further learning guide](../../reference/further-learning.md) offers optional alternative explanations. The full shared implementation is included in the checkout; no source course is needed to run this lesson.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+The checkpoint refers to policy version two, while the current case requires version three. Predict the safe outcome.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Keep the original draft and identify the version change. Refuse a decision on the older basis and route the case for a new review under the current policy.
 
 ## What to remember
 

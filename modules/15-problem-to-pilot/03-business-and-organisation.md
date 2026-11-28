@@ -54,6 +54,8 @@ alternatives=[{"name":"record view","changes":"source access"},{"name":"intake o
 print(alternatives)
 ```
 
+Read the three options as interventions in different parts of the same process. The first changes who can see records, the second changes ownership and the third helps prepare text. Printing the alternatives measures none of them. Choose one observable delay and explain how two of these interventions could be compared for that delay.
+
 ### Complete the exercise
 
 **Worked answer.** intake owner addresses that mechanism. A model upgrade may leave it unchanged.
@@ -79,6 +81,16 @@ Other arrangements can be defensible. Check that the proposal names who accepts 
 ## Research extension: examine the wider arrangement
 
 [Process architecture](../../reference/research/09-process-architecture.md#worked-design-extend-the-boundary-of-success). Define the pilot boundary before selecting measures. Evidence readiness, remedy authorisation and completed resolution are distinct outcomes.
+
+## Apply it to a new case
+
+Draft three discovery questions for a role-play with Harbour's adviser, warehouse contact and manager.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Ask the adviser to show the last case that waited, the warehouse contact what is needed to accept it, and the manager what evidence can support a remedy. Use their answers to compare ownership and drafting interventions.
 
 ## What to remember
 

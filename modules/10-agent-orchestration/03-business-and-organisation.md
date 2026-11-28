@@ -87,6 +87,8 @@ print(handoff)
 assert handoff["accepted_by"] is None
 ```
 
+The message has reached its destination, the acceptance field is empty, and operations remains the case owner. Trace those three fields as if a warehouse specialist went off shift before reading the message. Which value could a transport log update, and which would require acknowledgement from the person receiving the work?
+
 ### Complete the exercise
 
 **Worked answer.** No. Delivery and accepted ownership are separate events.
@@ -112,6 +114,16 @@ Other arrangements can be defensible. Check that the proposal names who accepts 
 ## Research extension: examine the wider arrangement
 
 [Process architecture](../../reference/research/09-process-architecture.md#process-model-workflow-and-performed-work). The orchestration graph represents selected implementation steps. State which customer activities and responsibilities remain outside that graph.
+
+## Apply it to a new case
+
+An operations team receives a valid referral but lacks labour to accept it today. Who owns the case while it waits?
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Keep existing ownership until acceptance. Record the pending state and invoke the agreed escalation or alternate recipient if the transfer is overdue.
 
 ## What to remember
 

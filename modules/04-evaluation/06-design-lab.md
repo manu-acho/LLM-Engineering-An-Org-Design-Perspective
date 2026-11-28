@@ -72,6 +72,8 @@ print(decision)
 assert not decision["business_outcome_observed"]
 ```
 
+Read each field of the release record as an answer to a different question. Three cases were checked, the business outcome flag is false, and the recorded scope is learning. The assertion checks the flag that the author supplied. It performs no measurement. Name one observation from real review work you would want before changing the release scope.
+
 ### Complete the exercise
 
 **Worked answer.** No. An outcome comparison needs observations of the complete work, including failures and review effort.
@@ -79,6 +81,16 @@ assert not decision["business_outcome_observed"]
 The notebook has a cell for checking an independent answer. For the business decision, also identify who receives the work, how they decide whether to accept it and what they do if it needs correction.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Draft time improves during a period when the team also adds a reviewer. Write two plausible explanations and one way to distinguish them.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+The assistant may reduce preparation. Added review capacity may reduce delay. Compare preparation and queue times separately on similar cases and account for the staffing change.
 
 ## What to remember
 

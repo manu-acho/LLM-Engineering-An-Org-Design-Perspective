@@ -16,6 +16,8 @@ A brief crosses from customer-facing intake to investigation. Its usefulness dep
 
 [Company and supply-chain context](../../HARBOUR.md) · [Module 1 business situation](../../reference/harbour-learning-journey.md#module-1)
 
+Start with CASE, the dictionary holding the three records. Follow customer-17 from its quantity and source identifier to the brief's facts and finally into the request text. The request is data the program has prepared. The separate live cell is where a provider may receive it.
+
 ## Follow one case through ordinary code
 
 Run:
@@ -136,6 +138,29 @@ assert other_line == {"status": "clarify", "field": "line", "difference": None}
 print(other_line)
 
 ```
+
+## Apply it to a new case
+
+Copy the case and change the customer report to eleven. Predict what changes in the prepared brief and what should stay unresolved. Then inspect the result.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+The order-to-report difference becomes one box. The source is still the customer report. Actual receipt and cause remain unresolved. If either record uses a different item or unit, clarify that before comparing.
+
+```python
+from copy import deepcopy
+
+changed_case = deepcopy(lab.CASE)
+changed_case["customer_report"]["quantity"] = 11
+brief = lab.build_brief(changed_case)
+print(brief)
+```
+
+### Follow the values in the notebook
+
+Follow one field through both versions of the case. `copy.deepcopy` creates a second set of nested records so a change in the experiment stays there. The brackets in `invalid["customer_report"]["quantity"]` first select the report, then its count. When the code puts −1 there, validation interrupts the calculation. Find the line that catches the error. If the notebook still prints an earlier brief, check which copy produced it.
 
 ## What to remember
 

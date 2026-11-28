@@ -14,6 +14,8 @@ Trace queue recovery and retry identity rather than assuming an external action 
 
 [Company and supply-chain context](../../HARBOUR.md) · [Module 17 business situation](../../reference/harbour-learning-journey.md#module-17)
 
+Follow the time at which the first claim expires, then the owner after a second claim. The test tries to finish using the earlier owner, whose claim is no longer valid.
+
 ## Practical activity: Reclaim a lease while refusing the former owner's completion.
 
 
@@ -35,6 +37,8 @@ with TemporaryDirectory() as directory:
 print("Completed jobs are not reclaimed")
 ```
 
+Trace the same job across the timed claims. Only the first worker holds the claim at the start. A second worker must wait until the first claim expires. After a new worker takes over, accepting a late completion from the first would assign two workers the same authority. Inspect both the attempt ID and the time.
+
 ### Complete the exercise
 
 **Worked answer.** No. Expiration allows recovery of running work, not repetition of completed work.
@@ -45,6 +49,36 @@ The notebook has a cell for checking an independent answer. For the business dec
 The [further learning guide](../../reference/further-learning.md) offers optional alternative explanations. The full shared implementation is included in the checkout; no source course is needed to run this lesson.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Predict what happens when the old worker returns after a new owner has reclaimed the job. State what the incident record should contain.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Refuse the stale completion and retain the current owner and claim times. Investigate whether the old worker made an external change before retrying.
+
+```python
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from ai_orgdesign.business import CaseStore
+
+with TemporaryDirectory() as folder:
+    store = CaseStore(Path(folder) / "late-worker.db")
+    store.enqueue("job")
+    assert store.claim("job", "first", now=0)
+    assert store.claim("job", "second", now=11)
+    try:
+        store.finish("job", "first", now=12)
+    except ValueError as error:
+        assert "Lease" in str(error)
+    else:
+        raise AssertionError("The previous owner must be refused")
+    store.finish("job", "second", now=12)
+```
 
 ## What to remember
 

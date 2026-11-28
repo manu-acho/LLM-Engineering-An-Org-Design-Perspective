@@ -109,6 +109,8 @@ print(history)
 print(state)
 ```
 
+Watch the two objects separately. `history.append(...)` adds a message at the end of a list, preserving the first question. The statement assigning `state` stored H-17 under a named field. Appending the word “it” changes the conversation but leaves that field alone. If the adviser switches cases, which value would the application need to update explicitly?
+
 ### Use the live model
 
 After [API setup](../../reference/live-model-guide.md), live mode sends an actual request with the exercise’s fictional data. With live mode off, this block reports that it skipped the request. When a result is returned, read its status and any facts separately from the wording.
@@ -131,6 +133,16 @@ A failed or incomplete result must remain visible. The [live-model guide](../../
 The notebook has a cell for checking an independent answer. For the business decision, also identify who receives the work, how they decide whether to accept it and what they do if it needs correction.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Change the selected case after a follow-up says “What about the other delivery?” Explain what the application can keep and what it should clarify.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Keep the earlier turns and the current selection as separate information. If the message does not identify a unique case, ask which delivery the adviser intends before using case evidence.
 
 ## What to remember
 

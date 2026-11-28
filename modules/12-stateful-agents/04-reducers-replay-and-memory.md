@@ -78,6 +78,8 @@ print("Replace:",replace,"Append:",append)
 assert len(replace["messages"])==1 and len(append["messages"])==2
 ```
 
+Start with a one-message list. The second dictionary supplies the same key with a new one-message list. In the replacement expression the later value wins. In the append expression the two lists are joined, so both messages survive. Which behaviour would you want for a case status, and which for the history of how it changed?
+
 ### Complete the exercise
 
 **Worked answer.** Two. A reducer specifies how updates combine; a type hint alone does not choose that behaviour.
@@ -100,6 +102,16 @@ assert original == ["one"]
 ```
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Give a failure sequence in which replay could repeat an external effect. Say which record you need before proceeding.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+If a credit request was sent just before a crash and its receipt was not saved, inspect the account system with the stable command identifier before retrying.
 
 ## What to remember
 

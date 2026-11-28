@@ -85,6 +85,8 @@ print("Illustrative FP32 weight MB:", weight_bytes / 1_000_000)
 assert weight_bytes == 540_000_000
 ```
 
+The underscores in `135_000_000` help a reader count digits. Multiply that number of stored values by four bytes each to get 540 million bytes. Dividing by one million expresses the answer in decimal megabytes. Change only the bytes per value to two on paper. This estimates space for weights. Running the model also needs space for inputs and intermediate calculations.
+
 ### Complete the exercise
 
 **Worked answer.** 540 MB for weights alone. Actual checkpoint precision, activations, caches and runtime overhead change the memory requirement.
@@ -92,6 +94,16 @@ assert weight_bytes == 540_000_000
 The notebook has a cell for checking an independent answer. For the business decision, also identify who receives the work, how they decide whether to accept it and what they do if it needs correction.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Double the number of illustrative FP32 weights in the example and calculate the new weight-memory figure. List two other resources a support team needs to check.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Weight storage doubles because every FP32 value takes four bytes. The memory for working data and the available device capacity must also be checked. Assign a person to diagnose loading and updates.
 
 ## What to remember
 

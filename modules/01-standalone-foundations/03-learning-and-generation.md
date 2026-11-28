@@ -16,6 +16,8 @@ Learning likely word sequences and investigating a delivery are different tasks.
 
 [Company and supply-chain context](../../HARBOUR.md) · [Module 1 business situation](../../reference/harbour-learning-journey.md#module-1)
 
+Start with the four strings in TRAINING_TEXT and count the words after “the” on paper. In Python, lab.train returns those counts grouped by preceding token. Print counts["the"] first. Only then inspect the probabilities and the whole generated phrase.
+
 ## A model small enough to inspect
 
 The lab learns from four sentences:
@@ -94,6 +96,27 @@ Add four copies of `check the evidence` to the training list. Predict the new pr
 **Worked response:** the counts become five for `evidence`, two for `order` and one for `record`, totalling eight. At temperature one, the probability of `evidence` is 5/8, or 0.625. Greedy generation now selects that continuation. A change in training examples has changed the model; it has not verified anything about the delivery case.
 
 The [organisational data discussion](../../reference/research/03-decisions.md#facts-values-and-the-alternatives-that-disappear) explains why the selection and interpretation of examples matter beyond numerical accuracy.
+
+## Apply it to a new case
+
+Add two sentences ending in `the record` to the four training sentences. Predict the counts and the greedy next word after `the`, then rerun training.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+There are now six examples after `the`. Record occurs three times, order twice and evidence once. The greedy choice is record. This changes a text prediction, while the delivery records stay the same.
+
+```python
+new_training = lab.TRAINING_TEXT + ["check the record"] * 2
+new_counts = lab.train(new_training)
+assert dict(new_counts["the"]) == {"order": 2, "record": 3, "evidence": 1}
+assert lab.generate(new_counts)["text"] == "check the record"
+```
+
+### Follow the values in the notebook
+
+Read the four training sentences with a pencil. Each time you meet “the”, mark the word immediately to its right. Your tally should be order twice, record once and evidence once. In Python, `counts["the"]` opens precisely that tally. Dividing each count by four gives 0.50, 0.25 and 0.25 respectively at the default temperature. Add one copy of “check the record” on paper. Which two words now tie at two out of five? This calculation concerns words. It tells the adviser nothing about the contents of a box.
 
 ## What to remember
 

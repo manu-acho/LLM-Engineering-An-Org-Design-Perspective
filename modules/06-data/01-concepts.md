@@ -89,6 +89,8 @@ print(rows[0])
 assert rows[0]["first_team"] != rows[0]["final_owner"]
 ```
 
+Python counts positions from zero. `rows[0]` opens the first example, which contains both the team initially contacted and the eventual owner. For this message those values differ. If you use one field to teach a model and the other to judge it, a seemingly wrong prediction can come from a disagreement about what the job is.
+
 ### Complete the exercise
 
 **Worked answer.** No. Their operational meanings must be decided before fitting a predictor.
@@ -96,6 +98,16 @@ assert rows[0]["first_team"] != rows[0]["final_owner"]
 The notebook has a cell for checking an independent answer. For the business decision, also identify who receives the work, how they decide whether to accept it and what they do if it needs correction.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Label a complaint where customer service owns resolution but Finance supplies the next evidence. State the task that each label could support.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Finance is a possible target for routing the next question. Customer service is the target for assigning final ownership. The examples and evaluation must choose which question they answer.
 
 ## What to remember
 

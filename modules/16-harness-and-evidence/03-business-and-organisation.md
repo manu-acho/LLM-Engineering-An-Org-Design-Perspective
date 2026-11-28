@@ -58,6 +58,8 @@ feedback={"wrong source":"record owner","execution failure":"engineering owner",
 print(feedback)
 ```
 
+Use the problem description as a lookup key. “wrong source” takes you to the record owner, while “execution failure” takes you to engineering. Try classifying a case where a request succeeds but brings back an obsolete procedure. What evidence would tell you whether the error began in the source or in how the software selected it?
+
 ### Complete the exercise
 
 **Worked answer.** engineering owner. A prompt edit should not be the automatic response to every kind of feedback.
@@ -83,6 +85,16 @@ Other arrangements can be defensible. Check that the proposal names who accepts 
 ## Research extension: examine the wider arrangement
 
 [Governance and accountability](../../reference/research/08-governance-and-accountability.md#documentation-and-auditing-support-accountability-but-do-not-replace-it). Test evidence and model documentation support examination. Identify who is obliged to respond to a failed check and who can require a correction.
+
+## Apply it to a new case
+
+Triage a failure caused by an outdated source and one caused by a transport timeout. Decide who receives each and what the adviser sees.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Send the source issue to its owner and the timeout to application support. Show the affected case as awaiting evidence or service recovery, as appropriate.
 
 ## What to remember
 

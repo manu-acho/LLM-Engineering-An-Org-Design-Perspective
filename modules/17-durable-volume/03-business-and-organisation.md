@@ -59,6 +59,8 @@ oldest=max(queue,key=lambda row:row["age_hours"])
 print("Oldest case:",oldest)
 ```
 
+The function passed to `max` tells Python which value to compare in each record. Here it compares age in hours and returns the whole row for the oldest case. Find the 48-hour case even if the newer case is easier to finish. A completion count alone could hide this customer's wait.
+
 ### Complete the exercise
 
 **Worked answer.** difficult. A queue policy should state how ageing and unresolved cases are handled.
@@ -128,6 +130,16 @@ Other arrangements can be defensible. Check that the proposal names who accepts 
 ## Research extension: examine the wider arrangement
 
 [Process architecture](../../reference/research/09-process-architecture.md#what-event-logs-can-reveal). An event timestamp may record receipt rather than occurrence. Examine delayed records, case correlation and missing work before interpreting queue performance.
+
+## Apply it to a new case
+
+Design an alert for an urgent case whose queue age keeps increasing even though average throughput looks good.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Set a threshold for urgent queue age, notify the named review owner and record whether the case was accepted or reassigned. Retain difficult cases in the measure.
 
 ## What to remember
 

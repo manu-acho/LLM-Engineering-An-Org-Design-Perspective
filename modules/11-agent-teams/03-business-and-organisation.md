@@ -90,6 +90,8 @@ print("Two participants:",possible_pairs(2))
 print("Six participants:",possible_pairs(6))
 ```
 
+For six participants, each could contact five others. Multiplying gives 30 directed choices. A conversation between A and B is the same pair as B and A here, so divide by two to get 15 pairs. This counts possible relationships. Measuring actual coordination work would also require observing which relationships people use and how often.
+
 ### Complete the exercise
 
 **Worked answer.** Fifteen. This counts possible relationships, not measured coordination cost or a prescription that every pair must communicate.
@@ -115,6 +117,16 @@ Other arrangements can be defensible. Check that the proposal names who accepts 
 ## Research extension: examine the wider arrangement
 
 [Process architecture](../../reference/research/09-process-architecture.md#process-architecture-connects-the-processes). Several collaborating agents do not automatically represent a complete business process. Trace shared orders, shipments and remedies across the surrounding teams.
+
+## Apply it to a new case
+
+A manager-labelled agent returns a confident opinion that conflicts with the warehouse record. Name who should reconcile it.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+The case owner gets the competing sources and asks the warehouse or other source owner to verify them. A separately authorised person decides any remedy.
 
 ## What to remember
 

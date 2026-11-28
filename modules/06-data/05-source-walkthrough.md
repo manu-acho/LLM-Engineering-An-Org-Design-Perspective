@@ -14,6 +14,8 @@ Inspect how preparation, fitting and evaluation stay separate in the classifier 
 
 [Company and supply-chain context](../../HARBOUR.md) · [Module 6 business situation](../../reference/harbour-learning-journey.md#module-6)
 
+Fit the vocabulary once. Save a copy of its mapping and apply transform to a message with an unknown word. Compare the mapping before and after rather than assuming that seeing a new word trains the model.
+
 ## Practical activity: Keep a test-only word outside the fitted vocabulary.
 
 
@@ -30,6 +32,8 @@ print(before, encoded.toarray())
 assert "secretzzzz" not in vectorizer.vocabulary_
 ```
 
+The call to `fit` learns the vocabulary from two short texts. The later call to `transform` uses those existing columns on a new message. “delivery” has a column and “secretzzzz” has none. Compare the column names before and after. Refitting on the new message would change the input representation the classifier expects.
+
 ### Complete the exercise
 
 **Worked answer.** No. Transform applies the existing mapping. Fitting again would change the preprocessing experiment.
@@ -40,6 +44,23 @@ The notebook has a cell for checking an independent answer. For the business dec
 The [further learning guide](../../reference/further-learning.md) offers optional alternative explanations. The full shared implementation is included in the checkout; no source course is needed to run this lesson.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Run the fitted vocabulary check with a different unseen word, then decide what to do if the route is ambiguous.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Confirm the unseen word does not enter the mapping. Send an ambiguous route through the agreed review path and collect the case for later examination.
+
+```python
+new_word = "backorder"
+assert new_word not in vectorizer.vocabulary_
+vectorizer.transform(["delivery backorder"])
+assert new_word not in vectorizer.vocabulary_
+```
 
 ## What to remember
 

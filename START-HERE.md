@@ -34,6 +34,8 @@ The business route follows concepts, organisational cases and design decisions. 
 
 For live study, follow the [live-model guide](reference/live-model-guide.md). Configure the key locally, select a supported model and set `COURSE_LIVE_MODE=1`. The first live request appears in Module 1. Later exercises add streaming, embeddings, retrieval, specialists, tool loops, durable review and the capstone. Public weights for the local inference and adaptation exercises have a separate download switch.
 
+Before Part 3, read the [forward-deployed engineering practice route](WORKBOOK.md#practise-forward-deployed-engineering-in-part-3). It shows what to carry from each module into the independent deployment exercise.
+
 ## Work rather than only run
 
 An executed notebook is not evidence that its contents were understood. Record a prediction before the example. Complete the independent answer or programming task before consulting its labelled solution. Then change one input, explain why the result changes and identify the limit of the claim being made.

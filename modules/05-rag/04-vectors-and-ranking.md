@@ -92,6 +92,8 @@ print("Lexical shape:", vectors.shape)
 print(vectors.toarray())
 ```
 
+Take the texts “delivery shortage” and “missing boxes”. A person can recognise a similar problem even though no word occurs in both. The vectorizer creates one column per vocabulary term and one row per text. Look for columns where both rows have a positive entry. This explains why a word-based similarity measure can miss a relevant policy before you try a learned representation.
+
 ### Use the live model
 
 After [API setup](../../reference/live-model-guide.md), live mode sends an actual request with the exercise’s fictional data. With live mode off, this block reports that it skipped the request. When a result is returned, read its status and any facts separately from the wording.
@@ -115,6 +117,16 @@ A failed or incomplete result must remain visible. The [live-model guide](../../
 The notebook has a cell for checking an independent answer. For the business decision, also identify who receives the work, how they decide whether to accept it and what they do if it needs correction.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+A search returns the rule but misses the exception in the next paragraph. Change the test and propose one change to retrieval.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Make both passages required evidence for that test. Retrieve linked neighbours or keep the rule with its exception, then compare returned source identifiers and passages.
 
 ## What to remember
 

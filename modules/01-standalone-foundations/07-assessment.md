@@ -72,6 +72,20 @@ They do not establish model truthfulness, a secure external integration or busin
 
 The pilot is complete when the learner can explain the outputs and the design, including what each cannot establish. The next standalone modules are identified as planned in [the curriculum](../../CURRICULUM.md).
 
+## Apply it to a new case
+
+Construct a short exercise in which the model ends normally but the case is still open. Explain what the two outcomes mean.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+The toy model reaches its end marker after writing its phrase. In a separate brief, the reported count and dispatch count still disagree. The first outcome marks completion of generation. The other requires a named investigator to obtain and reconcile evidence.
+
+### Follow the values in the notebook
+
+A test suite is a collection of small claims the program should satisfy. The loader gathers them from `test_foundations` and the runner executes them. Look at the run count and any named failure before reading the final status. The next cell changes a customer count to 13. Trace that case separately. A negative order-minus-report difference has an intelligible meaning even when every automated check passes.
+
 ## What to remember
 
 A change in examples can change word choice. A length limit can end generation early. A difference between records can remain unresolved after both steps run successfully.

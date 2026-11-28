@@ -14,6 +14,8 @@ Trace actual sequential specialist calls and the coordinator’s accepted result
 
 [Company and supply-chain context](../../HARBOUR.md) · [Module 10 business situation](../../reference/harbour-learning-journey.md#module-10)
 
+Write the expected sequence on paper: evidence, policy, coordinator, validation. In the live result, compare the listed sources and facts with what those stages were given. Agreement is only useful if the claims are supported.
+
 ## Practical activity: Integrate sequential evidence and policy specialists into a checked brief.
 
  An asynchronous operation can suspend while compatible work proceeds. The notebook uses await to obtain its result; this is different from a business acceptance acknowledgement.
@@ -39,6 +41,8 @@ How many model contributions precede application validation here?
 expected_stages = ["evidence contribution","policy contribution","coordinator brief","application validation"]
 print(expected_stages)
 ```
+
+Read the stage names as an expected order of work. The offline list serves as a plan. In a live trace, look for actual specialist contributions before looking for a coordinator brief, then check whether validation accepted it. Where would you start investigating if both contributions arrived and the combined brief omitted an unresolved question?
 
 ### Use the live model
 
@@ -66,6 +70,16 @@ The notebook has a cell for checking an independent answer. For the business dec
 The [further learning guide](../../reference/further-learning.md) offers optional alternative explanations. The full shared implementation is included in the checkout; no source course is needed to run this lesson.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Two specialists return the same invented quantity. Explain how a coordinator should respond.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Compare both results with the supplied record, reject the unsupported quantity and ask the appropriate source owner or reviewer to investigate the discrepancy.
 
 ## What to remember
 

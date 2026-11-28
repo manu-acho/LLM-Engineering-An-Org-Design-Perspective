@@ -102,6 +102,10 @@ Predict what the function gives for each of these inputs. Write down what the ad
 
 **Worked answer.** The first result is `-1`. The customer reported one more box than ordered. The second result is `12`, a difference based on a report of zero. In the third case, Python displays a request for the count. That case is still missing an input. Even with a number, the adviser still has a comparison of records to investigate before reaching a conclusion about the delivery.
 
+### Follow the values in the notebook
+
+Work the missing-count example with two slips of paper. Write “customer-17” on one and leave the quantity slip blank. Python represents that absence here with `None`. Now write 0 on the second slip. Zero is a report that no boxes arrived. It changes which branch of the function should run. Try 12 ordered and 0 reported after you define the function and explain why the result differs from passing `None`.
+
 ## What to remember
 
 A variable names a value, a dictionary keeps named values together, and a function lets the program reuse instructions. A condition lets the program ask for missing evidence before calculating. The labels explain what the arithmetic compares, and the result shows the size and direction of the disagreement.

@@ -14,6 +14,8 @@ Follow the trace to distinguish a proposed lookup from evidence actually obtaine
 
 [Company and supply-chain context](../../HARBOUR.md) · [Module 9 business situation](../../reference/harbour-learning-journey.md#module-9)
 
+The local loop can encounter repeated requests. Inspect returned observations and the stop reason. A budget covers repeated work that arrives with changed call identifiers.
+
 ## Practical activity: Inspect bounded model execution through returned observations.
 
 
@@ -43,6 +45,8 @@ print(result)
 assert result["stop"] == "repeated_call"
 ```
 
+The anonymous function written with `lambda` ignores its observation argument and returns exactly the same request each time. On the second turn the loop recognises the repeat. Check `stop` before interpreting the output as an answer. A stopped loop can protect the tool budget while leaving the investigation unfinished.
+
 ### Use the live model
 
 After [API setup](../../reference/live-model-guide.md), live mode sends an actual request with the exercise’s fictional data. With live mode off, this block reports that it skipped the request. When a result is returned, read its status and any facts separately from the wording.
@@ -70,6 +74,16 @@ The notebook has a cell for checking an independent answer. For the business dec
 The [further learning guide](../../reference/further-learning.md) offers optional alternative explanations. The full shared implementation is included in the checkout; no source course is needed to run this lesson.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Construct a repeat pattern that gives each request a new identifier. State which limit catches it and what should be retained for diagnosis.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+The calls can have distinct identities while repeating work. An iteration or request budget stops them. Retain the repeated operation and stop reason so the service owner can investigate.
 
 ## What to remember
 

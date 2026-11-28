@@ -90,6 +90,8 @@ for piece in pieces:
 assert answer == "Evidence awaits review."
 ```
 
+Keep a finger on `answer`. It starts as empty text. The first trip through the loop adds “Evidence ”, the second adds “awaits ”, and the last adds “review.” The spaces belong to the pieces. Remove one space in a copy and predict the displayed sentence. A partial sentence on the screen is enough to show progress, while the final value is the one an adviser can review.
+
 ### Use the live model
 
 After [API setup](../../reference/live-model-guide.md), live mode sends an actual request with the exercise’s fictional data. With live mode off, this block reports that it skipped the request. When a result is returned, read its status and any facts separately from the wording.
@@ -131,6 +133,16 @@ assert join_deltas([]) == ""
 ```
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Give the display two updates, `Check` and `Check order`. Treat them first as new fragments and then as whole-text replacements. Compare outcomes.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Appending produces `CheckCheck order`. Replacing produces `Check order`. The interface must know which kind of update it receives and show whether the result is still provisional.
 
 ## What to remember
 

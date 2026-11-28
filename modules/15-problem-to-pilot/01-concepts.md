@@ -60,6 +60,8 @@ problem={"work":"delivery investigation","difficulty":"records are scattered","p
 print(problem)
 ```
 
+Read the problem record in work order. Someone investigates a delivery, records are scattered, and a traceable brief is a proposed contribution. Automatic remedy is outside the scope. Before choosing a model, ask the investigator to show where gathering records consumes time. Which field would you revise if observation showed that the real delay was waiting for a decision?
+
 ### Complete the exercise
 
 **Worked answer.** No. It specifies a bounded contribution and an exclusion.
@@ -67,6 +69,16 @@ print(problem)
 The notebook has a cell for checking an independent answer. For the business decision, also identify who receives the work, how they decide whether to accept it and what they do if it needs correction.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Write a pilot statement for a recurring delay obtaining carrier evidence. Include one measurable target and a decision outside scope.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Test whether a source-labelled brief reduces initial preparation for ordinary discrepancies with accessible records. Track elapsed time and keep remedy approval outside the drafting task.
 
 ## What to remember
 

@@ -14,6 +14,8 @@ Compare stable factual fields across frameworks without demanding identical pros
 
 [Company and supply-chain context](../../HARBOUR.md) · [Module 13 business situation](../../reference/harbour-learning-journey.md#module-13)
 
+Use the printed list of fields as the comparison contract. When both runtimes run, compare those fields before reading differences in phrasing. Check what each runtime returns on failure too.
+
 ## Practical activity: Compare two actual runtimes on stable factual fields.
 
  An asynchronous operation can suspend while compatible work proceeds. The notebook uses await to obtain its result; this is different from a business acceptance acknowledgement.
@@ -39,6 +41,8 @@ Must independently generated summaries be identical strings?
 fields=["case_id","ordered","reported","receipt_status","permitted_output"]
 print("Fields compared:",fields)
 ```
+
+Keep the same five comparison fields beside each implementation's result. Compare one field at a time, starting with case identity. If the descriptions sound different but preserve the same facts and authority, record that finding. If the reported count changes, identify the stage that introduced the difference before blaming the framework.
 
 ### Use the live model
 
@@ -67,6 +71,16 @@ The notebook has a cell for checking an independent answer. For the business dec
 The [further learning guide](../../reference/further-learning.md) offers optional alternative explanations. The full shared implementation is included in the checkout; no source course is needed to run this lesson.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Two successful runs use different wording. One says a count is verified and the other says it is reported. Decide what to compare.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Compare source, value and evidence status before comparing wording. The difference changes which business claim the recipient can rely on.
 
 ## What to remember
 

@@ -34,15 +34,15 @@ A **crew** brings agents and tasks together under a process. It is useful to ask
 
 ## Sequential and hierarchical processes
 
-A **sequential process** arranges tasks in an order. Evidence is prepared before a report is written. The course's researcher and engineering-team reference projects use this pattern in their inspected configuration.
+A **sequential process** arranges tasks in an order. Evidence is prepared before a report is written. In the sequential Harbour run, the program obtains an evidence contribution and a policy contribution before asking the coordinator for a brief.
 
-A **hierarchical process** introduces a manager agent to coordinate work. The stock-picker reference supplies `manager_agent` and uses the hierarchical process. This changes runtime coordination; it does not establish a universally better organisational form. Nor should every crew containing a role called “lead” be described as hierarchical. Inspect the selected process.
+A **hierarchical process** introduces a manager agent to coordinate work. For example, a manager agent might choose which specialist to consult next after reading the first result. Inspect who makes that choice. A coordinator that always runs after two fixed steps is following a schedule, even if its prompt gives it the title of manager.
 
 The [CrewAI process documentation](https://docs.crewai.com/en/concepts/processes) explains the distinction. When the required sequence is stable, a fixed process can make dependencies easier to see. Model-managed allocation adds flexibility but also requires evaluating whether the manager obtains and integrates the necessary contributions.
 
 ## Task context is an information boundary
 
-A task can name earlier tasks as its **context**. In the engineering-team example, coding uses the design, frontend work uses code and design, and backend testing uses code and design. Those declarations help determine which outputs a task receives.
+A task can name earlier tasks as its **context**. At Harbour the coordinator receives the accepted evidence and policy contributions. Trace which sources a specialist can see and what survives when the specialist hands its findings to the coordinator.
 
 A dependency graph describes these relationships: each task is a node, and an arrow means that one needs something from another. A **directed acyclic graph**, or DAG, has arrows with no route back to the starting task. It can represent a staged process. A revision loop is a different structure and needs an explicit policy for returning work.
 
@@ -50,15 +50,15 @@ More context is not always better. Passing a report rather than its supporting r
 
 ## Configuration files are part of the program
 
-The course stores many role and task descriptions in **YAML**, a text format for nested settings. Indentation groups fields. A placeholder such as `{requirements}` is filled with supplied input. A small change to task wording can alter what information is considered, which output is expected or when work is treated as complete.
+Some frameworks store role and task descriptions in **YAML**, a text format for nested settings. Indentation groups fields. A placeholder such as `{requirements}` is filled with supplied input. A small change to task wording can alter what information is considered, which output is expected or when work is treated as complete.
 
-The Python crew class connects these settings to runtime objects. A **decorator**, written with `@`, wraps or registers a definition. In the course, decorators identify agent-producing and task-producing methods and assemble their objects into a crew. They reduce repetitive wiring, but the configuration is still consequential code-adjacent material that needs review and versioning.
+The Harbour implementation expresses the roles in Python. Its team function passes either “evidence” or “policy” to the specialist function. That choice selects the records supplied and the source IDs the reply may cite. If you change a role description, rerun a case in which the two specialists need different evidence.
 
 ## Expected output is not verified output
 
 A task field saying “tested code” expresses a requirement. It does not prove that tests ran or that they addressed the important failure cases. Similarly, a structured record validates its fields without confirming that the research behind them is sound.
 
-The engineering project includes tools for writing and checking generated code in a Docker sandbox. **Isolation** limits where an operation runs and what it can access. It is distinct from correctness: a safely isolated program can still calculate the wrong result. It is also distinct from business permission: a test passing does not authorise publication or use of confidential records.
+A team can run generated code in an isolated environment. **Isolation** limits where an operation runs and what it can access. It is distinct from correctness: a safely isolated program can still calculate the wrong result. It is also distinct from business permission: a test passing does not authorise publication or use of confidential records.
 
 ## Compare another division of work
 
@@ -87,6 +87,8 @@ tasks={"records":[],"policy":[],"compare":["records","policy"],"review":["compar
 print(order_tasks(tasks))
 ```
 
+Read the value beside each task as its prerequisites. Empty lists let records and policy work begin independently. “compare” needs both, and “review” depends on compare. A valid order must respect those links. More than one order can be valid when the two initial tasks are ready together.
+
 ### Complete the exercise
 
 **Worked answer.** records and policy must both be available. The graph does not establish that people accepted those responsibilities.
@@ -94,6 +96,16 @@ print(order_tasks(tasks))
 The notebook has a cell for checking an independent answer. For the business decision, also identify who receives the work, how they decide whether to accept it and what they do if it needs correction.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Draw dispatch and customer evidence tasks feeding a comparison, then add issuance of an approved remedy.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Both evidence tasks feed comparison. Issuance needs a separate approval downstream. The technical dependency chart shows needed inputs but permission still needs an explicit rule.
 
 ## What to remember
 

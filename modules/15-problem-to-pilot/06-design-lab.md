@@ -58,6 +58,8 @@ pilot={"included":"north quantity cases","excluded":["unverified identity","mixe
 print(pilot)
 ```
 
+Read the included and excluded cases together. A north quantity case with mixed units falls outside the pilot even though its region and general topic match. Now read the three comparison routes. Which route lets you discover whether easier record access alone accounts for most of the benefit?
+
 ### Complete the exercise
 
 **Worked answer.** No. Their frequency and handling burden remain part of the operating picture.
@@ -65,6 +67,16 @@ print(pilot)
 The notebook has a cell for checking an independent answer. For the business decision, also identify who receives the work, how they decide whether to accept it and what they do if it needs correction.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Write a proceed, narrow or stop recommendation when drafts are faster but review capacity is unchanged and two exclusions are frequent.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Narrow or defer the pilot while accounting for those exclusions and the receiving limit. Test accepted volume against review capacity and compare total resolution with the baseline.
 
 ## What to remember
 

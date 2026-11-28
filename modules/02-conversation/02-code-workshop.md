@@ -14,6 +14,8 @@ A lookup should expose only the case allowed by the application’s trusted regi
 
 [Company and supply-chain context](../../HARBOUR.md) · [Module 2 business situation](../../reference/harbour-learning-journey.md#module-2)
 
+The first lookup names the tool, supplies a dictionary containing the case identifier, and supplies a region. The value returned under reported is the one to compare with the customer account. The live loop is a separate run in which the model can request the lookup.
+
 ## Practical activity: Trace an allowed lookup through validation before using a model.
 
 A tool is a named application capability. A model can request a tool, but application code checks its name, arguments and scope before execution.
@@ -44,6 +46,8 @@ print(record)
 assert record["reported"] == 10
 ```
 
+Follow the three arguments to `execute` in order. The first selects a tool, the second supplies H-17, and the third limits the lookup to north. The returned record is stored in `record`. Square brackets open the field named `reported`. The assertion checks that it holds 10. Try the same read within the south scope and explain where the lookup must stop before a draft can be prepared.
+
 ### Use the live model
 
 After [API setup](../../reference/live-model-guide.md), live mode sends an actual request with the exercise’s fictional data. With live mode off, this block reports that it skipped the request. When a result is returned, read its status and any facts separately from the wording.
@@ -69,6 +73,27 @@ The notebook has a cell for checking an independent answer. For the business dec
 The [further learning guide](../../reference/further-learning.md) offers optional alternative explanations. The full shared implementation is included in the checkout; no source course is needed to run this lesson.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Repeat the same case lookup using a caller scope that lacks access. Predict the result before running it and explain what the adviser should see.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+The application refuses the read before returning the case. Show that the case is unavailable to this caller and give a route for requesting access without exposing details.
+
+```python
+from ai_orgdesign.agent_loop import execute
+
+try:
+    execute("lookup_case", {"case_id": "H-17"}, "south")
+except PermissionError:
+    print("Case unavailable in this scope.")
+else:
+    raise AssertionError("The request must be refused")
+```
 
 ## What to remember
 

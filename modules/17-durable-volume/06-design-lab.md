@@ -72,6 +72,8 @@ statuses=["prepared","needs_investigation","prepared"]
 print("Prepared:",statuses.count("prepared"),"Unresolved:",statuses.count("needs_investigation"))
 ```
 
+Counting the literal word “prepared” returns two, while counting “needs_investigation” returns one. These are preparation statuses. Pick the unresolved row and specify the evidence and owner needed next. A dashboard that showed two completions as two resolved deliveries would change the meaning of the data.
+
 ### Use the live model
 
 After [API setup](../../reference/live-model-guide.md), live mode sends an actual request with the exercise’s fictional data. With live mode off, this block reports that it skipped the request. When a result is returned, read its status and any facts separately from the wording.
@@ -95,6 +97,16 @@ A failed or incomplete result must remain visible. The [live-model guide](../../
 The notebook has a cell for checking an independent answer. For the business decision, also identify who receives the work, how they decide whether to accept it and what they do if it needs correction.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Make a capacity recommendation for a batch containing failed and unfinished cases. Specify the denominator and what the review team needs.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Use all attempted cases and report successful, failed and unresolved counts separately. Give the review owner the outstanding work, ages and escalation options.
 
 ## What to remember
 

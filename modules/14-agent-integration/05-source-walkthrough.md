@@ -14,6 +14,8 @@ Follow a model’s proposed tool use through the actual MCP connection and obser
 
 [Company and supply-chain context](../../HARBOUR.md) · [Module 14 business situation](../../reference/harbour-learning-journey.md#module-14)
 
+In the live exchange, the local server advertises tools. The client requests a selected tool and passes its observation back to the model. Follow discovery and invocation as distinct operations.
+
 ## Practical activity: Let a model use tools discovered through a real MCP exchange.
 
  An asynchronous operation can suspend while compatible work proceeds. The notebook uses await to obtain its result; this is different from a business acceptance acknowledgement.
@@ -38,6 +40,8 @@ Is the model connected directly to a general database console?
 ```python
 print("The live cell starts the local stdio server, discovers tools and returns their observations to the model.")
 ```
+
+The offline message describes the exchange. In the live branch follow the model's proposed call to the local tool server and its observation back to the model. The operation name, the returned record and the final wording are three different things. Which would you inspect if the final wording mentioned a fact absent from the record?
 
 ### Use the live model
 
@@ -65,6 +69,16 @@ The notebook has a cell for checking an independent answer. For the business dec
 The [further learning guide](../../reference/further-learning.md) offers optional alternative explanations. The full shared implementation is included in the checkout; no source course is needed to run this lesson.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+The client can list tools but a permitted call fails. Specify what to inspect before changing the prompt.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Check the target tool, arguments, connected service, caller scope and returned failure. Repair connectivity, access or the operation if that is where the failure occurred.
 
 ## What to remember
 

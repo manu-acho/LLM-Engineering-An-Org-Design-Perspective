@@ -14,6 +14,8 @@ Filter for permitted region and current policy before using textual similarity t
 
 [Company and supply-chain context](../../HARBOUR.md) · [Module 5 business situation](../../reference/harbour-learning-journey.md#module-5)
 
+Before reading the similarity score, find the part that keeps only permitted active records. Check the returned identifiers against those records. When none are permitted the search should return an empty list.
+
 ## Practical activity: Follow filtering and lexical ranking into the returned evidence.
 
 
@@ -28,6 +30,8 @@ hits = retrieve("delivery quantity", tenant="north", documents=POLICIES)
 print([(hit["id"], hit["score"]) for hit in hits])
 assert all(hit["active"] and hit["tenant"] == "north" for hit in hits)
 ```
+
+Inside `retrieve`, the first selection keeps current documents for the requested region. Only then does the helper count words in the allowed texts, score overlap with the query, and return positive matches in ranked order. In the printed pairs, the first value identifies a document and the second is its score. Also inspect the number of hits. In Python, `all(...)` passes on an empty list, so it can check permission without establishing that any evidence was found.
 
 ### Complete the exercise
 
@@ -54,6 +58,22 @@ assert permitted(rows,"missing") == []
 The [further learning guide](../../reference/further-learning.md) offers optional alternative explanations. The full shared implementation is included in the checkout; no source course is needed to run this lesson.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Rerun the search with a scope that has no permitted documents. State what should reach the prompt and what the adviser should see.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+The result should contain no ineligible text. Show that no permitted evidence was found and provide a route for an authorised lookup.
+
+```python
+from ai_orgdesign.labs.m05 import retrieve
+
+assert retrieve("delivery quantity evidence", tenant="outside-training-regions") == []
+```
 
 ## What to remember
 

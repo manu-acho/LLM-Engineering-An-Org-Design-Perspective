@@ -85,6 +85,8 @@ print(Specialist.model_json_schema()["required"])
 assert "sources" in Specialist.model_json_schema()["required"]
 ```
 
+A schema describes what fields a result must contain. Look inside the list returned under `required` and locate `sources`. The membership test proves the field is required. Now imagine a reply with a made-up identifier in that field. Checking the shape of a reply and checking its evidence require separate operations.
+
 ### Complete the exercise
 
 **Worked answer.** sources identifies the returned basis, whose membership and meaning still need checking.
@@ -92,6 +94,16 @@ assert "sources" in Specialist.model_json_schema()["required"]
 The notebook has a cell for checking an independent answer. For the business decision, also identify who receives the work, how they decide whether to accept it and what they do if it needs correction.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Draw when dispatch and policy can be read at the same time and when the brief can start.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+The reads can start independently if both have the case context. The brief waits for both required contributions, or returns an explicit partial result if a declared condition permits it.
 
 ## What to remember
 

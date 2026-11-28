@@ -113,6 +113,8 @@ assert "source_ids" in contract["outputs"]
 print(contract)
 ```
 
+Read the contract from input to output. The caller supplies a case ID and expects facts, source IDs and status. The denied result has a specified meaning too. The membership assertion checks one part of the proposed contract. To test an implementation, try an allowed case and an out-of-scope case and compare what each reveals.
+
 ### Complete the exercise
 
 **Worked answer.** source_ids preserves its origin, though provenance alone does not establish truth.
@@ -120,6 +122,16 @@ print(contract)
 The notebook has a cell for checking an independent answer. For the business decision, also identify who receives the work, how they decide whether to accept it and what they do if it needs correction.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+A frequent complaint is delayed because nobody follows up missing warehouse records. Propose an integration plan and a simpler baseline.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Name an owner and measure follow-up delay. Compare assigned follow-up with assigned follow-up plus an evidence brief, using the same cases and review rule.
 
 ## What to remember
 

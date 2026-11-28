@@ -14,6 +14,8 @@ Create an actual durable graph pause after model preparation and inspect the pen
 
 [Company and supply-chain context](../../HARBOUR.md) · [Module 12 business situation](../../reference/harbour-learning-journey.md#module-12)
 
+The local cell prepares a path for the checkpoint. The live graph writes the draft and pauses. Look for the awaiting-review state before recording any decision.
+
 ## Practical activity: Pause an actual model-backed graph at a human-review boundary.
 
 
@@ -41,6 +43,8 @@ review_path.parent.mkdir(exist_ok=True)
 print("A new local checkpoint path is prepared for this experiment.")
 ```
 
+Constructing `review_path` gives the experiment a unique filename. Calling `mkdir` prepares its parent folder. Neither statement has prepared a draft. Follow the live branch to the call that starts the review, then inspect the saved pending work. If only the filename cell ran, what can you demonstrate to the incoming reviewer?
+
 ### Use the live model
 
 After [API setup](../../reference/live-model-guide.md), live mode sends an actual request with the exercise’s fictional data. With live mode off, this block reports that it skipped the request. When a result is returned, read its status and any facts separately from the wording.
@@ -67,6 +71,16 @@ The notebook has a cell for checking an independent answer. For the business dec
 The [further learning guide](../../reference/further-learning.md) offers optional alternative explanations. The full shared implementation is included in the checkout; no source course is needed to run this lesson.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+A saved draft appears the next day without a review decision. What should the case screen say, and who may change that state?
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Show that the proposal is waiting for review and present its evidence and version. Only the authorised reviewer can record a decision.
 
 ## What to remember
 

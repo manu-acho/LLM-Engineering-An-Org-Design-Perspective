@@ -4,17 +4,19 @@
 
 ## What you'll learn and why it matters
 
-Follow an authenticated case through draft, read and review requests. Learn to identify which response shows saved information and which one records a decision.
+Trace the difference between preparing a draft, reading it and recording a review decision. Learn to identify which response shows saved information and which one records a decision.
 
 ## Business context: Harbour
 
-Start the local service and follow a case through three distinct requests: draft, read and review. Inspect the response at each stage and locate where it checks identity. Reading the draft confirms what is stored; reviewing is a separate request with a different effect.
+The live notebook uses a test client to prepare a draft and read it back inside Python. The terminal rehearsal below checks the service over a local network connection. The capstone adds the separate review command and verifies recovery after a restart.
 
 Follow an actual generated draft through local HTTP persistence and later retrieval.
 
 [Company and supply-chain context](../../HARBOUR.md) · [Module 19 business situation](../../reference/harbour-learning-journey.md#module-19)
 
-## Practical activity: Run the full authenticated draft-read-review HTTP journey.
+Keep three responses distinct. Draft preparation returns the contribution, retrieval reads what is saved, and a manager decision records a separate state change. The terminal rehearsal tests a running process over a local network connection.
+
+## Practical activity: Prepare and read an authenticated draft over the local HTTP interface.
 
 
 The notebook is the easiest way to run this activity. Its first cell loads the course settings. `ROOT` records where the course files are, and `RUN_LIVE` records whether the optional provider call is enabled. The local steps can be read with live mode off. When running the snippets outside the notebook, use this setup once from a prepared checkout:
@@ -37,6 +39,8 @@ Does the static reading website run the Python application?
 print("Start the local server separately with: uv run --locked python -m ai_orgdesign.serve")
 print("Its default endpoint is http://127.0.0.1:4192; Ctrl+C stops its Terminal process.")
 ```
+
+The printed launch command starts a server only when someone actually runs it in a terminal. The notebook's test client instead sends requests inside the Python process. Both can exercise a handler. Only the terminal rehearsal lets you try connecting to a listening local address and see what happens when the process stops.
 
 ### Use the live model
 
@@ -74,6 +78,28 @@ The notebook has a cell for checking an independent answer. For the business dec
 The [further learning guide](../../reference/further-learning.md) offers optional alternative explanations. The full shared implementation is included in the checkout; no source course is needed to run this lesson.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Run the case journey or read the worked requests, then design one failure to inject between draft and review.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Change the case version after drafting or attempt the review with a stale version. The previous draft can be read but the stale command must not be applied.
+
+## Rehearse the network path locally
+
+The notebook's test client calls the application inside Python. To rehearse a separate process listening for requests, open a terminal at the course root. Put a long random teaching token in the local `.env` as `COURSE_SERVICE_TOKEN`. Keep the value out of the notebook and any submission. Run the following command. The setting before `uv` keeps model calls off for this rehearsal.
+
+```sh
+COURSE_OFFLINE_TEST=1 uv run --locked python -m ai_orgdesign.serve
+```
+
+Open `http://127.0.0.1:4192/docs` on the same machine. From that page, try `GET /health`, then `GET /cases/{case_id}` with case `H-17`. Try the case read first with the token field empty and again with your teaching token in the `x-course-token` field. Record the status codes, then stop the process with Ctrl+C. A health response should be 200, a read without a token should be 401 and an authenticated read should be 200. The case version depends on what is already saved in `outputs/harbour.db`. Use the isolated notebook exercise for any writes or retry experiments.
+
+An authorised local read verifies the network path and local access check. The service uses a teaching identity and local storage. A customer rollout would need the agreed identity system, protected network access, tested recovery and a service owner.
 
 ## What to remember
 

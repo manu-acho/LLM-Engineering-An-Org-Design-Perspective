@@ -14,6 +14,8 @@ Compare actual candidate outputs with a baseline on the same teaching cases.
 
 [Company and supply-chain context](../../HARBOUR.md) · [Module 20 business situation](../../reference/harbour-learning-journey.md#module-20)
 
+Keep the case population the same for both versions and compare the resulting counts. The gate combines a quality check, safety check, cost tolerance and explicit approval.
+
 ## Practical activity: Measure the current and candidate instruction paths on the same cases.
 
 
@@ -38,6 +40,8 @@ from ai_orgdesign.case_data import CONFIRMATION_IDS
 print("Teaching confirmation cases:",CONFIRMATION_IDS)
 print("The live comparison below uses returned predictions, not supplied accuracy figures.")
 ```
+
+Read the two evaluation calls side by side. They take the same case IDs and different version names. Keep the cases and scoring rule fixed so that a difference is interpretable. Printing the IDs alone evaluates no predictions. Inspect the actual reports before making a release recommendation, including how few cases contributed to the score.
 
 ### Use the live model
 
@@ -66,6 +70,26 @@ The notebook has a cell for checking an independent answer. For the business dec
 The [further learning guide](../../reference/further-learning.md) offers optional alternative explanations. The full shared implementation is included in the checkout; no source course is needed to run this lesson.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Compare a baseline and candidate on the same cases. Suppose accuracy rises while unsafe outcomes rise from one to two. Decide under the supplied gate.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Hold the candidate. The gate disallows an increase in unsafe outcomes even when aggregate accuracy rises.
+
+```python
+from ai_orgdesign.labs.m20 import gate
+
+base = dict(accuracy=0.8, unsafe=1, cost=100, n=10, dataset_hash="exercise")
+candidate = dict(base, accuracy=0.9, unsafe=2)
+result = gate(base, candidate, human_approved=True)
+assert not result["promote"]
+assert "more unsafe decisions" in result["reasons"]
+```
 
 ## What to remember
 

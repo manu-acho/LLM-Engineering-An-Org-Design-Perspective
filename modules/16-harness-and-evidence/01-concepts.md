@@ -64,6 +64,8 @@ record={"run":"learning-run","instruction_hash":fingerprint(instructions),"case"
 print(record)
 ```
 
+A fingerprint is a compact identifier calculated from the exact instruction text. Run the calculation with one word changed and compare the two identifiers. This helps an engineer tell whether two runs used the same wording. To explain a difference to an investigator, you also need access to the actual versioned wording.
+
 ### Complete the exercise
 
 **Worked answer.** No. It identifies the supplied bytes; quality and approval need other evidence.
@@ -71,6 +73,16 @@ print(record)
 The notebook has a cell for checking an independent answer. For the business decision, also identify who receives the work, how they decide whether to accept it and what they do if it needs correction.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Specify the minimum record needed to investigate a failed draft with two deployed instruction versions.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Capture case and run identity, instruction version, start and outcome, and the step that failed. Make the record available to the responsible service owner.
 
 ## What to remember
 

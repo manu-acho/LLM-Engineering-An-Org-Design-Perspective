@@ -74,6 +74,8 @@ blocked = [row["id"] for row in handoffs if not row["accepted"]]
 print("Incomplete contributions:",blocked)
 ```
 
+Each handoff has an ID and an acceptance flag. The filter keeps IDs whose flag is false. Trace the policy row through that test. The list of incomplete contributions gives the coordinator a concrete follow-up. Add a second unaccepted row on paper and identify the additional recipient who would have to respond.
+
 ### Complete the exercise
 
 **Worked answer.** policy. The coordinator should expose the gap instead of inventing an answer.
@@ -81,6 +83,16 @@ print("Incomplete contributions:",blocked)
 The notebook has a cell for checking an independent answer. For the business decision, also identify who receives the work, how they decide whether to accept it and what they do if it needs correction.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Compare a central coordinator and a specialist-led handoff for a case where carrier evidence is disputed.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+A coordinator can apply a routine acceptance rule. The dispute may require specialists and the case owner to discuss source meanings. State who resolves it in either design.
 
 ## What to remember
 

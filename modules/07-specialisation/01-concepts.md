@@ -87,6 +87,8 @@ print({"full_update":full,"low_rank_update":low_rank})
 assert low_rank < full
 ```
 
+A full 128-by-128 update has 16,384 entries. The two narrow tables in the example have 128 times 4 and 4 times 128 entries, totalling 1,024. Increase the rank from four to eight on paper. Which number doubles? This estimates how much can change during adaptation. The original model still has to be stored or loaded.
+
 ### Complete the exercise
 
 **Worked answer.** 1024. The saving depends on dimensions; the two-by-two toy does not itself demonstrate a storage saving.
@@ -94,6 +96,16 @@ assert low_rank < full
 The notebook has a cell for checking an independent answer. For the business decision, also identify who receives the work, how they decide whether to accept it and what they do if it needs correction.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Compare interventions for a model that uses last month's policy and one that repeatedly omits a required heading on correct evidence.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Repair retrieval or policy currency in the first case. Try a clearer prompt and compare adaptation only if the repeated formatting failure persists; use comparable test cases.
 
 ## What to remember
 

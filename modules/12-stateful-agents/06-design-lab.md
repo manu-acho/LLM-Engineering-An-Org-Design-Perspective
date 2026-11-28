@@ -93,6 +93,8 @@ review_action="return"
 print("The course reviewer will return this fictional case for evidence; no payment exists.")
 ```
 
+The string “return” records the simulated reviewer's choice. Creating it and a path has no effect on a saved case. Trace the later resume call with that choice and look for the resulting workflow state. The responsible investigator still has to obtain the missing evidence after the software records a return.
+
 ### Use the live model
 
 After [API setup](../../reference/live-model-guide.md), live mode sends an actual request with the exercise’s fictional data. With live mode off, this block reports that it skipped the request. When a result is returned, read its status and any facts separately from the wording.
@@ -124,6 +126,16 @@ For a step-by-step explanation of the included helpers, see [Read the applicatio
 The [remedy follow-through example](../08-agents/03-business-and-organisation.md#follow-an-authorised-remedy-into-the-remaining-work) separates approval from feasible fulfilment. If a case waits for a carrier check, record the awaited contribution, its owner and the next review point. If stock or the promised timing changes, a stored approval does not recreate the old availability or customer agreement.
 
 **Worked check.** A reviewer resumes a saved proposal after the only available replacement stock was assigned elsewhere. A current case/policy check can reject stale application state, but the system also needs current availability evidence before a new promise. These are distinct controls. The local checkpoint exercise verifies persistence and version checks; it does not fetch live stock or carrier commitments. Name who obtains that evidence and who may revise the remedy.
+
+## Apply it to a new case
+
+A reviewer is absent for a day. Choose among delays, reassignment and escalation and state when you would use each.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Reassign to an authorised and prepared backup if available. Escalate urgent cases through the named route. Keep lower-risk work waiting with an owner and a deadline.
 
 ## What to remember
 

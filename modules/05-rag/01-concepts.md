@@ -92,6 +92,8 @@ for document in POLICIES:
 assert any(not document["active"] for document in POLICIES)
 ```
 
+Each pass through the loop prints one policy's identity, region, active flag and version. Locate the retired north policy and a current policy for another region. Both are in the collection. Being present on disk is only the first step. Which two fields must an application inspect before letting a north adviser use a policy?
+
 ### Complete the exercise
 
 **Worked answer.** No. Relevance and current applicability are separate conditions.
@@ -99,6 +101,16 @@ assert any(not document["active"] for document in POLICIES)
 The notebook has a cell for checking an independent answer. For the business decision, also identify who receives the work, how they decide whether to accept it and what they do if it needs correction.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Write two search queries that could find a policy on credit described as “commercial adjustment”. Say what the service must check after finding it.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Try “delivery credit” and “commercial adjustment for a short delivery”. Verify that the source applies to the case, is current and is accessible before using it.
 
 ## What to remember
 

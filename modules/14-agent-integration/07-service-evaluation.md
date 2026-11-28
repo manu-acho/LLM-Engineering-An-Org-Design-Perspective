@@ -77,6 +77,8 @@ with TemporaryDirectory() as directory:
     print("Before:",before["status"],"After:",after["status"])
 ```
 
+The store is read before and after the decision so you can compare state for the same case. Look for the fields changed by recording the decision. The store cannot show that someone moved stock or contacted the customer. Identify the next operational record you would consult to verify that follow-through.
+
 ### Complete the exercise
 
 **Worked answer.** No. A read observes the state changed by the separate authorised command.
@@ -84,6 +86,16 @@ with TemporaryDirectory() as directory:
 The notebook has a cell for checking an independent answer. For the business decision, also identify who receives the work, how they decide whether to accept it and what they do if it needs correction.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+A screen shows completion after a request was accepted for processing. Rewrite the status and give the event that can justify showing completion.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Show “request received” or “awaiting investigation” as appropriate. Show resolution only after the accepted business outcome is recorded.
 
 ## What to remember
 

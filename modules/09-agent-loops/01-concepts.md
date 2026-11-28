@@ -44,7 +44,7 @@ Context also has limits. If a result is shortened, exceptions may disappear. If 
 
 ## A plan is a representation of intended work
 
-The course's extra foundations lab lets an agent create a checklist and mark items complete. That makes its intended sequence visible. It does not independently show that the work was completed correctly. A model can call a completion tool after doing too little, or describe a successful action whose receipt was never checked.
+Imagine an investigation assistant that can create a checklist and mark items complete. That makes its intended sequence visible. It does not independently show that the work was completed correctly. A model can call a completion tool after doing too little, or describe a successful action whose receipt was never checked.
 
 Separate **planned**, **attempted**, **acknowledged** and **verified**. A plan says “check delivery”. A trace records a lookup attempt. A tool receipt records a response. Verification asks whether the response supports the relevant conclusion. These are four useful records, with different meanings.
 
@@ -86,6 +86,8 @@ print(result)
 assert result["stop"] == "final"
 ```
 
+Pass the planner itself to `run`. Leaving off the parentheses allows the loop to call it again with an updated list of observations. On the first turn a scripted choice can request a lookup. On a later turn it can return a final answer. Inspect the observations and the stop reason separately. Which tells you why the loop ended?
+
 ### Complete the exercise
 
 **Worked answer.** No. It is controlled code that makes the loop repeatable for tests. The live activity replaces the planner, not the application checks.
@@ -93,6 +95,16 @@ assert result["stop"] == "final"
 The notebook has a cell for checking an independent answer. For the business decision, also identify who receives the work, how they decide whether to accept it and what they do if it needs correction.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Explain how a returned carrier note can change the next lookup in an investigation. Specify one operation you would leave outside the loop.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+After the note, the agent can seek the dispatch record or end with an unresolved claim. Keep credits outside the lookup registry and under separate approval.
 
 ## What to remember
 

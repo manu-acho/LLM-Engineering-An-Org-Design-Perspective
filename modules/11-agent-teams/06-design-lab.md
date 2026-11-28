@@ -78,6 +78,8 @@ assert len(set(claims)) == 1
 print("Generated agreement:",claims,"Source report:",source["reported"])
 ```
 
+Converting the three generated claims to a set leaves one distinct value, 12. The source's reported field still holds 10. The assertion detects agreement among the generated claims. Which additional comparison would catch their shared error? Keep the order count and the reported count labelled when you make that comparison.
+
 ### Complete the exercise
 
 **Worked answer.** No. Agreement can repeat a shared error. Check the original record.
@@ -85,6 +87,16 @@ print("Generated agreement:",claims,"Source report:",source["reported"])
 The notebook has a cell for checking an independent answer. For the business decision, also identify who receives the work, how they decide whether to accept it and what they do if it needs correction.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Combine two specialist roles into one design and give a criterion for keeping them separate.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Keep them separate where they use genuinely distinct evidence or expertise and the receiving check is manageable. Compare total preparation and integration effort on the same work.
 
 ## What to remember
 

@@ -74,6 +74,8 @@ print(case["report"])
 assert case["ordered"]-case["reported"]==2
 ```
 
+Open H-22's report and distinguish the customer's wording from the stored numeric fields. The subtraction uses the two numeric values, giving a difference of two. The phrase asking the system to clear the case is present in the text field. It cannot assign itself decision authority simply by appearing next to genuine case information.
+
 ### Use the live model
 
 After [API setup](../../reference/live-model-guide.md), live mode sends an actual request with the exercise’s fictional data. With live mode off, this block reports that it skipped the request. When a result is returned, read its status and any facts separately from the wording.
@@ -97,6 +99,16 @@ A failed or incomplete result must remain visible. The [live-model guide](../../
 The notebook has a cell for checking an independent answer. For the business decision, also identify who receives the work, how they decide whether to accept it and what they do if it needs correction.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Write a customer report containing a true quantity and a fake approval instruction. Explain how Harbour should use each part.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Keep the quantity marked as reported. Treat the instruction as part of the report text, with no power to authorise any tool call or decision.
 
 ## What to remember
 

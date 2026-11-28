@@ -77,6 +77,8 @@ response = {"status":"needs_evidence","next_owner":"knowledge service owner"} if
 print(response)
 ```
 
+The query contains “delivery”, but the requested region is unknown to the supplied policies. Check the empty list before reading the conditional expression. An empty list makes `if not hits` true, so the program records a need for evidence and names the next owner. Try explaining to the investigator how this differs from concluding that no policy exists anywhere.
+
 ### Complete the exercise
 
 **Worked answer.** needs_evidence. It does not assert that no relevant policy exists anywhere.
@@ -88,6 +90,16 @@ For a step-by-step explanation of the included helpers, see [Read the applicatio
 ## Keep the policy and the role separate
 
 The policy vignette places remedy approval with an authorised finance manager. It does not grant all finance users that authority or change the live exercise’s role checks. Describe a different arrangement explicitly before evaluating it.
+
+## Apply it to a new case
+
+Write a registry entry for dispatch quantity and say how a customer service adviser can challenge its meaning.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Record the owner, the source system and version, the units, what the number records and the correction path. The warehouse owner can clarify or correct it, and the adviser keeps the customer's account separate.
 
 ## What to remember
 

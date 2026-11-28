@@ -40,7 +40,7 @@ Okhuysen and Bechky's distinctions help separate the mechanism from what it supp
 
 ## Representation is not accepted authority
 
-The course's digital twin makes an especially useful example. A model receives information about a person and speaks in a configured style. In an organisation, the same pattern could create a procurement assistant described as “our purchasing manager”.
+Consider a digital twin used as a spokesperson. A model receives information about a person and speaks in a configured style. In an organisation, the same pattern could create a procurement assistant described as “our purchasing manager”.
 
 The name and voice do not confer that manager's authority. A supplier may nevertheless interpret an answer as a commitment. Agree how the assistant identifies its role, which claims it can make, and which requests must reach a person. This is a design of representation and responsibility as well as a prompt-writing task.
 
@@ -93,6 +93,8 @@ else:
     raise AssertionError("The scope boundary failed")
 ```
 
+The requested case belongs to south while the call supplies north. Follow the two exits from `try`. A permission error reaches the expected message. If the lookup unexpectedly succeeds, the `else` block raises a test failure. This reverses the usual intuition that success always makes a test pass. Here Harbour needs evidence that a forbidden read was stopped.
+
 ### Complete the exercise
 
 **Worked answer.** No. Trusted identity and application policy determine scope.
@@ -128,6 +130,16 @@ Before reading the worked direction, write a short response covering: the affect
 Allow selected case and policy reads, reject unknown capabilities and stop within the declared budget. Return evidence and unresolved questions to the investigator. Do not grant credit, payment or replacement authority because the model requests it.
 
 Other arrangements can be defensible. Check that the proposal names who accepts the work, preserves unavailable evidence and distinguishes technical execution from a business outcome.
+
+## Apply it to a new case
+
+A request could be a damaged delivery or an invoice complaint. Design what the assistant says while the transfer is awaiting acceptance.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+State which ambiguity needs clarification and show that the referral is pending. Keep the intake owner responsible until the receiving team accepts it.
 
 ## What to remember
 

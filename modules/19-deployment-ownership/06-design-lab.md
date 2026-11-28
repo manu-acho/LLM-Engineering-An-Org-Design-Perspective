@@ -58,6 +58,8 @@ handover={"purpose":"evidence preparation","exclusions":["payments","real custom
 print(handover)
 ```
 
+Follow the handover during a lost response. Engineering owns service recovery and operations owns the outstanding case. The recovery field tells the next person to inspect current state before retrying. Which saved identifier would let them distinguish an already recorded decision from a request that never reached the service?
+
 ### Complete the exercise
 
 **Worked answer.** operations retains that responsibility; fixing a process does not itself resolve the customer problem.
@@ -65,6 +67,16 @@ print(handover)
 The notebook has a cell for checking an independent answer. For the business decision, also identify who receives the work, how they decide whether to accept it and what they do if it needs correction.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Write a three-line incident handover for an adviser taking over cases while the service is being restored.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+List affected cases and last known states, name the operations owner and next customer update, and state which evidence or approval still needs verification.
 
 ## What to remember
 

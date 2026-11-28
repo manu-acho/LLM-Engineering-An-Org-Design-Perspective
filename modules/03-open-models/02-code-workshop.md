@@ -14,6 +14,8 @@ The local neural example demonstrates computation. Random weights do not supply 
 
 [Company and supply-chain context](../../HARBOUR.md) · [Module 3 business situation](../../reference/harbour-learning-journey.md#module-3)
 
+Read the printed sizes by asking what each axis counts. The final dimension counts candidate tokens. In this exercise the weights start randomly, which lets you inspect the computation without relying on learned knowledge.
+
 ## Practical activity: Read dimensions from a real neural forward pass.
 
 A tensor is a numerical array. Its shape identifies the size of each dimension. A logit is a model score before conversion into probabilities.
@@ -43,6 +45,8 @@ assert result["shape"] == [1, 8]
 assert abs(sum(result["probabilities"]) - 1) < 1e-5
 ```
 
+Inside `local_inference()`, the input contains one sequence of three token numbers. The helper takes the scores at its last position and produces eight shares, one per possible next token. That explains the two numbers in `[1, 8]`. The sum check tolerates tiny rounding differences. Look up which word an index represents before trying to interpret its share. These weights were initialised randomly.
+
 ### Use the live model
 
 After [API setup](../../reference/live-model-guide.md), live mode sends an actual request with the exercise’s fictional data. With live mode off, this block reports that it skipped the request. When a result is returned, read its status and any facts separately from the wording.
@@ -67,6 +71,16 @@ The notebook has a cell for checking an independent answer. For the business dec
 The [further learning guide](../../reference/further-learning.md) offers optional alternative explanations. The full shared implementation is included in the checkout; no source course is needed to run this lesson.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Keep the same vocabulary and imagine a batch with two equally long input sequences. Describe which output dimension grows and what still needs a factual test.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+The first dimension grows to two sequences. The vocabulary axis remains unchanged. A separate test compares the returned claims with the source records.
 
 ## What to remember
 

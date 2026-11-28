@@ -58,6 +58,8 @@ review={"execution":["stop reason","duration","source version"],"work":["rework"
 print(review)
 ```
 
+Sort the proposed measures by where they can be observed. Duration and stop reason can come from the software run. Rework and waiting require records of what people did afterwards. Pick one case identifier that could connect those observations. Without it, two plausible dashboards could describe different groups of cases.
+
 ### Complete the exercise
 
 **Worked answer.** No. It records selected operations; organisational consequences require observations at the appropriate task boundary.
@@ -65,6 +67,16 @@ print(review)
 The notebook has a cell for checking an independent answer. For the business decision, also identify who receives the work, how they decide whether to accept it and what they do if it needs correction.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Build a review note for five successful traces and two unresolved referrals. Name the additional record the process owner should inspect.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Retain all seven runs and link them to queue and case-resolution records. Check who owns the referrals and whether the expected work occurred after the logged steps.
 
 ## What to remember
 

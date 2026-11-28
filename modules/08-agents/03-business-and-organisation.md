@@ -102,6 +102,8 @@ responsibilities = [{"stage":"draft","minutes":3,"owner":"application support"},
 print("Illustrative work minutes:",sum(row["minutes"] for row in responsibilities))
 ```
 
+Read one row per stage and add the minutes across all three. Drafting accounts for 3 minutes of the 23-minute total in this illustration. On paper halve just the drafting time while holding the other stages fixed. How much time is still spent after a draft exists? The owners in the other two rows will experience that work.
+
 ### Complete the exercise
 
 **Worked answer.** Twenty-three minutes. This does not include waiting and is not measured operating evidence.
@@ -145,6 +147,16 @@ A replacement does not automatically imply a refund or credit. The commercial tr
 ## Research extension: examine the wider arrangement
 
 [Governance and accountability](../../reference/research/08-governance-and-accountability.md#put-decisions-near-knowledge-while-examining-the-costs). Compare the location of relevant knowledge with the right to decide. An agent summary changes communication but does not remove the cost of transferring meaning.
+
+## Apply it to a new case
+
+An authorised replacement is recorded while stock availability is uncertain. Draft the customer update and assign ownership.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Say that a replacement was approved and that fulfilment timing is being checked. The case owner coordinates stock and transport and confirms the next customer update.
 
 ## What to remember
 

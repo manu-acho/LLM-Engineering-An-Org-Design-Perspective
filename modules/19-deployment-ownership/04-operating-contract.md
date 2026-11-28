@@ -60,6 +60,8 @@ release={"code_version":"learning-release","dependency_lock":"uv.lock","database
 print(release)
 ```
 
+Find the dependency lock, database compatibility and restore flag in the release record. The lock identifies the packages to reinstall. The restore flag records whether recovery has been tried. Reinstalling the same software alone does not recover saved decisions. What case would you reopen to check a restored database?
+
 ### Complete the exercise
 
 **Worked answer.** No. Data compatibility and recovery must be planned and tested separately.
@@ -67,6 +69,16 @@ print(release)
 The notebook has a cell for checking an independent answer. For the business decision, also identify who receives the work, how they decide whether to accept it and what they do if it needs correction.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Before rolling back code after a data change, list one check and one action required to protect cases.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Verify the earlier code can read the current data or test restoring a compatible backup. Reconcile records written after the backup so no case is silently lost.
 
 ## What to remember
 

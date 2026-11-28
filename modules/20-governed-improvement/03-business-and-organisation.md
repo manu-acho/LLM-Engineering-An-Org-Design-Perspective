@@ -58,6 +58,8 @@ failures={"crushed-box policy not retrieved":"retrieval query or index","unsuppo
 print(failures)
 ```
 
+Treat each mapping as a starting hypothesis. A missed policy suggests inspecting the query and selected records. An unsupported quantity suggests comparing source values with the draft. A growing queue may call for observing review work. Pick the earliest point where the evidence diverged before proposing a model change.
+
 ### Complete the exercise
 
 **Worked answer.** No. The intervention should address the mechanism supported by the evidence.
@@ -85,6 +87,16 @@ Other arrangements can be defensible. Check that the proposal names who accepts 
 [Governance and accountability](../../reference/research/08-governance-and-accountability.md#accountability-can-redistribute-burdens). Improvement decisions should examine whose performance becomes visible and who can contest the measure.
 
 [Process architecture](../../reference/research/09-process-architecture.md#variation-is-not-automatically-a-defect). A frequent variant can be useful repair or avoidable rework. Investigate its purpose before promoting a policy that removes it.
+
+## Apply it to a new case
+
+An adviser reports repeated errors from old policy while the model follows the prompt correctly. Choose a proposed change and the evidence to collect.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Check source selection and validity, then repair the retrieval or ownership path. Test on cases requiring the current policy before considering prompt changes.
 
 ## What to remember
 

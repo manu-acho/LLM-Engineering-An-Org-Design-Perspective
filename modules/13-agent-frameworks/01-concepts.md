@@ -22,7 +22,7 @@ Harbour has teams experimenting with different agent frameworks. One prefers Goo
 
 A useful comparison holds the task reasonably stable and inspects the differences in execution, context, tool access, state and recovery. A popularity list or a count of successful demonstrations cannot tell Harbour which design fits its operating requirements.
 
-The course's fifth week deliberately repeats a small board-and-file task across frameworks, then combines workers. That gives us a concrete basis for understanding both common patterns and important differences.
+In the local comparison, start with H-17 and the north region. Plain Python and a LangGraph workflow can both return the recorded difference and a review status. Compare those fields before considering what the extra framework machinery buys the team.
 
 ## Separate model, framework, protocol and application
 
@@ -52,7 +52,7 @@ A **transaction** groups database work under defined consistency rules. It can p
 
 ## Agent-to-agent communication
 
-**A2A**, or Agent2Agent, supplies a protocol for communicating with remote agents. The course includes a local concierge that delegates translation through a remote agent's advertised interface. The concierge uses an agent card describing that service.
+**A2A**, or Agent2Agent, supplies a protocol for communicating with remote agents. For example, a Harbour assistant could ask a separately operated translation service to translate a customer's report. An agent card would describe the remote service. This is a design option. The local comparison in this module runs inside Python.
 
 A2A concerns communication between agent services. MCP, developed in Module 14, concerns interfaces to tools and context. They can be used together. Neither protocol establishes that one business unit has a mandate to act for another. The [A2A overview](https://a2a-protocol.org/latest/topics/what-is-a2a/) explains the communication scope; business ownership and service agreements remain application and organisational choices.
 
@@ -98,6 +98,8 @@ contract={"same_case":True,"source_ids_retained":True,"uncertainty_retained":Tru
 print(contract)
 ```
 
+Read the contract as promises an implementation will be checked against. A true value attached to “source IDs retained” is a requirement written by the author. To verify it, take one ID from the input and find it in the actual returned contribution. Do the same for a piece of uncertainty, which can disappear even when the number survives.
+
 ### Complete the exercise
 
 **Worked answer.** No. The business contract should remain explicit across implementations.
@@ -105,6 +107,16 @@ print(contract)
 The notebook has a cell for checking an independent answer. For the business decision, also identify who receives the work, how they decide whether to accept it and what they do if it needs correction.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Compare simple Python with a framework for a workflow that must resume tomorrow. Specify one test that applies to both.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Require both to save and reopen the same proposal revision and preserve uncertain quantities. Choose the implementation whose persistence and support fit the work.
 
 ## What to remember
 

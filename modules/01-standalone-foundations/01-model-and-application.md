@@ -72,6 +72,20 @@ For H-17, the application can prepare a brief for an adviser, who can check the 
 
 This experiment can wait until after the first Python lesson. The [live-model guide](../../reference/live-model-guide.md) prepares the API configuration. The matching notebook adds a real request and records the returned model, status, usage and duration. Inspect every factual claim. In a development run, the model inferred shipped quantity from an order record; the source did not establish that inference. The [worked experiment record](../../reference/worked-model-experiments.md) explains this observed failure and the later corrections.
 
+## Apply it to a new case
+
+Harbour's order says twelve and the customer says ten, but the dispatch record is unavailable. Write the two sentences the adviser could receive and name who should act next.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Order O-17 records twelve boxes and the customer reports ten. The difference between those two accounts is two boxes, but dispatch, actual receipt and cause remain unresolved. Customer service should ask the warehouse for the dispatch record.
+
+### Follow the values in the notebook
+
+Read `lab.build_brief(lab.CASE)` from the inside out. `lab.CASE` is the collection of records on the desk. The parentheses hand those records to a named piece of code. The equals sign gives the returned brief a name so the next line can display it. Find 12 beside the order and 10 beside the customer's report before looking at the difference of two. Which record would you open if the customer corrected the ten?
+
 ## What to remember
 
 The phone example estimates which word follows a phrase. At Harbour, ordinary code can calculate a difference, and a language model can put that calculation into words. The records still determine which claims the adviser can support.

@@ -14,6 +14,8 @@ Inspect whether the returned object is an answer or a request to fetch evidence 
 
 [Company and supply-chain context](../../HARBOUR.md) · [Module 2 business situation](../../reference/harbour-learning-journey.md#module-2)
 
+The local cell reads the allowed argument names. In the live cell, inspect the status and whether the response actually contains a tool call before reading its identifier. An inspection of a model proposal is a different step from carrying out the lookup.
+
 ## Practical activity: Inspect the actual response object before hiding it behind a helper.
 
 The SDK returns an object with named attributes such as status and output. A function_call is an output item requesting an operation; it is not a receipt proving the operation ran.
@@ -42,6 +44,8 @@ print(TOOLS[0]["parameters"])
 assert TOOLS[0]["parameters"]["additionalProperties"] is False
 ```
 
+In `TOOLS[0]["parameters"]`, zero selects the first tool description and the word in brackets opens its input rules. Find the rule for extra fields. A value of `False` tells a caller which request shape is allowed. Follow the lookup in Lesson 2.2 to see where application code also checks access when a request arrives.
+
 ### Use the live model
 
 After [API setup](../../reference/live-model-guide.md), live mode sends an actual request with the exercise’s fictional data. With live mode off, this block reports that it skipped the request. When a result is returned, read its status and any facts separately from the wording.
@@ -68,6 +72,16 @@ The notebook has a cell for checking an independent answer. For the business dec
 The [further learning guide](../../reference/further-learning.md) offers optional alternative explanations. The full shared implementation is included in the checkout; no source course is needed to run this lesson.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Imagine two responses arrive out of order for the same case. Specify the two checks the application needs before displaying either result.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Match the call identifier to the right outstanding request and verify the caller may read the case. A correct match does not convey permission. Track completion separately from the fragments displayed.
 
 ## What to remember
 

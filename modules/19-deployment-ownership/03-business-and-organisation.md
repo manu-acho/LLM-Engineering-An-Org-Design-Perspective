@@ -58,6 +58,8 @@ evidence={"process_responds":True,"policy_source_available":False,"customer_reso
 print(evidence)
 ```
 
+Read the evidence record as three questions an incident lead might ask. Is the process responding? Is the policy source available? Is the customer case resolved? Only the first is true here. Identify which check could still return a healthy response while investigators are unable to finish their work.
+
 ### Complete the exercise
 
 **Worked answer.** No. Readiness must account for the dependencies required by the declared task.
@@ -83,6 +85,16 @@ Other arrangements can be defensible. Check that the proposal names who accepts 
 ## Research extension: examine the wider arrangement
 
 [Infrastructure and standards](../../reference/research/07-infrastructure-and-standards.md#growth-requires-more-than-an-open-interface). A release enters an installed base. Track which prompt, schema, source and policy versions coexisted, including maintenance work outside the deployed service.
+
+## Apply it to a new case
+
+The process health check passes while the policy source is unavailable. Write the support alert and the instruction to advisers.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Report the policy dependency failure even though the process responds. Use the manual lookup or review route and avoid treating affected drafts as policy-supported.
 
 ## What to remember
 

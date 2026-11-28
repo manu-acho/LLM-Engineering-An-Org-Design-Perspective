@@ -85,6 +85,8 @@ assert history[0]["gradient"] == -10.0
 assert weight == 1.875
 ```
 
+Work through the first update before running the loop. With weight zero, the predictions for inputs 1 and 2 are both zero. Against targets 2 and 4 the squared errors are 4 and 16, averaging 10. The gradient is −10. Subtracting 0.1 times that gradient moves the weight to 1. Now predict both outputs again. This is what one learning step changed.
+
 ### Complete the exercise
 
 **Worked answer.** One. The initial gradient is minus ten, and subtracting 0.1 times that gradient increases the weight from zero to one.
@@ -106,6 +108,16 @@ assert update(2.,0.,.1) == 2.
 ```
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Describe what happens if a feature weight increases while that feature is present, then name an evaluation case that could expose an unwanted effect.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+The feature pushes its associated score further in the direction of the increase. Test an unrelated message containing the same word to see whether the rule overreacts.
 
 ## What to remember
 

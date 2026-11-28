@@ -98,6 +98,8 @@ assert "decide" in rights["manager"]
 print(rights)
 ```
 
+Read `rights["investigator"]` as “open the investigator's set of allowed actions.” The word `in` tests whether an action occurs in that set. Run the same membership question for the manager and compare the two truth values. Changing this teaching dictionary shows how a rule is represented. A real service has to check that rule when somebody actually submits a decision.
+
 ### Complete the exercise
 
 **Worked answer.** The manager holds the stated right. A model writing manager in its output does not acquire that role.
@@ -127,6 +129,16 @@ The proposed finance approver is an authorised manager. The `manager` role holds
 ## Research extension: examine the wider arrangement
 
 [Governance and accountability](../../reference/research/08-governance-and-accountability.md#four-terms-that-answer-different-questions). A valid tool permission does not establish business authority. Identify the decision right and the actor who must explain a disputed action.
+
+## Apply it to a new case
+
+Draw the steps for a credit that is suggested with valid evidence but then refused. Mark who controls each step and what the account should show.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+The assistant drafts a suggestion, an authorised manager declines it, and Finance has no approved command to execute. The account remains unchanged. The case record can retain the decision and its reason.
 
 ## What to remember
 

@@ -98,6 +98,8 @@ proposal={"accepted_by":"investigator","review_limit":"requires current case and
 print(proposal)
 ```
 
+Trace two different failures through the proposal. If the tool service stops, the platform owner restores it. If a customer still needs an update, operations owns that work during the outage. Read the review limit before deciding whether an investigator can use an older result while waiting.
+
 ### Complete the exercise
 
 **Worked answer.** No. Acceptance, investigation and remedy authority remain explicit work.
@@ -105,6 +107,16 @@ print(proposal)
 The notebook has a cell for checking an independent answer. For the business decision, also identify who receives the work, how they decide whether to accept it and what they do if it needs correction.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+A proposal shows correct stored drafts but no evidence that another team used them. State a condition for keeping the pilot narrow.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Ask the receiving team to record acceptance and returns and compare preparation and follow-up on a named sample. Keep the pilot bounded until that evidence supports widening it.
 
 ## What to remember
 

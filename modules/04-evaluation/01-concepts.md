@@ -46,7 +46,7 @@ An **algorithm** is a procedure for solving a problem. Imagine checking every pa
 
 Translating the first procedure into a faster language can help. Changing the procedure can help more. If a model does both, attribute the gain carefully. The improvement is not necessarily a property of the target language alone.
 
-The course's maximum-subarray example illustrates this. The task is to find the consecutive section of a numerical sequence with the greatest sum. One algorithm tries many possible sections. Another maintains a running best. The mathematical task is the same; the amount of work differs.
+Consider a small programming problem. The task is to find the consecutive section of a numerical sequence with the greatest sum. One algorithm tries many possible sections. Another maintains a running best. The mathematical task is the same; the amount of work differs.
 
 ## Measurement needs boundaries
 
@@ -90,6 +90,8 @@ correct = sum(a == b for a, b in zip(truth, predictions))
 print("Correct:", correct, "Cases:", len(truth), "Accuracy:", correct / len(truth))
 ```
 
+Lay the four true labels beside the four guesses. The pairs are review/clear, review/clear, clear/clear and clear/clear. `zip` forms those pairs in order, and Python counts each successful equality test as one when adding. Two of four gives 0.5 accuracy. Circle the two mistakes and identify exactly whose cases an “always clear” rule would miss.
+
 ### Complete the exercise
 
 **Worked answer.** 0.5. The score describes these cases and does not show that the population is representative.
@@ -97,6 +99,16 @@ print("Correct:", correct, "Cases:", len(truth), "Accuracy:", correct / len(trut
 The notebook has a cell for checking an independent answer. For the business decision, also identify who receives the work, how they decide whether to accept it and what they do if it needs correction.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Choose two easy cases and two troublesome cases for an evaluation. State one behaviour all four should meet and one business measure to observe separately.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Use routine quantity comparisons and difficult cases such as missing evidence or conflicting reports. Every draft should preserve source and uncertainty. Follow case resolution separately from draft quality.
 
 ## What to remember
 

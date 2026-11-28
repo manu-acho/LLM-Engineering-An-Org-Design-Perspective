@@ -20,7 +20,7 @@ Diagnose a task cycle or dependency that prevents an apparently parallel plan fr
 
 A YAML file is structured text. Indentation groups fields. A key such as `agent` identifies a configured contributor; a `context` list names earlier outputs. A folded block introduced with `>` combines multiple written lines into a text value. The file is not Python, but the program can load it and use its values to construct Python objects.
 
-In the course's reference projects, agent configuration describes role, goal and backstory. Task configuration describes work, expected output and assigned agent. An `expected_output` description tells a model what is wanted. It does not independently test whether the output exists or is correct.
+In a configuration-based implementation, agent settings can describe a role, goal and background. Task configuration describes work, expected output and assigned agent. An `expected_output` description tells a model what is wanted. It does not independently test whether the output exists or is correct.
 
 ## A dependency is more than an ordering preference
 
@@ -75,6 +75,8 @@ print("Ready:",ready)
 assert ready == ["policy"]
 ```
 
+Try the dependency test for “compare” with only records in `done`. The symbol `<=` between sets asks whether every prerequisite is already present. Policy is missing, so compare must wait. Add policy to the completed set in a copy and run the selection again. Explain why the code also excludes a task that has already finished.
+
 ### Complete the exercise
 
 **Worked answer.** policy is ready. compare still needs its other prerequisite.
@@ -96,6 +98,16 @@ assert ready({"a":[],"b":["a"]},["a"]) == ["b"]
 ```
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Remove one required source from the task settings. State what changes for the investigator and which test should catch it.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+The draft can now proceed without that contribution. A negative test should require missing or conflicting evidence to remain visible rather than be treated as a complete brief.
 
 ## What to remember
 

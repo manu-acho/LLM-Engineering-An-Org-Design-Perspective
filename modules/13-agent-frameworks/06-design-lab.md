@@ -75,6 +75,8 @@ print(requirements)
 assert requirements["remote_worker"]=="not required"
 ```
 
+Read “required” as a condition an option must satisfy. Durable review and source tracing appear in that category here. A remote worker is optional for this case. To test an option, describe the observation you would expect after stopping and reopening a review. That gives the selection decision a practical criterion.
+
 ### Complete the exercise
 
 **Worked answer.** No. Choosing one would add a service boundary that needs its own justification and controls.
@@ -82,6 +84,16 @@ assert requirements["remote_worker"]=="not required"
 The notebook has a cell for checking an independent answer. For the business decision, also identify who receives the work, how they decide whether to accept it and what they do if it needs correction.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Draft two terms of the agreement between a service owner and the team consuming its outputs.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+State what each important field establishes and how changes are announced. State who handles an incomplete result or a disputed definition.
 
 ## What to remember
 

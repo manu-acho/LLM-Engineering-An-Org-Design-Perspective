@@ -52,7 +52,7 @@ The [routines review](../../reference/research/05-routines.md) helps interpret a
 
 Decide which information is an authoritative business record and which is a temporary model aid. A remembered interpretation should not silently become policy for later cases. Give staff a route to challenge, correct and trace the source of recurring claims.
 
-The course's separation of researcher tools, account resources and action tools is useful for asking these questions. It is an inspectable software arrangement, not evidence that an equivalent business operating model has been established.
+At Harbour the assistant can read the case and search for a policy. The review service separately checks who may record a decision. Trace those two boundaries when deciding which team should respond to a wrong quantity and which team handles an unauthorised decision attempt.
 
 ## Integration changes possibilities unevenly
 
@@ -90,6 +90,8 @@ service={"capability":"read_case","service_owner":"case platform","data_owner":"
 print(service)
 ```
 
+Take “read_case” out of service on paper. The case platform team owns the service, operations records owns the data and the investigation assistant consumes it. Find the field for each responsibility. Who should receive the incident if the connection works but a delivery figure in the source is wrong?
+
 ### Complete the exercise
 
 **Worked answer.** case platform is the named service owner; source corrections remain a separate responsibility.
@@ -117,6 +119,16 @@ Other arrangements can be defensible. Check that the proposal names who accepts 
 [Process architecture](../../reference/research/09-process-architecture.md#activities-events-roles-and-objects). Separate the agent-run identifier from complaint, order, shipment and invoice identifiers. Explain which relationships are needed to reconstruct a disputed remedy.
 
 [Infrastructure and standards](../../reference/research/07-infrastructure-and-standards.md#worked-design-a-quantity-agreement). A shared schema needs agreed meaning and a correction owner. Use the proposed quantity agreement as a design exercise, without assuming the lab implements every provision.
+
+## Apply it to a new case
+
+A shared lookup is about to rename a source field. Outline who needs to act before the change is deployed.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+The lookup owner informs consuming teams and publishes the changed meaning or schema. Consumers run a compatibility test and agree a transition if needed.
 
 ## What to remember
 

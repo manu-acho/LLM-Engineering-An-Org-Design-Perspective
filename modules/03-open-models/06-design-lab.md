@@ -93,6 +93,8 @@ for name, path in paths.items():
     print(name, " -> ".join(path))
 ```
 
+The dictionary holds two routes as lists. `paths.items()` supplies each route name together with its steps. The arrow in `join` turns a list into a readable path for display. Point to the step that moves information to a provider. On the local route, name the person who would maintain the model performing that step.
+
 ### Use the live model
 
 After [API setup](../../reference/live-model-guide.md), live mode sends an actual request with the exercise’s fictional data. With live mode off, this block reports that it skipped the request. When a result is returned, read its status and any facts separately from the wording.
@@ -114,6 +116,16 @@ A failed or incomplete result must remain visible. The [live-model guide](../../
 The notebook has a cell for checking an independent answer. For the business decision, also identify who receives the work, how they decide whether to accept it and what they do if it needs correction.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+A colleague disputes an assignment after the record has been circulated. Design the correction and what other people should see.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Keep the disputed assignment visible as under review, verify it with the meeting owner and the named colleague, then publish and communicate the corrected result.
 
 ## What to remember
 

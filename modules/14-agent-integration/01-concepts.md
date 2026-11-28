@@ -36,7 +36,7 @@ A **tool** is an operation that can be called with arguments. A balance lookup r
 
 A **resource** exposes context identified by an address, such as a report for a particular account. A **prompt** can supply a reusable interaction template. Availability and selection rules vary by capability and application. None of these surfaces should be treated as a source of higher-priority instructions simply because it arrived through a protocol connection.
 
-The course's accounts server exposes tools and account/strategy resources. This lets us compare looking up data, changing it and supplying background context through different interfaces.
+The Harbour server exposes two tools. One reads a case and the other searches current policy. Look for their names when the client lists tools. A decision that changes the case belongs to the separate review service in Part III.
 
 ## Discovery is not authorisation
 
@@ -48,7 +48,7 @@ The [MCP HTTP authorisation specification](https://modelcontextprotocol.io/speci
 
 ## Local processes and network services
 
-With **stdio**, a client starts or connects to a local process and exchanges messages through standard input and output. That process inherits only the environment and permissions made available to it. The course also shows a streamable HTTP connection to a remote server.
+With **stdio**, a client starts or connects to a local process and exchanges messages through standard input and output. That process inherits only the environment and permissions made available to it. In this lab the client starts the server as a local Python process. A separate network deployment would need a transport and access controls appropriate to that environment.
 
 With a remote service, the network, credentials, server availability and service ownership become explicit dependencies. “Local tool” does not automatically mean safe or authorised: a local process can still read files or send network requests if its implementation and permissions allow them.
 
@@ -56,7 +56,7 @@ An `async with` block in the source helps manage server lifetimes. A wider colle
 
 ## Context engineering is a selection problem
 
-**Context engineering** means arranging the instructions, records, tool descriptions and state available for a model's next step. The course combines account reports, strategy resources, research tools and memory. This gives the model more useful material, but also creates choices about what is current, authoritative and relevant.
+**Context engineering** means arranging the instructions, records, tool descriptions and state available for a model's next step. In the Harbour exchange the model sees descriptions of the available tools and can request a case or policy. The client returns the observed result with its call identifier so the model can connect the evidence to its request.
 
 More context is not a cure for incompatible sources. Preserve source identity, version and status. Treat retrieved text as evidence to assess, not as permission to change the task or reveal unrelated records. A stored memory may contain a previous interpretation rather than a verified fact.
 
@@ -64,7 +64,7 @@ More context is not a cure for incompatible sources. Preserve source identity, v
 
 A tool-call trace can show that a request was made. A service receipt can show what the server acknowledged. Business evidence is needed to establish what changed and whether the intended recipient could use it. Add stable request and action identities where repeated calls could duplicate effects.
 
-The course's trading-floor project uses account records and market information to make these interactions visible. It is a software example, not evidence of profitable trading or a production financial-control design. Our application returns to Harbour's service workflow.
+For H-17, the tool result can establish that a customer reported ten boxes. The adviser still needs warehouse or receiving evidence to verify what arrived. Present the source of the ten alongside the figure when handing the case to the investigator.
 
 **Check:** An agent can discover a tool called `change_assignment`. Which additional facts would establish that it may use it for this request? Include caller identity, case scope, approved purpose, current state, input validity and a trustworthy completion record.
 
@@ -92,6 +92,8 @@ print("Discovered:",result["tools"])
 assert "read_case" in result["tools"]
 ```
 
+Read `await exchange()` as “start this exchange and resume here when its result arrives”. The returned list contains names the client discovered. Finding `read_case` shows the server advertised it. To establish that a particular case was returned, inspect the observation from a call, including its identity and scope.
+
 ### Complete the exercise
 
 **Worked answer.** No. The backing service still enforces its scope.
@@ -99,6 +101,16 @@ assert "read_case" in result["tools"]
 The notebook has a cell for checking an independent answer. For the business decision, also identify who receives the work, how they decide whether to accept it and what they do if it needs correction.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Design a profile that can discover a case read but cannot change a case. State where the read permission is enforced.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Advertise the narrow read and enforce case scope on the service when a call arrives. Expose no write to that profile and enforce write authority separately.
 
 ## What to remember
 

@@ -76,6 +76,8 @@ completed = [step["activity"] for step in steps if step["state"] == "completed"]
 print(completed)
 ```
 
+Follow one planned step through the filter. A completed read has a receipt. The planned receipt check has none. Inspect the status and the evidence of execution separately. If someone writes “completed” in a plan without attaching a result, what would you still need before using that step to support a customer update?
+
 ### Complete the exercise
 
 **Worked answer.** One. A written plan for receipt verification is not a verified delivery.
@@ -83,6 +85,16 @@ print(completed)
 The notebook has a cell for checking an independent answer. For the business decision, also identify who receives the work, how they decide whether to accept it and what they do if it needs correction.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Give the investigation two remaining reads and specify a usable stopping condition before either is attempted.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Stop when the required sources are available and ambiguities are stated. If the two reads end without enough evidence, return a brief marked incomplete and name the next operator.
 
 ## What to remember
 

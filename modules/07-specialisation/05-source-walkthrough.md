@@ -14,6 +14,8 @@ Trace saved weights, adapter identity and reload behaviour before claiming a tra
 
 [Company and supply-chain context](../../HARBOUR.md) · [Module 7 business situation](../../reference/harbour-learning-journey.md#module-7)
 
+Read the base revision and the split between training and test first. The marked download step adds a real adapter run. Reloading needs the same base and tokenizer that the adapter expects.
+
 ## Practical activity: Train and reload a real text-classification LoRA adapter.
 
 
@@ -39,6 +41,8 @@ from ai_orgdesign.model_revisions import BERT_REVISION
 assert not set(text for text,label in TRAIN) & set(text for text,label in TEST)
 print("Train examples:",len(TRAIN),"Test examples:",len(TEST),"Revision:",BERT_REVISION)
 ```
+
+The two set expressions keep just the text from the labelled examples. Their intersection checks whether any identical text occurs in both groups. It cannot detect two different phrasings of the same case. The printed revision identifies the base used for the optional adaptation run. Record it when comparing saved results.
 
 ### Run the pinned local model
 
@@ -68,6 +72,16 @@ The notebook has a cell for checking an independent answer. For the business dec
 The [further learning guide](../../reference/further-learning.md) offers optional alternative explanations. The full shared implementation is included in the checkout; no source course is needed to run this lesson.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+A reloaded adapter uses a different tokenizer revision. Write a handover check and the decision if the saved revisions cannot be recovered.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Compare the base and tokenizer identifiers with the saved record, then reproduce a known example. Hold the release if the matching bundle cannot be reconstructed.
 
 ## What to remember
 

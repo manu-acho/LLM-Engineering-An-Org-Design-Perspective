@@ -14,6 +14,8 @@ Trace actual model-proposed lookups through scope checks, tool execution and obs
 
 [Company and supply-chain context](../../HARBOUR.md) · [Module 9 business situation](../../reference/harbour-learning-journey.md#module-9)
 
+First read the allowed tool names and identify the missing payment operation. In the live output, inspect the selected reads, their observations and the stop reason. An advertised tool is a capability the application can choose to validate.
+
 ## Practical activity: Let a live model choose read-only investigation steps.
 
 
@@ -38,6 +40,8 @@ from ai_orgdesign.agent_loop import TOOLS
 print("Permitted capabilities:",[tool["name"] for tool in TOOLS])
 assert "approve_payment" not in [tool["name"] for tool in TOOLS]
 ```
+
+Read the list expression as “take the name from each tool description”. This gives the names the application exposes. The assertion checks membership in that list. To trace a real request, follow the live cell from a model proposal through the application's lookup to the observation returned to the model. The list printed in the offline cell alone has executed zero lookups.
 
 ### Use the live model
 
@@ -65,6 +69,16 @@ The notebook has a cell for checking an independent answer. For the business dec
 The [further learning guide](../../reference/further-learning.md) offers optional alternative explanations. The full shared implementation is included in the checkout; no source course is needed to run this lesson.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Limit an investigation to one lookup and assume the resulting record lacks a delivery count. Write the outcome the program should return to the adviser.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Show the record found, the missing count and why the run stopped. Keep the case open with someone assigned to follow up.
 
 ## What to remember
 

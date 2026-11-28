@@ -16,6 +16,8 @@ A larger neural model could write more fluent text without acquiring a missing d
 
 [Company and supply-chain context](../../HARBOUR.md) · [Module 1 business situation](../../reference/harbour-learning-journey.md#module-1)
 
+Read the three scores as a list of relative preferences. The lab converts them into probabilities. Compare the original and shifted scores to see which comparison stays constant. The example supplies these scores by hand before discussing how a real model produces them.
+
 ## What carries across?
 
 The tiny model introduced representation, training, conditional probability, token selection and stopping. These ideas also help explain neural language models. The implementation differs substantially. A modern neural LLM does not normally keep only a table of adjacent word counts.
@@ -69,6 +71,25 @@ Why is the word-count lab a legitimate learning example, and what would be misle
 **Worked response:** it actually estimates a small language model and performs inference, making probability and decoding inspectable. It would be misleading to claim that it has neural embeddings, attention, broad language competence, reliable reasoning about deliveries or the capabilities of a production LLM.
 
 The [technology chapter](../../reference/research/06-technology-in-practice.md#an-evidence-path-without-skipped-steps) connects this discipline to organisational claims: demonstrate the operation that was tested, then identify the further evidence needed for a broader conclusion.
+
+## Apply it to a new case
+
+Change a three-token score example from `[1, 0, -1]` to `[1, 1, -1]`. Predict the relationship between the first two probabilities and explain its meaning to an adviser.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+The first two scores now have equal probability under softmax. This is an equal preference between two possible text pieces in the example. It neither verifies an underlying claim nor gives the alternatives equal business authority.
+
+```python
+first, second, third = lab.softmax([1, 1, -1])
+assert first == second and first > third
+```
+
+### Follow the values in the notebook
+
+Treat the three scores as three competing next words. Softmax gives each score a positive weight and divides it by the total weight. The largest share should belong to the first word because its score is 1.0. In the temperature loop, follow that same first position in all three printed lists. A sharper preference changes the chance of selecting a word. How could you tell whether the underlying order record changed? You would have to inspect the record separately.
 
 ## What to remember
 

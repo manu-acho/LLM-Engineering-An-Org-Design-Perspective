@@ -63,6 +63,8 @@ assert not gate(baseline,candidate,human_approved=False)["promote"]
 print(gate(baseline,candidate,human_approved=True))
 ```
 
+Copying the baseline dictionary with a new cost keeps the named dataset and case count fixed. The gate then sees both reports and a separate human approval flag. Trace its stated reasons with approval set to false. Faster or cheaper output could be relevant evidence, but neither supplies a person's release decision.
+
 ### Complete the exercise
 
 **Worked answer.** No. These local numbers illustrate the rule; Lesson 20.2 supplies a measured model comparison.
@@ -70,6 +72,16 @@ print(gate(baseline,candidate,human_approved=True))
 The notebook has a cell for checking an independent answer. For the business decision, also identify who receives the work, how they decide whether to accept it and what they do if it needs correction.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Prepare a release record for a valid comparison without human approval, and decide whether to promote.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Retain both version identities, the cases and measures, and the absent approval. The candidate is not selected until the authorised decision is recorded.
 
 ## What to remember
 

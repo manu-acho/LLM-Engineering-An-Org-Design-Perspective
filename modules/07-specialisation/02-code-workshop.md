@@ -14,6 +14,8 @@ Inspect a low-rank update and distinguish trainable parameters from the fixed ba
 
 [Company and supply-chain context](../../HARBOUR.md) · [Module 7 business situation](../../reference/harbour-learning-journey.md#module-7)
 
+Treat the two learned tables as parts of one change. The reconstruction comparison checks the output before and after reloading. It tests reproducibility on the supplied input.
+
 ## Practical activity: Train and reconstruct the transparent linear update.
 
 
@@ -29,6 +31,8 @@ assert result["base_unchanged"] and result["reload_equal"]
 assert result["loss_after"] < result["loss_before"]
 ```
 
+Trace the three claims returned by `demo()`. The helper begins with a fixed base matrix, adjusts two smaller matrices on example pairs, saves its state, then loads it back. A smaller loss shows a closer fit to the training task. Matching outputs after reload check persistence. A separate equality check asks whether the original base moved. Each claim can fail independently.
+
 ### Complete the exercise
 
 **Worked answer.** It tests reconstruction of the saved model state. Business usefulness needs an appropriate task comparison.
@@ -39,6 +43,16 @@ The notebook has a cell for checking an independent answer. For the business dec
 The [further learning guide](../../reference/further-learning.md) offers optional alternative explanations. The full shared implementation is included in the checkout; no source course is needed to run this lesson.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+List what you must save to recreate the same low-rank output, and state a separate task test.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Retain both learned tables and the base transformation they change. Compare reconstructed outputs on the same inputs, then evaluate the actual routing or drafting task on held-out examples.
 
 ## What to remember
 

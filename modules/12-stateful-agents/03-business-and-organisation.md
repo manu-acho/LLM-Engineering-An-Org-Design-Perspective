@@ -91,6 +91,8 @@ review_capacity_per_hour=20
 print("Illustrative backlog growth per hour:",arrivals_per_hour-review_capacity_per_hour)
 ```
 
+Subtract 20 available reviews from 30 new cases each hour. At unchanged rates, ten more cases remain waiting after each hour. Work out the queue after a three-hour shift starting empty. Saving every pending draft protects the record, but someone still has to provide the review time.
+
 ### Complete the exercise
 
 **Worked answer.** Ten cases per hour. This is not a stable queue to which a steady-state waiting-time calculation should be applied without further conditions.
@@ -116,6 +118,16 @@ Other arrangements can be defensible. Check that the proposal names who accepts 
 ## Research extension: examine the wider arrangement
 
 [Governance and accountability](../../reference/research/08-governance-and-accountability.md#worked-arrangement-govern-a-remedy-rather-than-a-button). Link approval to a specified proposal version. Distinguish a technical stale-version refusal from evidence that a reviewer can obtain a timely corrected decision.
+
+## Apply it to a new case
+
+Thirty cases arrive per hour and reviewers complete twenty. Design an immediate response and a measure of its result.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+The backlog grows at ten cases per hour under those rates. Limit intake, add support or reassign work, and measure queue age and the treatment of urgent cases.
 
 ## What to remember
 

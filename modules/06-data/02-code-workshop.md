@@ -14,6 +14,8 @@ Prepare messages and labels without hiding missing information or changing the i
 
 [Company and supply-chain context](../../HARBOUR.md) · [Module 6 business situation](../../reference/harbour-learning-journey.md#module-6)
 
+The pipeline learns its vocabulary from the training messages and uses those columns to train the classifier. The test cell then supplies text without the labels to predict, and compares the predictions with expected destinations.
+
 ## Practical activity: Fit preprocessing on training data and inspect predictions.
 
 
@@ -29,6 +31,8 @@ print(list(zip(TEST, predictions)))
 print(model.classes_.tolist())
 ```
 
+Separate the input and answer in each pair in `TEST`. The list comprehension keeps only the text for prediction. The model, trained earlier by `fit_baseline()`, counts words and uses a learned classifier to choose a team. The final `zip` puts each prediction back beside the original pair so you can inspect an error without giving the model the answer.
+
 ### Complete the exercise
 
 **Worked answer.** CountVectorizer establishes the text columns; the classifier learns category relationships using them.
@@ -39,6 +43,16 @@ The notebook has a cell for checking an independent answer. For the business dec
 The [further learning guide](../../reference/further-learning.md) offers optional alternative explanations. The full shared implementation is included in the checkout; no source course is needed to run this lesson.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Add a new word only to an evaluation example. Predict what a properly fitted vocabulary should do when it transforms that example.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+The vocabulary should not gain a column. Transform uses the training mapping. Any effect comes from the other recognised features and the fitted classifier.
 
 ## What to remember
 

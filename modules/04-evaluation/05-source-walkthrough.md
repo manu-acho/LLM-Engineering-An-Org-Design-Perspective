@@ -14,6 +14,8 @@ Keep evaluation references out of model inputs and inspect actual generated rout
 
 [Company and supply-chain context](../../HARBOUR.md) · [Module 4 business situation](../../reference/harbour-learning-journey.md#module-4)
 
+The local cell checks that development and confirmation cases are separate. The live comparison supplies the cases to the model and checks the resulting routes afterwards. The expected route belongs to the evaluator.
+
 ## Practical activity: Measure actual generated routes rather than inventing a score.
 
 A reference label is an agreed target used for scoring. A split reserves different cases for different experiment stages; publicly visible teaching cases are not evidence of enterprise generalisation.
@@ -42,6 +44,8 @@ print("Development IDs:", DEVELOPMENT_IDS)
 print("Confirmation IDs:", CONFIRMATION_IDS)
 ```
 
+A set holds distinct case identifiers. The `&` operation finds identifiers shared by the development and confirmation sets. An empty intersection passes the check. Try drawing two overlapping lists on paper. If you tune the system after seeing the shared case, what would its later score tell you about performance on genuinely fresh work?
+
 ### Use the live model
 
 After [API setup](../../reference/live-model-guide.md), live mode sends an actual request with the exercise’s fictional data. With live mode off, this block reports that it skipped the request. When a result is returned, read its status and any facts separately from the wording.
@@ -67,6 +71,16 @@ The notebook has a cell for checking an independent answer. For the business dec
 The [further learning guide](../../reference/further-learning.md) offers optional alternative explanations. The full shared implementation is included in the checkout; no source course is needed to run this lesson.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Design a fair baseline-versus-model comparison for routing. State where the expected labels enter and how you would record an invalid result.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Use the same case list and routing rule, keep labels with the evaluator until after prediction, and record invalid results as failed cases in the denominator.
 
 ## What to remember
 

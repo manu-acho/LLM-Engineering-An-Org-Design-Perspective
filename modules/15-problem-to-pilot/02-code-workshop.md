@@ -14,6 +14,8 @@ Write acceptance examples that distinguish a useful contribution from a persuasi
 
 [Company and supply-chain context](../../HARBOUR.md) · [Module 15 business situation](../../reference/harbour-learning-journey.md#module-15)
 
+Read the plain-language cases before the routing function. For each case, compare the expected route with the actual route and then read passed. Try a case with two conditions to see which rule runs first.
+
 ## Practical activity: Specify acceptance cases before generating implementation code.
 
 
@@ -29,6 +31,8 @@ print(checks)
 assert all(row["passed"] for row in checks)
 ```
 
+The first value is text containing a proposed Python function. It becomes usable only after the restricted compiler accepts it. Follow the earliest return in the function for a case with a missing count and an invoice category. The missing-evidence branch wins. The acceptance checks exercise that order, which matters whenever more than one rule applies.
+
 ### Complete the exercise
 
 **Worked answer.** review. Agreement in quantity does not resolve a damage report.
@@ -39,6 +43,24 @@ The notebook has a cell for checking an independent answer. For the business dec
 The [further learning guide](../../reference/further-learning.md) offers optional alternative explanations. The full shared implementation is included in the checkout; no source course is needed to run this lesson.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Before changing code, write a case with a damage report and no customer count. State which rule should take priority and check the implementation.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+The current acceptance rule gives missing quantity priority and returns needs_evidence. If the process requires urgent damage escalation instead, obtain agreement and write the changed expectation first.
+
+```python
+from ai_orgdesign.code_generation import compile_routing
+
+route_damage = compile_routing(code)
+damage_no_count = {"category": "damage", "ordered": 8, "reported": None}
+assert route_damage(damage_no_count) == "needs_evidence"
+```
 
 ## What to remember
 

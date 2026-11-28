@@ -14,6 +14,8 @@ Identify the inference path and source of model weights before attributing a res
 
 [Company and supply-chain context](../../HARBOUR.md) · [Module 3 business situation](../../reference/harbour-learning-journey.md#module-3)
 
+Follow the example from a pinned model revision, to the tokenizer's input, to the newly generated pieces. The marked download switch controls whether the model is loaded. A printed revision and an actual loaded model are different results.
+
 ## Practical activity: Run a small instruction-following open model on CPU.
 
 
@@ -26,6 +28,8 @@ from ai_orgdesign.model_revisions import SMOL_REVISION
 print("Pinned SmolLM2 revision:", SMOL_REVISION)
 print("The download exercise below loads trained weights, unlike the random forward-pass exercise.")
 ```
+
+The printed revision is an identifier for a particular saved version of the model. Printing it does no inference. The download cell reaches the model only if its switch is enabled. When reading that cell, distinguish the identifier, the prompt and the generated text. Recording all three lets another engineer identify which model was asked which question.
 
 ### Run the pinned local model
 
@@ -50,6 +54,16 @@ The notebook has a cell for checking an independent answer. For the business dec
 The [further learning guide](../../reference/further-learning.md) offers optional alternative explanations. The full shared implementation is included in the checkout; no source course is needed to run this lesson.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Write a short diagnostic record for a model that loads and writes fluent notes but reports an unagreed commitment. Identify the intervention you would try first.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Record that loading and generation succeeded, quote the source wording and the unsupported output, and test an instruction or review rule that preserves tentative language on the same examples.
 
 ## What to remember
 

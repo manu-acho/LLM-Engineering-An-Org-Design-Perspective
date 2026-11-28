@@ -66,6 +66,8 @@ with TemporaryDirectory() as directory:
     assert registry.read()["current"]=="baseline"
 ```
 
+Proposing a candidate writes a version record. Read the registry afterwards and locate the version currently selected. It still says baseline. This gives a second person a chance to evaluate the candidate before changing what users receive. A saved candidate and an activated change are two observable events.
+
 ### Complete the exercise
 
 **Worked answer.** baseline. Recording a proposed change does not release it.
@@ -73,6 +75,16 @@ with TemporaryDirectory() as directory:
 The notebook has a cell for checking an independent answer. For the business decision, also identify who receives the work, how they decide whether to accept it and what they do if it needs correction.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Write the record for a proposal that may help Harbour handle missing sources. Say what should be active while evidence is still pending.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Record the candidate, failure addressed, comparison cases and owner. Keep the current approved version active pending evaluation and release approval.
 
 ## What to remember
 

@@ -14,6 +14,8 @@ Inspect a specialist contribution with its case identity, sources and unresolved
 
 [Company and supply-chain context](../../HARBOUR.md) · [Module 10 business situation](../../reference/harbour-learning-journey.md#module-10)
 
+The local cells show the source identifiers available to the specialist. If you run the live cell, compare the returned case and sources with that input before treating the contribution as usable.
+
 ## Practical activity: Obtain and accept a real specialist contribution.
 
 
@@ -38,6 +40,8 @@ from ai_orgdesign.case_data import get_case
 case = get_case()
 print("Permitted evidence sources:",case["source_ids"])
 ```
+
+The offline cell opens the case and prints the source IDs available to the specialist. Think of them as the documents on its desk. In the model-backed step compare every returned source to that list and the returned case identity to H-17. A contribution naming a real document from a different case still needs to be rejected.
 
 ### Use the live model
 
@@ -64,6 +68,16 @@ The notebook has a cell for checking an independent answer. For the business dec
 The [further learning guide](../../reference/further-learning.md) offers optional alternative explanations. The full shared implementation is included in the checkout; no source course is needed to run this lesson.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Write one well-formed specialist reply that should be rejected. Name which field or source warrants refusal.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Use a complete reply with a different case identifier. It should fail the case match before integration, even if its syntax and field types pass.
 
 ## What to remember
 

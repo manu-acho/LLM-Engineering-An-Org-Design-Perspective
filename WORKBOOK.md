@@ -44,6 +44,25 @@ This is a proposed arrangement, not evidence that Harbour has implemented it or 
 
 Each module contains its worked reasoning and contrasting cases. The final [design lab](modules/20-governed-improvement/06-design-lab.md) combines the components and supplies a worked service proposal. A coherent final record should explain why the chosen arrangement fits the work, how actors can challenge unsuitable outputs and what evidence could justify expansion, revision or withdrawal.
 
+## Practise forward-deployed engineering in Part 3
+
+Forward-deployed engineering connects customer discovery, implementation, evaluation and rollout. The engineer learns how people do the work, builds a contribution with them, and checks what changes when it enters operations. The [OpenAI role description](https://openai.com/careers/forward-deployed-engineer-london-london-uk/) describes these responsibilities in a production setting.
+
+**Reading route.** Act as the person who must explain the proposed deployment to Harbour. Use the cases and worked outcomes to ask what problem should be solved, who can accept the work, how to compare it with the current process and what would justify stopping. In the capstone, defend a release decision and an incident handover without assuming that a successful software check establishes a business benefit.
+
+**Implementation route.** Keep a small evidence record from each module. Use it to build and test a local service path, simulate a lost decision response, check recovery after restart and rehearse serving requests from a separate process. The capstone asks for your own implementation and results before showing the reference, followed by an explanation of who would take over and what a customer rollout still requires.
+
+| Module | Evidence to carry into the capstone |
+| --- | --- |
+| [15. Scope and acceptance](modules/15-problem-to-pilot/02-code-workshop.md) | Scope, comparison, exclusions and an input that the service must refuse |
+| [16. Execution evidence](modules/16-harness-and-evidence/05-source-walkthrough.md) | A run record with instruction version, completion status and usage when observed |
+| [17. Volume and recovery](modules/17-durable-volume/05-source-walkthrough.md) | A test of a failed or expired worker and a plan for the work waiting at review |
+| [18. Context and access](modules/18-context-security/05-source-walkthrough.md) | A refused cross-boundary request and a rule for using current policy |
+| [19. Deployment](modules/19-deployment-ownership/05-source-walkthrough.md) | Local start and stop instructions, observed responses and a fallback for advisers |
+| [20. Improvement and capstone](modules/20-governed-improvement/06-design-lab.md#independent-deployment-exercise) | The reproducible checks, release decision and recovery note a colleague can use |
+
+The exercise rehearses customer-facing engineering with fictional work and a local service. Supervised work with real users, integrations and production responsibilities provides a further test of those skills.
+
 ## Final Harbour organisation design review
 
 The final record should allow a colleague unfamiliar with the notebooks to understand the company and assess the proposed arrangement. Address the following connected questions:
@@ -75,3 +94,7 @@ These small additions strengthen the existing design record rather than create a
 | 20.6 | Integrated recommendation | Use the preceding distinctions to defend scope, owners, evidence, measures and a simpler alternative |
 
 These records can be kept in a personal notebook copy or written design document. No saved output file or previous kernel session is required by a later notebook. Distinct exercise identifiers are not merged into H-17, and a constructed comparison is not a measured claim about Harbour.
+
+## Assemble your Harbour portfolio
+
+Start with the [client brief and portfolio deliverables](modules/20-governed-improvement/06-design-lab.md#build-a-portfolio-you-can-demonstrate). Save your baseline and candidate results, an independent implementation change, and a release and recovery note. Use the five-minute demonstration to show what a colleague can reproduce.

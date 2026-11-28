@@ -65,6 +65,8 @@ else:
     raise AssertionError("Disallowed code accepted")
 ```
 
+The quoted function is input to the course's restricted routing compiler. It contains a request to open a file, outside the permitted routing operations. A rejection enters the expected exception branch. If it were accepted, the exercise raises a failure. This checks one restriction in this particular teaching language.
+
 ### Complete the exercise
 
 **Worked answer.** No. Calls, imports, attributes, loops and mutation are refused. This is not a general-purpose sandbox.
@@ -76,6 +78,16 @@ For a step-by-step explanation of the included helpers, see [Read the applicatio
 ## Interpret this exercise’s route
 
 The local requirements exercise uses `review` for discrepancy investigation and also has a `compare_policy` outcome for matching quantities. The extended four-route brief uses `investigate` for a discrepancy and a narrower `review` label for qualitative concerns. The [routing crosswalk](../../reference/case-data-guide.md#routing-vocabulary-belongs-to-a-task) keeps these contracts distinct.
+
+## Apply it to a new case
+
+Write an acceptance and a refusal condition for preparing a brief when packaging units differ.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Accept only comparable item and unit records with identifiable sources. Preserve both accounts and ask for clarification when units differ. Keep the case assigned to an investigator.
 
 ## What to remember
 

@@ -14,6 +14,8 @@ Run bounded concurrent preparation and inspect each case’s independent outcome
 
 [Company and supply-chain context](../../HARBOUR.md) · [Module 17 business situation](../../reference/harbour-learning-journey.md#module-17)
 
+The concurrency limit is the number of tasks this process permits to overlap. The printed peak is what happened in the example. A separate lease controls who may finish a claimed job.
+
 ## Practical activity: Bound local concurrency before substituting actual model work.
 
 
@@ -40,6 +42,8 @@ print(result)
 assert result["peak"]<=2
 ```
 
+The list supplies three jobs and the limit allows at most two in progress at once. Read `peak` as the highest observed number active together. Change the limit to one and predict what should happen to peak. Completing three jobs and having three jobs active at the same instant are different claims.
+
 ### Use the live model
 
 After [API setup](../../reference/live-model-guide.md), live mode sends an actual request with the exercise’s fictional data. With live mode off, this block reports that it skipped the request. When a result is returned, read its status and any facts separately from the wording.
@@ -65,6 +69,23 @@ The notebook has a cell for checking an independent answer. For the business dec
 The [further learning guide](../../reference/further-learning.md) offers optional alternative explanations. The full shared implementation is included in the checkout; no source course is needed to run this lesson.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Run the supplied overlap exercise with a smaller limit and predict peak work, then name the separate worker-ownership check.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+With one slot, at most one local task is active. A lease or equivalent authority check is still needed before accepting a result from a worker.
+
+```python
+from ai_orgdesign.labs.m17 import bounded_work
+
+serial = await bounded_work(["first", "second"], limit=1)
+assert serial["peak"] == 1
+```
 
 ## What to remember
 

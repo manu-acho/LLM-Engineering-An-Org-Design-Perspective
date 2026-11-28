@@ -14,6 +14,8 @@ Trace retry identity and current versions through a simulated business decision.
 
 [Company and supply-chain context](../../HARBOUR.md) · [Module 8 business situation](../../reference/harbour-learning-journey.md#module-8)
 
+Compare two requests with different keys that refer to the same starting version. After the first succeeds, check the second against the newer stored version. That is a different test from retrying the first command.
+
 ## Practical activity: Reject a different decision based on a stale case version.
 
 
@@ -38,6 +40,8 @@ with TemporaryDirectory() as directory:
         raise AssertionError("A stale decision must fail")
 ```
 
+Two reviewers start from version one. The first decision changes the stored case. The second reviewer uses a different command key but still supplies version one. Follow the exception branch. Before trying again, that reviewer needs to read the new state and reconsider the decision against the work already done.
+
 ### Complete the exercise
 
 **Worked answer.** No. The second action must use a current, permitted state and a fresh review.
@@ -48,6 +52,16 @@ The notebook has a cell for checking an independent answer. For the business dec
 The [further learning guide](../../reference/further-learning.md) offers optional alternative explanations. The full shared implementation is included in the checkout; no source course is needed to run this lesson.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Two reviewers load the same version. The first makes a decision and the second tries a different one. Explain what to show the second reviewer.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Show that the earlier view is out of date and reload the current case with the changes visible. Reconsider the second action against the current evidence and permission.
 
 ## What to remember
 

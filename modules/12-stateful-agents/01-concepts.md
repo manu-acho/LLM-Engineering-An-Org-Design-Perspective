@@ -44,7 +44,7 @@ Combination rules can also create business consequences. Appending every assessm
 
 A **checkpoint** records graph state at an execution boundary. A **thread identifier** associates successive runs with a particular conversation or work item. Using the wrong thread can mix cases; creating a new one unexpectedly can lose continuity.
 
-The course shows an in-memory checkpointer and also discusses file-backed storage. An in-memory store can support continuation while its process lives, but it does not survive a process restart. **Durability** means records remain available after the failure conditions the design is meant to withstand. A persistent database needs its own access, retention, recovery and migration arrangements.
+Consider what would happen if the only copy of a pending review were kept in memory. An in-memory store can support continuation while its process lives, but it does not survive a process restart. **Durability** means records remain available after the failure conditions the design is meant to withstand. A persistent database needs its own access, retention, recovery and migration arrangements.
 
 The [LangGraph persistence guide](https://docs.langchain.com/oss/python/langgraph/persistence) distinguishes thread-scoped checkpoints from stores for application-defined information across threads. “Memory” is therefore not one universal feature and does not mean retraining the model.
 
@@ -94,6 +94,8 @@ with TemporaryDirectory() as directory:
     print(reopened.read("H-17","north"))
 ```
 
+Both store objects receive the same file path. The first writes a case and the second opens the file again to read it. That is why information can survive replacement of a Python object. The enclosing temporary directory is removed after the block, so reopening within this exercise and keeping records for a later shift are different promises.
+
 ### Complete the exercise
 
 **Worked answer.** No. The file persists the case independently of that object.
@@ -101,6 +103,16 @@ with TemporaryDirectory() as directory:
 The notebook has a cell for checking an independent answer. For the business decision, also identify who receives the work, how they decide whether to accept it and what they do if it needs correction.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Specify three values that should survive closing the program on a case waiting for review.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Save the case identifier, the current draft and revision, and the waiting state or next step. The reviewer needs to see what proposal was waiting and why.
 
 ## What to remember
 

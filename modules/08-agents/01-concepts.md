@@ -91,6 +91,8 @@ for activity, owner in activities.items():
     print(activity, "->", owner)
 ```
 
+One dictionary entry pairs a piece of work with its owner. Read the entries in the order an investigation might need them. Preparing evidence, investigating it, authorising a remedy and correcting a source each produce a different obligation. If the evidence is wrong, which entry tells you who can correct the underlying record?
+
 ### Complete the exercise
 
 **Worked answer.** The record owner. A fluent application response is not a source correction.
@@ -98,6 +100,16 @@ for activity, owner in activities.items():
 The notebook has a cell for checking an independent answer. For the business decision, also identify who receives the work, how they decide whether to accept it and what they do if it needs correction.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Choose which steps in a disputed delivery should always run and which an agent may select.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Always check scope and preserve source status. Permit the agent to select evidence lookups when the next useful source depends on the previous result. Reserve remedy approval for its authorised role.
 
 ## What to remember
 

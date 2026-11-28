@@ -83,6 +83,8 @@ recall = true_positive / (true_positive + false_negative)
 print({"precision":precision,"recall":recall})
 ```
 
+Start with the three cases correctly flagged. For precision, put those three over all four flagged cases. For recall, put them over all five cases that needed a flag. The numerator stays at three while the denominator changes from four to five. Which fraction should the receiving reviewer watch if their queue fills with unnecessary referrals?
+
 ### Complete the exercise
 
 **Worked answer.** Three out of five actual positive cases were found, so recall is 0.6. Precision asks a different denominator question.
@@ -153,6 +155,16 @@ assert scenario_b[2]["resolved_hours"] is None
 print(changed)
 
 ```
+
+## Apply it to a new case
+
+A reviewer finds eight of ten cases that really need review and refers three cases that do not. Calculate recall and name what it leaves out.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Recall is 8/10 or 80%. It leaves out the three unnecessary referrals. Track their workload separately or include an explicit cost for them.
 
 ## What to remember
 

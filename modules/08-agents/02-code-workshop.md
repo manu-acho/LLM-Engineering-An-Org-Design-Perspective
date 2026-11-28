@@ -14,6 +14,8 @@ Inspect the case state and evidence needed before a contribution can enter revie
 
 [Company and supply-chain context](../../HARBOUR.md) · [Module 8 business situation](../../reference/harbour-learning-journey.md#module-8)
 
+Find the initial case version and the key for the decision request. A retry sends the same key and same request details. Compare the first and second results to see whether the case advanced twice.
+
 ## Practical activity: Commit a versioned simulated decision exactly once in the local database.
 
 
@@ -36,6 +38,8 @@ with TemporaryDirectory() as directory:
     print(first)
 ```
 
+Follow the command key across the two calls to `decide`. Both calls represent the same attempt to return the case. The database stores the first decision so the caller can recover its receipt on retry. Compare the receipts before interpreting the case version. Changing the key would tell the service this is a separate command.
+
 ### Complete the exercise
 
 **Worked answer.** Version two. The identical retry retrieves the first result rather than adding another decision.
@@ -46,6 +50,16 @@ The notebook has a cell for checking an independent answer. For the business dec
 The [further learning guide](../../reference/further-learning.md) offers optional alternative explanations. The full shared implementation is included in the checkout; no source course is needed to run this lesson.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Use the same action identity twice, then consider a second action with another identity and an old case version. Predict how each should be handled.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+The repeat can return the existing result. The new stale command should be refused and referred for a fresh review. A different identity alone is insufficient.
 
 ## What to remember
 

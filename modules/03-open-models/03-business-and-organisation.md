@@ -107,6 +107,8 @@ assert meeting["confirmed_owner"] is None
 print(meeting)
 ```
 
+Find the three different jobs in the meeting record. The identifier lets someone reopen the source, the statement records Sara's suggestion, and `confirmed_owner` records whether anyone accepted responsibility. Setting that last field to Sara would change the work assignment. What evidence would the meeting chair need before recording that change?
+
 ### Use the live model
 
 After [API setup](../../reference/live-model-guide.md), live mode sends an actual request with the exercise’s fictional data. With live mode off, this block reports that it skipped the request. When a result is returned, read its status and any facts separately from the wording.
@@ -142,6 +144,16 @@ Before reading the worked direction, write a short response covering: the affect
 Local execution can give direct control over model files and processing location, but someone must maintain the environment and investigate bad outputs. A provider reduces some hosting work while adding service and data-handling dependencies. Neither supplies record authority or business approval.
 
 Other arrangements can be defensible. Check that the proposal names who accepts the work, preserves unavailable evidence and distinguishes technical execution from a business outcome.
+
+## Apply it to a new case
+
+A recording says “We could review on Friday” and the draft says “Operations will review on Friday.” Specify what you would store, who checks it and how to correct it.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Keep the source and flag the statement as a proposal. Ask the relevant people to confirm the assignment, then change the accepted record and notify those relying on it.
 
 ## What to remember
 

@@ -60,6 +60,8 @@ routes=[("GET","/health","public liveness"),("GET","/cases/H-17","scoped read"),
 for route in routes:print(route)
 ```
 
+A route pairs an HTTP method with a path. Read each pair as an action on a resource. GET on the health path asks whether the process responds. POST on the decisions path submits work that may change a case. The method and the path together tell you which handler receives a request.
+
 ### Complete the exercise
 
 **Worked answer.** POST. A read and a command have different contracts even when both return JSON.
@@ -67,6 +69,16 @@ for route in routes:print(route)
 The notebook has a cell for checking an independent answer. For the business decision, also identify who receives the work, how they decide whether to accept it and what they do if it needs correction.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Design two requests for a case, one that reads it and one that submits a draft task. Say what must survive restarting the service.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Use GET for the read and POST for submission. Case state and decisions need persistence, while environment settings and credentials must be supplied securely when the process restarts.
 
 ## What to remember
 

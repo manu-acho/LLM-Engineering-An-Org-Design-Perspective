@@ -93,6 +93,8 @@ changes = {"old policy":"source correction","missing evidence":"intake or retrie
 print([(row["case"],changes[row["reason"]]) for row in overrides])
 ```
 
+Read the reason on each override before following the lookup to a proposed change. A retired policy points towards correcting a source, while missing evidence points towards intake or retrieval. If you simply count every override as a training error, which of those two faults would new model weights actually repair?
+
 ### Complete the exercise
 
 **Worked answer.** No. Correct the authoritative source and examine affected cases before treating the symptom as a parameter problem.
@@ -114,6 +116,16 @@ Before reading the worked direction, write a short response covering: the affect
 Operations and finance agree the categories; a technical owner records model and adapter versions; evaluation uses separate examples. Keep policy retrieval and decision rights outside the learned weights. A perfect four-message score would not justify broader deployment.
 
 Other arrangements can be defensible. Check that the proposal names who accepts the work, preserves unavailable evidence and distinguishes technical execution from a business outcome.
+
+## Apply it to a new case
+
+Design a way for advisers to challenge a category with no clear fit and for Harbour to decide whether to revise training.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Keep the case and the disputed label with the rationale. Have the routing owner review similar cases, update the rule explicitly and check the effect on receiving teams.
 
 ## What to remember
 

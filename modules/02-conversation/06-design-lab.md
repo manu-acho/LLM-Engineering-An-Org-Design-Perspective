@@ -76,6 +76,8 @@ contract["next_owner"] = "investigator"
 print(contract)
 ```
 
+Read the handoff as two moments. At first the contract names an investigator but records `accepted=False` and an empty next owner. Two assignments then change those fields. Print the dictionary before and after the assignments. What event would justify making both changes in an operating service? Ask the receiving investigator what they would actually acknowledge.
+
 ### Complete the exercise
 
 **Worked answer.** The investigator owns it. A delivered chat message does not automatically establish that acceptance.
@@ -83,6 +85,16 @@ print(contract)
 The notebook has a cell for checking an independent answer. For the business decision, also identify who receives the work, how they decide whether to accept it and what they do if it needs correction.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+An adviser can rewrite a draft but wants to override the credit rule. Design a route for the request that leaves the decision rights visible.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Allow wording edits and record the requested exception. Send the evidence and reason to the policy or decision owner.
 
 ## What to remember
 

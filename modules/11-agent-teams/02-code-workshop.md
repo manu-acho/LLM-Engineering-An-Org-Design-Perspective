@@ -14,6 +14,8 @@ Run a model-backed specialist team and inspect what the coordinator receives.
 
 [Company and supply-chain context](../../HARBOUR.md) · [Module 11 business situation](../../reference/harbour-learning-journey.md#module-11)
 
+The local list states the intended order. If you run the live sequence, look for evidence and policy responses before coordination. The list by itself describes planned order.
+
 ## Practical activity: Prepare the sequential comparison before running a team.
 
  An asynchronous operation can suspend while compatible work proceeds. The notebook uses await to obtain its result; this is different from a business acceptance acknowledgement.
@@ -41,6 +43,8 @@ print("Sequential model contributions:",sequence)
 assert sequence[-1] == "coordination"
 ```
 
+The index −1 selects the last entry in the sequence. The assertion therefore checks the proposed position of coordination. Constructing this list starts no workers. In the live comparison, look for evidence that the policy and evidence contributions actually returned before the coordinator used them.
+
 ### Use the live model
 
 After [API setup](../../reference/live-model-guide.md), live mode sends an actual request with the exercise’s fictional data. With live mode off, this block reports that it skipped the request. When a result is returned, read its status and any facts separately from the wording.
@@ -66,6 +70,16 @@ The notebook has a cell for checking an independent answer. For the business dec
 The [further learning guide](../../reference/further-learning.md) offers optional alternative explanations. The full shared implementation is included in the checkout; no source course is needed to run this lesson.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Move the policy task behind a draft that already depends on it. Predict which work can still start.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Independent preparation can start. Drafting waits until policy returns, so changing list order cannot remove the prerequisite.
 
 ## What to remember
 

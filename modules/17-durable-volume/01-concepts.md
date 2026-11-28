@@ -71,6 +71,8 @@ backlog_growth=(arrivals-capacity)*hours
 print("Illustrative additional queued cases:",backlog_growth)
 ```
 
+Write the units beside the terms. Thirty cases arrive per hour and twenty can be handled per hour. The excess is ten cases per hour. Multiplying by three hours gives thirty additional waiting cases under those assumptions. This is queue growth. To calculate the total waiting, add the queue that existed when the shift began.
+
 ### Complete the exercise
 
 **Worked answer.** Thirty. Variability and exceptions need separate evidence in a real queue.
@@ -78,6 +80,16 @@ print("Illustrative additional queued cases:",backlog_growth)
 The notebook has a cell for checking an independent answer. For the business decision, also identify who receives the work, how they decide whether to accept it and what they do if it needs correction.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Calculate queue growth over three hours if arrivals rise to 40 and completions remain 20 per hour. Decide which stage to change first.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+The backlog grows by 60 over the stated period. Since the receiving stage is the constraint, change review capacity, demand or scope before increasing drafting throughput.
 
 ## What to remember
 

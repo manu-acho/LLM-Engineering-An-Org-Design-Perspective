@@ -90,6 +90,8 @@ print(normalised)
 assert normalised["value"] is None
 ```
 
+Follow each value across the renaming operation. “case” becomes “case_id”, while an absent result stays `None` and the waiting state is retained. An adapter lets two interfaces exchange information this way. What error would arise if it replaced the empty result with an empty string and labelled the work complete?
+
 ### Complete the exercise
 
 **Worked answer.** No. That would create a factual claim and lose the missing-evidence condition.
@@ -115,6 +117,16 @@ Other arrangements can be defensible. Check that the proposal names who accepts 
 ## Research extension: examine the wider arrangement
 
 [Infrastructure and standards](../../reference/research/07-infrastructure-and-standards.md#a-platform-can-invite-development-while-concentrating-control). A framework or platform can permit extensions while retaining important control points. Identify interface, identity and maintenance dependencies before comparing alternatives.
+
+## Apply it to a new case
+
+Two teams share a `received` field but one records a report and the other verifies receipt. Write a shared-data correction.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Publish fields or labels that distinguish reported from verified receipt, plus source and owner. Agree how existing records and dependent services will be migrated.
 
 ## What to remember
 

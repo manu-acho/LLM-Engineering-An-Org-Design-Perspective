@@ -108,6 +108,8 @@ print(evidence)
 assert evidence["outcome_improved"] is None
 ```
 
+Inspect the sequence installed, accessible, used and improved. The first two fields are true, the third is false, and the last contains `None`, the value for an unknown outcome here. A system log showing access can support the second claim. What observation in the investigator's work would let you assess the third?
+
 ### Complete the exercise
 
 **Worked answer.** No. Availability, actual use and consequences require different evidence.
@@ -115,6 +117,16 @@ assert evidence["outcome_improved"] is None
 The notebook has a cell for checking an independent answer. For the business decision, also identify who receives the work, how they decide whether to accept it and what they do if it needs correction.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+The approval screen exists but reviewers switch to email to find carrier records. Propose an observation and a repair.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Follow a live review to see why staff leave the panel and what material they use. Add authorised access to the needed evidence and check whether reviewers can now accept or return cases inside the workflow.
 
 ## What to remember
 

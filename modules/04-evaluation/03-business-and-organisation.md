@@ -92,6 +92,8 @@ print("Manual total:", sum(manual.values()))
 print("Assisted total:", sum(assisted.values()))
 ```
 
+The keys name stages and the values are minutes. For manual work the sum is 12 + 3. For assisted work it is 4 + 12. The preparation team saves eight minutes while the reviewer takes nine more. Find both numbers before comparing the totals. Ask which team would notice the extra minute on a busy shift.
+
 ### Complete the exercise
 
 **Worked answer.** manual totals fifteen minutes; assisted totals sixteen. Faster drafting alone does not establish a service improvement.
@@ -113,6 +115,16 @@ Before reading the worked direction, write a short response covering: the affect
 Use the same eligible case population and record preparation, checking, rework and waiting. Record unsupported claims and unresolved cases separately. A saved preparation minute is not automatically a saved cost or a shorter resolution; investigate who can use the released capacity.
 
 Other arrangements can be defensible. Check that the proposal names who accepts the work, preserves unavailable evidence and distinguishes technical execution from a business outcome.
+
+## Apply it to a new case
+
+Drafting falls by five minutes and review rises by seven. Calculate the change in total work for the two steps and say what still needs measuring.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Total work rises by two minutes. Measure waiting, rework and actual resolution before drawing a conclusion about the whole process.
 
 ## What to remember
 

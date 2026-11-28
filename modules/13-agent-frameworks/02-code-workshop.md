@@ -14,6 +14,8 @@ Run the model-backed graph path and inspect its contribution.
 
 [Company and supply-chain context](../../HARBOUR.md) · [Module 13 business situation](../../reference/harbour-learning-journey.md#module-13)
 
+Run the deterministic graph and inspect the case it returns. The optional live graph adds generation. Keep a common acceptance condition so you can compare their contributions.
+
 ## Practical activity: Run a model-backed contribution inside LangGraph.
 
 
@@ -38,6 +40,8 @@ from ai_orgdesign.labs.m13 import graph
 local=graph().invoke({"case_id":"H-17","tenant":"north"})
 print("Deterministic graph first:",local)
 ```
+
+The graph starts with two named values, H-17 and north. Its inspect step reads the scoped case, subtracts reported from ordered and returns a difference and a review status. The framework merges those values into the state passed to the end. Read the final dictionary and trace which fields were supplied by the caller and which the step produced.
 
 ### Use the live model
 
@@ -64,6 +68,16 @@ The notebook has a cell for checking an independent answer. For the business dec
 The [further learning guide](../../reference/further-learning.md) offers optional alternative explanations. The full shared implementation is included in the checkout; no source course is needed to run this lesson.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Try to compare two runs that label reported receipt differently. State whether a shared output format makes the comparison fair.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+The format can match while meaning differs. Define the field first, then test that both runtimes carry the same reported and verified status on the same input.
 
 ## What to remember
 

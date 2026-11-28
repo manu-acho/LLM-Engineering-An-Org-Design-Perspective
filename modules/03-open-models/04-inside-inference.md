@@ -85,6 +85,8 @@ print("Weights:", weights, "Weighted value:", combined)
 assert weights[0] > weights[1]
 ```
 
+Trace the small weighted-average example with the two values 10 and 2. Exponentiating each score and dividing by the sum gives the first value more weight. `zip` pairs each weight with its own value before the products are added. First predict which end of the 2-to-10 interval the result will approach. Then swap the scores and see which piece of evidence carries more weight.
+
 ### Complete the exercise
 
 **Worked answer.** Ten receives the larger weight because its score is larger. This arithmetic illustrates attention weighting, not how the full transformer learns its scores.
@@ -92,6 +94,16 @@ assert weights[0] > weights[1]
 The notebook has a cell for checking an independent answer. For the business decision, also identify who receives the work, how they decide whether to accept it and what they do if it needs correction.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Give two context positions equal attention scores and say what happens to their relative weights. Describe a check for a qualification in the resulting note.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+With the same mask and normalisation, equal scores receive equal weights. Compare the source and note to see whether a phrase such as “subject to stock” survived. Equal weights do not guarantee preservation.
 
 ## What to remember
 

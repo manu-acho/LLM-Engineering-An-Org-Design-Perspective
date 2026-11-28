@@ -64,6 +64,8 @@ average_work=throughput_per_hour*average_hours
 print("Stable-flow illustrative work:",average_work)
 ```
 
+Multiply a stable completion rate of twenty cases per hour by half an hour spent in the system. The hours cancel, leaving an average of ten cases in the system. Compare that with the growing backlog in Lesson 17.1. Which assumption about flow would you need to check before using the average in a staffing decision?
+
 ### Complete the exercise
 
 **Worked answer.** Ten cases. This calculation does not describe the separate example with a continually growing backlog.
@@ -85,6 +87,16 @@ assert growth(20,20,3) == 0
 ```
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Choose a test for a worker who crashes after claiming a job. Specify what you need to observe before declaring recovery.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+The job becomes claimable after the lease expires, a new owner can claim it, and the old owner cannot finish. Check external effects separately before retrying them.
 
 ## What to remember
 

@@ -58,6 +58,8 @@ owners={"factual correction":"record owner","policy applicability":"policy owner
 print(owners)
 ```
 
+Pick the type of correction before looking up the owner. A customer quantity recorded wrongly belongs with the record owner. A dispute over whether a policy applies goes to the policy owner. Operations still has to identify affected cases. One correction may therefore create work for more than one team.
+
 ### Complete the exercise
 
 **Worked answer.** policy owner. A context editor should not acquire that right accidentally.
@@ -85,6 +87,16 @@ Other arrangements can be defensible. Check that the proposal names who accepts 
 [Governance and accountability](../../reference/research/08-governance-and-accountability.md#four-terms-that-answer-different-questions). Separate access permission, authority to act and an obligation to explain. A logged identity does not establish all three.
 
 [Infrastructure and standards](../../reference/research/07-infrastructure-and-standards.md#classification-changes-what-an-organisation-can-see). Context categories can change who sees evidence. Examine exclusions, ambiguous categories and the route for correcting a classification.
+
+## Apply it to a new case
+
+Two teams disagree on whether “delivery date” is promised or confirmed. Write who decides, what changes and how teams are told.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+The definition owner and affected teams agree the meaning or add distinct fields. Version the definition and communicate how dependent services and existing cases are affected.
 
 ## What to remember
 

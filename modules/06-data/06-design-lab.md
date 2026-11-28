@@ -87,6 +87,8 @@ message = "invoice tax question"
 print("Classical baseline:", fit_baseline().predict([message]).tolist())
 ```
 
+The list around `message` gives the classifier a batch containing one item. Its output also contains one item. Record the predicted team and the wording you supplied. Compare that prediction with the required business label before comparing it with a model's reply. Agreement between two systems leaves open whether either sent the case to the right recipient.
+
 ### Use the live model
 
 After [API setup](../../reference/live-model-guide.md), live mode sends an actual request with the exercise’s fictional data. With live mode off, this block reports that it skipped the request. When a result is returned, read its status and any facts separately from the wording.
@@ -114,6 +116,16 @@ For a step-by-step explanation of the included helpers, see [Read the applicatio
 ## Interpret the returned label
 
 This activity uses two receiving functions, `finance` and `operations`. Later four-route briefs distinguish investigation and qualitative review as separate case routes. Those outputs answer different questions. See the [routing crosswalk](../../reference/case-data-guide.md#routing-vocabulary-belongs-to-a-task) before translating between them.
+
+## Apply it to a new case
+
+Write a two-line annotation rule for invoice disputes that also need a warehouse count. Test it with the two roles in mind.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+If the label is the next contributor, use warehouse when the count is the unresolved prerequisite. Record customer service separately as owner if it must coordinate resolution.
 
 ## What to remember
 

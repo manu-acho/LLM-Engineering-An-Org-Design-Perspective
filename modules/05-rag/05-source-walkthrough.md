@@ -14,6 +14,8 @@ Trace the selected evidence into the actual generated brief and inspect unsuppor
 
 [Company and supply-chain context](../../HARBOUR.md) · [Module 5 business situation](../../reference/harbour-learning-journey.md#module-5)
 
+First see which source documents the query finds. In the live result, compare the reported amount and source identifiers with the inputs. This separates retrieval from the checks applied to the draft.
+
 ## Practical activity: Retrieve evidence, generate a brief and check its structured facts.
 
 
@@ -40,6 +42,8 @@ case = get_case()
 hits = policy_hits(case)
 print({"case":case,"retrieved_policy_ids":[hit["id"] for hit in hits]})
 ```
+
+First `get_case()` supplies the case and its source identifiers. Then `policy_hits(case)` uses the case to look for relevant policy. The expression inside brackets picks just the ID from each returned hit. Trace one policy ID back to its text before making a claim. A list of IDs on screen shows what was retrieved and still leaves the adviser to judge applicability.
 
 ### Use the live model
 
@@ -68,6 +72,16 @@ The notebook has a cell for checking an independent answer. For the business dec
 The [further learning guide](../../reference/further-learning.md) offers optional alternative explanations. The full shared implementation is included in the checkout; no source course is needed to run this lesson.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Propose a returned brief that contains the right quantity but cites an invented source. State which validation should refuse it and what work remains.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+A source check should reject identifiers outside the supplied evidence. An adviser or source owner must still establish the right evidence rather than silently replacing the unsupported identifier.
 
 ## What to remember
 

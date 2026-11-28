@@ -97,6 +97,8 @@ print("Conflicting declared values:", values)
 assert conflict
 ```
 
+Each rule names the same decision but assigns it to a different role. The braces around the selection build a set, keeping each distinct owner once. Two different owners make its length two. Try assigning both rules to the same role on paper. Would the set still reveal that two source documents had to be maintained?
+
 ### Complete the exercise
 
 **Worked answer.** Yes. The example compares explicit rule values; it is not a universal detector of contradictions in prose.
@@ -126,6 +128,16 @@ In the written policy-conflict vignette, “finance approves” refers to an aut
 ## Research extension: examine the wider arrangement
 
 [Infrastructure and standards](../../reference/research/07-infrastructure-and-standards.md#standards-make-comparison-possible-and-require-continuing-work). Retrieving two quantity records does not make their units comparable. Follow the worked example and identify who maintains the shared meanings.
+
+## Apply it to a new case
+
+Two current documents give incompatible instructions for the same remedy. Design what a brief should show and who should resolve the conflict.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Show both claims with source and version and mark their application unresolved. Refer the conflict to the policy owner, while the case owner keeps the investigation open.
 
 ## What to remember
 

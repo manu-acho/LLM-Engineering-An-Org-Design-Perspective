@@ -14,6 +14,8 @@ Compare observed parallel execution time with the human work still waiting after
 
 [Company and supply-chain context](../../HARBOUR.md) · [Module 11 business situation](../../reference/harbour-learning-journey.md#module-11)
 
+Use the dependency example to see which tasks can start. Then distinguish permission to overlap from elapsed work observed in the live run. The coordinator still waits for both required results.
+
 ## Practical activity: Run genuinely overlapping specialist calls and inspect elapsed work.
 
  An asynchronous operation can suspend while compatible work proceeds. The notebook uses await to obtain its result; this is different from a business acceptance acknowledgement.
@@ -39,6 +41,8 @@ Can the coordinator run before both required specialists finish?
 import time
 print("The live cell runs the two independent specialists concurrently, then coordinates their outputs.")
 ```
+
+The first print describes the plan. The live call is where two independent requests can be in progress together. Follow their separate results into the coordinating step. If one returns quickly and the other never returns, explain why a short duration for the first specialist alone tells you little about the time to a usable brief.
 
 ### Use the live model
 
@@ -67,6 +71,29 @@ The notebook has a cell for checking an independent answer. For the business dec
 The [further learning guide](../../reference/further-learning.md) offers optional alternative explanations. The full shared implementation is included in the checkout; no source course is needed to run this lesson.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Sketch a two-task cycle, break it and identify what might run in parallel afterwards.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+If dispatch waits for policy and policy waits for dispatch, neither starts. Remove the unnecessary dependency so both independent reads can run, then wait for both in the comparison.
+
+```python
+from ai_orgdesign.labs.m11 import order_tasks
+
+try:
+    order_tasks({"dispatch": ["policy"], "policy": ["dispatch"]})
+except ValueError as error:
+    assert "Cyclic" in str(error)
+else:
+    raise AssertionError("The cycle must be refused")
+order = order_tasks({"dispatch": [], "policy": [], "compare": ["dispatch", "policy"]})
+assert order[-1] == "compare"
+```
 
 ## What to remember
 

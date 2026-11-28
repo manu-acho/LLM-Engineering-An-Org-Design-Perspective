@@ -58,6 +58,8 @@ controls={"wrong region":"scope check","invented source":"evidence contract","st
 print(controls)
 ```
 
+Choose one failure and follow its key to the corresponding control. A stale decision concerns the version the reviewer saw. An invented source concerns the evidence supporting a claim. Test each with a distinct input so a passing permission test cannot hide a missing evidence check.
+
 ### Complete the exercise
 
 **Worked answer.** No. Each has a stated scope, and deployment, credentials, operations and untested attacks need additional controls.
@@ -65,6 +67,16 @@ print(controls)
 The notebook has a cell for checking an independent answer. For the business decision, also identify who receives the work, how they decide whether to accept it and what they do if it needs correction.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Prepare an evidence table for identity, regional access and policy freshness. Give one refusal case and one responsible owner for each.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Test a missing credential for identity, a verified wrong-region request for access and an old policy for freshness. Assign identity support, the access owner and the policy owner respectively.
 
 ## What to remember
 

@@ -14,6 +14,8 @@ Inspect and constrain model-generated routing code before relying on its behavio
 
 [Company and supply-chain context](../../HARBOUR.md) · [Module 15 business situation](../../reference/harbour-learning-journey.md#module-15)
 
+Separate proposed code, the restrictions on what it may contain and the behaviour checks on its output. Passing the first two still leaves the last to run.
+
 ## Practical activity: Ask a live model for a small function, inspect it and run acceptance cases.
 
 
@@ -37,6 +39,8 @@ Should generated code be accepted just because it parses?
 from ai_orgdesign.code_generation import SPEC
 print(SPEC)
 ```
+
+The offline cell prints the specification, which sets out the intended routing rules. In the optional model step, distinguish the returned program text from the result of checking it. For a missing-count input, trace the first applicable rule yourself. A generated explanation or plausible function name gives you no observed result for that case.
 
 ### Use the live model
 
@@ -65,6 +69,35 @@ The notebook has a cell for checking an independent answer. For the business dec
 The [further learning guide](../../reference/further-learning.md) offers optional alternative explanations. The full shared implementation is included in the checkout; no source course is needed to run this lesson.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+Write a tiny routing function or change the supplied one to obey the agreed order of checks. Run the acceptance cases and identify one gap.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Check absent count first, then invoice and damage routes, then a mismatch. Run all reference cases. The supplied contract does not decide which identity may read a case, so test that in the service boundary.
+
+```python
+from ai_orgdesign.code_generation import acceptance, compile_routing
+
+source = '''def route_case(case):
+    if case["reported"] is None:
+        return "needs_evidence"
+    if case["category"] == "invoice":
+        return "finance"
+    if case["category"] == "damage":
+        return "review"
+    if case["ordered"] != case["reported"]:
+        return "investigate"
+    return "review"
+'''
+checks = acceptance(compile_routing(source))
+assert all(check["passed"] for check in checks)
+print(checks)
+```
 
 ## What to remember
 

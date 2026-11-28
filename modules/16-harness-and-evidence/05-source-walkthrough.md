@@ -14,6 +14,8 @@ Trace an instruction version and distinguish measured usage from assumed prices.
 
 [Company and supply-chain context](../../HARBOUR.md) · [Module 16 business situation](../../reference/harbour-learning-journey.md#module-16)
 
+Read the returned status before reading any words from the response. The fixture exercises an incomplete reply. Its available usage counts can still belong in the run record.
+
 ## Practical activity: Inspect an incomplete response without accepting it as an answer.
 
 
@@ -36,6 +38,8 @@ except ModelRunError as error:
 print(fixture.ledger())
 ```
 
+The test supplies its own response through a mock transport, a local substitute for the network. Although it has token usage and a response ID, its status says incomplete. Trace what the gateway does with that status. Recording that a request consumed resources and accepting text for an investigator are separate decisions.
+
 ### Complete the exercise
 
 **Worked answer.** No. Its usage may still exist and should not be discarded. This cell uses an offline transport, not a paid service.
@@ -46,6 +50,16 @@ The notebook has a cell for checking an independent answer. For the business dec
 The [further learning guide](../../reference/further-learning.md) offers optional alternative explanations. The full shared implementation is included in the checkout; no source course is needed to run this lesson.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+A provider returns an incomplete draft after spending tokens. Record the outcome and propose a recovery rule.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Retain the incomplete status and available usage without accepting the draft. Offer a bounded retry or manual handoff and preserve the original evidence.
 
 ## What to remember
 

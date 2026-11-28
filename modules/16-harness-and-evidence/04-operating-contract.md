@@ -66,6 +66,8 @@ except ValueError:
     print("Non-finite input rejected")
 ```
 
+Follow 1,000 input tokens at an assumed one currency unit per million and 200 output tokens at four per million. Add 0.001 and 0.0008 to get 0.0018. The later test passes a value that cannot represent a finite quantity. Rejecting it keeps an invalid estimate out of the service record.
+
 ### Complete the exercise
 
 **Worked answer.** No. The counts and rates in this arithmetic example are assumptions.
@@ -73,6 +75,16 @@ except ValueError:
 The notebook has a cell for checking an independent answer. For the business decision, also identify who receives the work, how they decide whether to accept it and what they do if it needs correction.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
+
+## Apply it to a new case
+
+One run has input usage but missing output usage. Specify the status of cost and the comparison you can still make.
+
+Record your answer before checking the solution.
+
+### Worked solution for the new case
+
+Total cost is unknown. Compare elapsed time if it was measured on the same basis, and keep the run visible with a note about missing usage.
 
 ## What to remember
 
