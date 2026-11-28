@@ -93,7 +93,7 @@ Work through the first update before running the loop. With weight zero, the pre
 
 **Worked answer.** One. The initial gradient is minus ten, and subtracting 0.1 times that gradient increases the weight from zero to one.
 
-The notebook has a cell for checking an independent answer. For the business decision, also identify who receives the work, how they decide whether to accept it and what they do if it needs correction.
+In the matching notebook, enter your prediction in **Quick recall check**. For a fresh problem, go to **Apply it to a new case** on this page or **Independent application: a new case** in the notebook. In your study notes, name the person receiving the result and what they would check before accepting it.
 
 ### Programming practice
 

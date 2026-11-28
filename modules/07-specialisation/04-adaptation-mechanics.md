@@ -72,7 +72,7 @@ Multiply each word's loss by the corresponding entry in `mask`. With 0, 0 and 1,
 
 **Worked answer.** One. A loss mask selects grading positions; it is different from the attention mask controlling which positions participate in relevant model operations.
 
-The notebook has a cell for checking an independent answer. For the business decision, also identify who receives the work, how they decide whether to accept it and what they do if it needs correction.
+In the matching notebook, enter your prediction in **Quick recall check**. For a fresh problem, go to **Apply it to a new case** on this page or **Independent application: a new case** in the notebook. In your study notes, name the person receiving the result and what they would check before accepting it.
 
 ### Programming practice
 

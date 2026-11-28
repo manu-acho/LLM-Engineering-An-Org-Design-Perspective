@@ -4,7 +4,7 @@
 
 ## Notebook route
 
-Use the [study workspace guide](STUDY-WORKSPACE.md) for the prepared environment and seven lesson notebooks. They import the complete lab below rather than maintain separate copies. The notebooks need Jupyter packages; the two Python files can also run alone using the standard library.
+Use the [study workspace guide](STUDY-WORKSPACE.md) for the prepared environment and seven lesson notebooks. The shared training code is in `examples/01-foundations/foundations_lab.py`. To see the four sentences change a tally, open the notebook linked at the top of [Lesson 1.3](modules/01-standalone-foundations/03-learning-and-generation.md#what-training-does). The notebooks need Jupyter packages; the two Python files can also run alone using the standard library.
 
 ## If the course checkout is already present
 
@@ -75,12 +75,12 @@ An `OK` result supports these behaviours under the tested conditions. It does no
 
 | Symptom | Likely cause | Next check |
 |---|---|---|
-| Command not found | Python is absent or the launcher differs | Run the version command in Start here |
+| Command not found | Python is absent or the launcher differs | In a terminal, run `python3 --version` (Windows: `py -3 --version`) |
 | Cannot open the file | Wrong working folder or filename | Confirm the files were saved with `.py`, not `.py.txt` |
 | Import error for `foundations_lab` | Tests and lab are in different folders | Place the two downloads together |
 | `ValueError` after an input edit | The explicit input contract was violated | Read the exception and compare unit, quantity and source fields |
-| Different greedy result after editing training | Learned counts changed | Recalculate the conditional distribution |
-| No model-generated brief | The request example only constructs messages | Review the boundary described in Lesson 1.4 |
+| Different greedy result after editing training | Learned counts changed | Compare the words after “the” in your edited training list with the counts in the [Lesson 1.3 training table](modules/01-standalone-foundations/03-learning-and-generation.md#what-training-does) |
+| No model-generated brief | The request example only constructs messages | Read [Constructing messages is not running inference](modules/01-standalone-foundations/04-evidence-pipeline.md#constructing-messages-is-not-running-inference) |
 
 ## Read the full implementation
 

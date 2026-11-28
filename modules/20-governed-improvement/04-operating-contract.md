@@ -28,7 +28,7 @@ Suppose a candidate scored nine correct decisions out of ten and the current ver
 
 Next, read the reasons a release can be held. A higher unsafe count, lower accuracy or a cost more than ten percent above the baseline each gives the reviewer a reason to hold. Even if those checks pass, the exercise requires explicit human approval. The function returns the decision and reasons so you can inspect them. Ten fictional examples can exercise that rule. Choosing a representative pilot population is a further decision.
 
-Open `src/ai_orgdesign/labs/m20.py` and follow each call into its supporting function. Ordinary Python functions receive values and return values; a class groups state and operations; a context manager controls a resource's lifetime. The [programming reference](../../reference/python-patterns.md) explains these patterns with small examples, and the [technical foundations](../../reference/technical-foundations.md) introduces transactions, concurrency and neural calculations before their use.
+Open `src/ai_orgdesign/labs/m20.py` in your checkout. In `demo`, compare the calls to `gate` under `without_approval` and `approved`. They use the same evaluation records. Trace the third argument into the check for human approval and predict which reason disappears. The [programming reference](../../reference/python-patterns.md) explains these patterns with small examples, and the [technical foundations](../../reference/technical-foundations.md) introduces transactions, concurrency and neural calculations before their use.
 
 ## Write acceptance and rejection conditions
 
@@ -71,7 +71,7 @@ Copying the baseline dictionary with a new cost keeps the named dataset and case
 
 **Worked answer.** No. These local numbers illustrate the rule; Lesson 20.2 supplies a measured model comparison.
 
-The notebook has a cell for checking an independent answer. For the business decision, also identify who receives the work, how they decide whether to accept it and what they do if it needs correction.
+In the matching notebook, enter your prediction in **Quick recall check**. For a fresh problem, go to **Apply it to a new case** on this page or **Independent application: a new case** in the notebook. In your study notes, name the person receiving the result and what they would check before accepting it.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
 

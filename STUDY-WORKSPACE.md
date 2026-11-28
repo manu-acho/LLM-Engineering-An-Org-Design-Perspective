@@ -6,7 +6,7 @@ The course combines complete written lessons with runnable Jupyter notebooks. A 
 
 ## Get the complete workspace
 
-If the course folder is already present, use it directly. Otherwise download the [complete study workspace](/downloads/study-workspace.zip), extract it into a folder and run the setup command below. The ZIP contains the notes, notebooks, source code, fictional data, tests and dependency lock. It excludes credentials, virtual environments, private authoring notes and model weights. A downloaded notebook alone still needs these shared files.
+If the course folder is already present, use it directly. Otherwise download the [complete study workspace](/downloads/study-workspace.zip), extract it into a folder and follow [Prepare a fresh checkout](#prepare-a-fresh-checkout-or-receive-course-updates). The ZIP contains the notes, notebooks, source code, fictional data, tests and dependency lock. It excludes credentials, virtual environments, private authoring notes and model weights. A downloaded notebook alone still needs these shared files.
 
 ## Open the prepared workspace in VS Code
 

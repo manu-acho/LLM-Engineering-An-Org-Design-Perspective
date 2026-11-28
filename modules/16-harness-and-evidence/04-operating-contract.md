@@ -28,7 +28,7 @@ Suppose the investigation stopped without producing a brief. Did it run out of c
 
 To estimate what a live run might cost, the separate `estimate_cost` function needs counts and prices. At one currency unit per million input tokens, 1,000 input tokens would cost 0.001. Output tokens are priced separately and then added. The result is an estimate under the prices you supplied.
 
-Open `src/ai_orgdesign/labs/m16.py` and follow each call into its supporting function. Ordinary Python functions receive values and return values; a class groups state and operations; a context manager controls a resource's lifetime. The [programming reference](../../reference/python-patterns.md) explains these patterns with small examples, and the [technical foundations](../../reference/technical-foundations.md) introduces transactions, concurrency and neural calculations before their use.
+Open `src/ai_orgdesign/labs/m16.py` in your checkout. Start at `demo` and follow its call to `harness`. In the returned dictionary find `tool_calls` and `provider_usage`. Which value counts an operation the planner actually requested? Why is the other empty? The [programming reference](../../reference/python-patterns.md) explains these patterns with small examples, and the [technical foundations](../../reference/technical-foundations.md) introduces transactions, concurrency and neural calculations before their use.
 
 ## Write acceptance and rejection conditions
 
@@ -74,7 +74,7 @@ Follow 1,000 input tokens at an assumed one currency unit per million and 200 ou
 
 **Worked answer.** No. The counts and rates in this arithmetic example are assumptions.
 
-The notebook has a cell for checking an independent answer. For the business decision, also identify who receives the work, how they decide whether to accept it and what they do if it needs correction.
+In the matching notebook, enter your prediction in **Quick recall check**. For a fresh problem, go to **Apply it to a new case** on this page or **Independent application: a new case** in the notebook. In your study notes, name the person receiving the result and what they would check before accepting it.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
 

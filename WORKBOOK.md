@@ -4,7 +4,7 @@
 
 ## Start with the business
 
-Read [Meet Harbour](HARBOUR.md) and keep three maps alongside the technical record: the movement of goods; the movement and interpretation of information; and the authorisation of commercial decisions. Mark the interfaces between customer service, warehouse, transport coordination, planning and finance.
+Open [the Harbour business case](HARBOUR.md). In a notebook or document of your own, start a page called **Harbour design record**. Give it three columns: **Goods**, **Information** and **Decisions**. Follow the order for twelve boxes. In Goods, enter what the warehouse records as dispatched. In Information, enter what the customer says arrived. In Decisions, enter who can authorise a remedy while the investigator is still checking the discrepancy. Use this same page for the exercises below.
 
 The [Harbour learning journey](reference/harbour-learning-journey.md) supplies a business situation, design task and worked direction for every module. The business lessons and their notebooks include matching independent design activities. Label the current case background, a proposed responsibility and an observed exercise result separately.
 
@@ -12,13 +12,13 @@ The [Harbour learning journey](reference/harbour-learning-journey.md) supplies a
 
 The pilot ends with a short design for a delivery-investigation service. It should identify the problem, available evidence, unresolved claims, technical contribution, recipient, permitted next step and outcome measures. The quantities and business conditions are fictional.
 
-1. After Lesson 1.1, draw the boundary between model and application.
-2. After Lesson 1.2, identify a function's input, output and possible failure.
-3. After Lesson 1.3, calculate the learned probabilities after `the`.
-4. After Lesson 1.4, trace one source identifier through the prepared brief and request.
-5. After Lesson 1.5, explain what the tiny model leaves out of a neural LLM.
-6. After Lesson 1.6, compare lookup, drafting and specialist conversation.
-7. After Lesson 1.7, test the design against an uncertain quantity and a missing owner.
+1. Open [Lesson 1.1, the application around the model](modules/01-standalone-foundations/01-model-and-application.md#the-application-around-the-model). Draw two boxes in your design record. Put the software that gathers the order in one and the model that drafts a reply in the other. Label the information passed between them.
+2. Open [Lesson 1.2, give the comparison a name](modules/01-standalone-foundations/02-python-first-steps.md#give-the-comparison-a-name). Find the call to `compare_quantities(12, None)`. Write down its two inputs and what the function returns when the customer count is missing.
+3. Open [Lesson 1.3, what training does](modules/01-standalone-foundations/03-learning-and-generation.md#what-training-does). Use the last row of the training table. For each word in its tally, divide the count by four. Label the three results “next word after the”.
+4. Open [Lesson 1.4, trace exercise](modules/01-standalone-foundations/04-evidence-pipeline.md#trace-exercise). Trace the customer’s quantity from its source record into the brief. In your design record, write the source identifier beside the quantity and its status.
+5. Open [Lesson 1.5, scores and probabilities](modules/01-standalone-foundations/05-neural-models.md#scores-and-probabilities). Identify which numbers the example supplies by hand. Explain where a neural model would obtain those scores.
+6. Open [Lesson 1.6, compare three arrangements](modules/01-standalone-foundations/06-business-design.md#compare-three-arrangements). Choose one of the three service designs and write who receives its output and which decision remains with a person.
+7. Open [Lesson 1.7, complete a design that can be challenged](modules/01-standalone-foundations/07-assessment.md#7-complete-a-design-that-can-be-challenged). Use the design exercise to test your proposal. If evidence is missing, who takes the next step and how will the adviser know it was accepted?
 
 The exercises and worked responses are in the lessons. A successful numerical answer is one part of the output. The design should also preserve the uncertainty and identify the work that remains for people and other services.
 
@@ -86,12 +86,12 @@ These small additions strengthen the existing design record rather than create a
 
 | Existing lesson | Artefact to retain | Worked comparison |
 |---|---|---|
-| 1.4 | SC-U1 identity/unit comparison | Compatible carton counts differ by two; a unit, item or line mismatch requires clarification rather than subtraction |
-| 4.4 | SC-M1–SC-M4 population and service summary | Preparation falls from sixteen to eight minutes while timely resolution remains two of four; one case remains open overdue |
-| 5.3 / 18.3 | Source and term ownership | Distinguish a policy owner, record owner and authorised decision role; an engineer maintaining the index does not inherit those rights |
-| 8.3 / 12.6 | Remedy and awaited-work trace | Approval leaves stock feasibility, transport commitments and any applicable account treatment to be completed by their owners |
-| 17.3 | Review workload/capacity assumptions | Thirty arrivals with one reviewer, sixty available minutes and three minutes per case implies capacity twenty and unserved incoming work ten per hour |
-| 20.6 | Integrated recommendation | Use the preceding distinctions to defend scope, owners, evidence, measures and a simpler alternative |
+| [1.4](modules/01-standalone-foundations/04-evidence-pipeline.md) | SC-U1 identity/unit comparison | Compatible carton counts differ by two; a unit, item or line mismatch requires clarification rather than subtraction |
+| [4.4](modules/04-evaluation/04-measures-and-uncertainty.md) | SC-M1–SC-M4 population and service summary | Preparation falls from sixteen to eight minutes while timely resolution remains two of four; one case remains open overdue |
+| [5.3](modules/05-rag/03-business-and-organisation.md) / [18.3](modules/18-context-security/03-business-and-organisation.md) | Source and term ownership | Distinguish a policy owner, record owner and authorised decision role; an engineer maintaining the index does not inherit those rights |
+| [8.3](modules/08-agents/03-business-and-organisation.md) / [12.6](modules/12-stateful-agents/06-design-lab.md) | Remedy and awaited-work trace | Approval leaves stock feasibility, transport commitments and any applicable account treatment to be completed by their owners |
+| [17.3](modules/17-durable-volume/03-business-and-organisation.md) | Review workload/capacity assumptions | Thirty arrivals with one reviewer, sixty available minutes and three minutes per case implies capacity twenty and unserved incoming work ten per hour |
+| [20.6](modules/20-governed-improvement/06-design-lab.md) | Integrated recommendation | Use the preceding distinctions to defend scope, owners, evidence, measures and a simpler alternative |
 
 These records can be kept in a personal notebook copy or written design document. No saved output file or previous kernel session is required by a later notebook. Distinct exercise identifiers are not merged into H-17, and a constructed comparison is not a measured claim about Harbour.
 

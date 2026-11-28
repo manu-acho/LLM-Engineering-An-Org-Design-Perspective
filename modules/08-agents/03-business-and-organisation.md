@@ -102,13 +102,13 @@ responsibilities = [{"stage":"draft","minutes":3,"owner":"application support"},
 print("Illustrative work minutes:",sum(row["minutes"] for row in responsibilities))
 ```
 
-Read one row per stage and add the minutes across all three. Drafting accounts for 3 minutes of the 23-minute total in this illustration. On paper halve just the drafting time while holding the other stages fixed. How much time is still spent after a draft exists? The owners in the other two rows will experience that work.
+In the list named `responsibilities`, find the `minutes` value beside each stage. Add the three entries: draft (3), investigation (12) and exception (8). Drafting accounts for 3 minutes of the 23-minute total in this illustration. On paper halve just the drafting time while holding the other stages fixed. How much time is still spent after a draft exists? The owners in the other two rows will experience that work.
 
 ### Complete the exercise
 
 **Worked answer.** Twenty-three minutes. This does not include waiting and is not measured operating evidence.
 
-The notebook has a cell for checking an independent answer. For the business decision, also identify who receives the work, how they decide whether to accept it and what they do if it needs correction.
+In the matching notebook, enter your prediction in **Quick recall check**. For a fresh problem, go to **Apply it to a new case** on this page or **Independent application: a new case** in the notebook. In your study notes, name the person receiving the result and what they would check before accepting it.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
 

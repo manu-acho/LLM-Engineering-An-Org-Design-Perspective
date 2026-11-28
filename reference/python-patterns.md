@@ -15,7 +15,7 @@ def make_record(text, source_id):
 record = make_record("  A handoff occurs here.  ", "interview-01")
 ```
 
-The function's name alone does not reveal a contract. Look at its body, returned values and exceptions.
+In the `make_record` example, compare the text inside the call with the value returned under `text`. The call supplies spaces on both sides. `text.strip()` removes them and the returned record keeps `interview-01` as its source. To see that record in a notebook, add `print(record)` beneath the call and run the cell.
 
 ## Containers and transformations
 

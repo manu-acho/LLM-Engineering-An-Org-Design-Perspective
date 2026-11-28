@@ -94,7 +94,15 @@ A type annotation such as `reported: int | None` describes either a whole number
 
 ## Read a comprehension in ordinary steps
 
-`[row for row in records if row['active']]` creates a list. Read it as: visit each row, keep it when active is true, then place the row into the new list. A longer equivalent starts with an empty list, loops over records, checks an if condition and appends each retained row. A set expression uses braces and retains distinct values. The syntax is concise, but the underlying operations should remain explainable.
+Suppose a policy search starts with these two records. Which policy should the investigator see?
+
+```python
+records = [{"id": "P-2", "active": True}, {"id": "P-old", "active": False}]
+current = [row for row in records if row["active"]]
+print(current)
+```
+
+Read `if row["active"]` against each entry in `records`. P-2 passes that check, so the printed list contains its record. P-old fails the check and drops out. A longer equivalent starts with an empty list, loops over records, checks an if condition and appends each retained row. A set expression uses braces and retains distinct values. The syntax is concise, but the underlying operations should remain explainable.
 
 ## Understand the review pause
 

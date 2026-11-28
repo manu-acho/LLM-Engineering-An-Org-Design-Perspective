@@ -43,7 +43,7 @@ The decision request names a case version and a policy version. Trace the old po
 
 **Worked answer.** Two. The version check detects a mismatch; an organisational policy owner must still decide transition rules.
 
-The notebook has a cell for checking an independent answer. For the business decision, also identify who receives the work, how they decide whether to accept it and what they do if it needs correction.
+In the matching notebook, enter your prediction in **Quick recall check**. For a fresh problem, go to **Apply it to a new case** on this page or **Independent application: a new case** in the notebook. In your study notes, name the person receiving the result and what they would check before accepting it.
 
 ### Programming practice
 

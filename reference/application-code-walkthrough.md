@@ -10,7 +10,7 @@ The notebooks expose small steps; shared files keep their implementations consis
 
 A copy matters because an experiment should not silently edit the shared fixture. A dictionary maps names to values; selecting `case['reported']` obtains one value. `None` means that no customer count was supplied. It does not mean that zero boxes arrived. `get_case` also checks scope before returning any case, so a forbidden case is refused before prompt construction.
 
-H-17 is a case, O-17 is its order and customer-17 is a source identifier. The [case guide](case-data-guide.md) distinguishes them. When following a printed object, identify both the value and the object it describes.
+H-17 is a case, O-17 is its order and customer-17 is a source identifier. The [case guide](case-data-guide.md) distinguishes them. In `src/ai_orgdesign/case_data.py`, find the entry with `"id": "H-17"` in `CASES`. Read `reported` alongside `source_ids`. The ten is a quantity from the customer report. The identifier `customer-17` tells the investigator which record to reopen.
 
 ## Read the session object
 
@@ -124,4 +124,4 @@ The in-process TestClient exercises route handling without a socket. Starting `p
 
 The version helper records a proposal without switching the active configuration. A promotion decision requires comparable evidence and explicit approval under its local rule. Rollback selects the previous approved configuration. It cannot undo a customer message already sent or substitute for an incident correction.
 
-The capstone joins those operations while retaining their boundaries. Read its actual report, explain the mistakes and resource differences, then decide what additional evidence would justify operating the arrangement outside fictional learning cases.
+The capstone joins those operations while retaining their boundaries. In the [capstone notebook](/downloads/20-06-design-lab.ipynb), the optional live cell calls `run_live`. If you run it, find `baseline` and `candidate` in its printed result. Compare the `expected` and `predicted` routes for the same case ID in each report’s `rows`. The `cost_unit` field tells you how to interpret the resource figures. For the offline comparison, use **Evaluate a change you can explain** in the same notebook and compare the three route labels printed for each development case.

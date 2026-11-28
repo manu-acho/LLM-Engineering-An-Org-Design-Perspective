@@ -28,7 +28,7 @@ Should a north adviser get a result about a south case simply because its quanti
 
 The three entries in `REQUIREMENTS` give the expected responses and owners. The demonstration runs the actual cases and compares the results with those expectations. It also calculates a **hash**, a short identifier derived from the input data. Use that identifier to tell whether two runs used the same examples. Deciding whether those examples cover the pilot still takes judgement.
 
-Open `src/ai_orgdesign/labs/m15.py` and follow each call into its supporting function. Ordinary Python functions receive values and return values; a class groups state and operations; a context manager controls a resource's lifetime. The [programming reference](../../reference/python-patterns.md) explains these patterns with small examples, and the [technical foundations](../../reference/technical-foundations.md) introduces transactions, concurrency and neural calculations before their use.
+Open `src/ai_orgdesign/labs/m15.py` in your checkout. Find `inputs` inside `demo`. For each of its three records, predict the value returned by `route(record)`. Compare the list named `actual` with the three `expected` entries in `REQUIREMENTS`. The [programming reference](../../reference/python-patterns.md) explains these patterns with small examples, and the [technical foundations](../../reference/technical-foundations.md) introduces transactions, concurrency and neural calculations before their use.
 
 ## Write acceptance and rejection conditions
 
@@ -73,7 +73,7 @@ The quoted function is input to the course's restricted routing compiler. It con
 
 **Worked answer.** No. Calls, imports, attributes, loops and mutation are refused. This is not a general-purpose sandbox.
 
-The notebook has a cell for checking an independent answer. For the business decision, also identify who receives the work, how they decide whether to accept it and what they do if it needs correction.
+In the matching notebook, enter your prediction in **Quick recall check**. For a fresh problem, go to **Apply it to a new case** on this page or **Independent application: a new case** in the notebook. In your study notes, name the person receiving the result and what they would check before accepting it.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
 

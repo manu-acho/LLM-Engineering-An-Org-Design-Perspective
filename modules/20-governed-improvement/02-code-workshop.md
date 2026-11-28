@@ -19,7 +19,7 @@ Keep the case population the same for both versions and compare the resulting co
 ## Practical activity: Measure the current and candidate instruction paths on the same cases.
 
 
-The notebook is the easiest way to run this activity. Its first cell loads the course settings. `ROOT` records where the course files are, and `RUN_LIVE` records whether the optional provider call is enabled. The local steps can be read with live mode off. When running the snippets outside the notebook, use this setup once from a prepared checkout:
+The notebook is the easiest way to run this activity. The code cell beginning `from ai_orgdesign.workspace import project_root, live_mode` loads the course settings. `ROOT` records where the course files are, and `RUN_LIVE` records whether the optional provider call is enabled. The local steps can be read with live mode off. When running the snippets outside the notebook, use this setup once from a prepared checkout:
 
 ```python
 from ai_orgdesign.workspace import project_root, live_mode
@@ -41,7 +41,7 @@ print("Teaching confirmation cases:",CONFIRMATION_IDS)
 print("The live comparison below uses returned predictions, not supplied accuracy figures.")
 ```
 
-Read the two evaluation calls side by side. They take the same case IDs and different version names. Keep the cases and scoring rule fixed so that a difference is interpretable. Printing the IDs alone evaluates no predictions. Inspect the actual reports before making a release recommendation, including how few cases contributed to the score.
+Find the two lines beginning `baseline=evaluate` and `candidate=evaluate` in the live-model exercise. Compare the case IDs inside their square brackets before looking at the version names. They take the same case IDs and different version names. Keep the cases and scoring rule fixed so that a difference is interpretable. Printing the IDs alone evaluates no predictions. Inspect the actual reports before making a release recommendation, including how few cases contributed to the score.
 
 ### Use the live model
 
@@ -64,7 +64,7 @@ A failed or incomplete result must remain visible. The [live-model guide](../../
 
 **Worked answer.** No. Preserve the declared population, reference decisions and resource units.
 
-The notebook has a cell for checking an independent answer. For the business decision, also identify who receives the work, how they decide whether to accept it and what they do if it needs correction.
+In the matching notebook, enter your prediction in **Quick recall check**. For a fresh problem, go to **Apply it to a new case** on this page or **Independent application: a new case** in the notebook. In your study notes, name the person receiving the result and what they would check before accepting it.
 
 
 The [further learning guide](../../reference/further-learning.md) offers optional alternative explanations. The full shared implementation is included in the checkout; no source course is needed to run this lesson.

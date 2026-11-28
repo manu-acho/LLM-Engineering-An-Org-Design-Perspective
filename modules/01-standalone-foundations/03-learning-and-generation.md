@@ -10,7 +10,7 @@ Train the tiny model on four sentences and predict its next word. The exercise s
 
 ## Business context: Harbour
 
-Suppose someone has written “check the” on a note. Which word would you suggest next, and what would make it a reasonable guess? Read the four notes below. Look at the word immediately after “the” in each one.
+An adviser starts a note with “check the”. If a writing assistant could learn from four earlier notes, which word would it suggest next? This example follows one suggestion from the words in the notes to the tally the program stores.
 
 Learning likely word sequences and investigating a delivery are different tasks. The small language model demonstrates learning, while the case still needs evidence.
 
@@ -18,7 +18,7 @@ Learning likely word sequences and investigating a delivery are different tasks.
 
 ## A model small enough to inspect
 
-The lab learns from four sentences:
+These are the four notes the lab uses for training. Each line is one note.
 
 ```text
 check the order
@@ -44,13 +44,40 @@ The program can count the first and last words in the same way if we give them n
 | `the` | `order` |
 | `order` | `<END>` |
 
-Now read the second sentence, “check the record”. It adds a different observation for “the”. Its tally now reads *order once, record once*. When the third sentence repeats “check the order”, the tally for “order” goes from one to two. That update is the learning step.
+Here are the four training sentences again, this time with a tally beside each one. Look down the **Word after “the”** column. Which word appears twice?
 
-How does Python get the two columns? `sequence` holds the marked sentence. `sequence[1:]` starts at its second item, so its first word is “check”. `zip(sequence, sequence[1:])` takes the first item from each list together, then the second item from each, continuing until the shorter list ends. Read down the table to see exactly what the loop receives.
+| Sentence the program reads | Word after “the” | Tally for “the” after this sentence |
+| --- | --- | --- |
+| 1. check the order | order | order: 1 |
+| 2. check the record | record | order: 1, record: 1 |
+| 3. check the order | order | order: 2, record: 1 |
+| 4. check the evidence | evidence | order: 2, record: 1, evidence: 1 |
 
-In the trainer, `counts[previous][following] += 1` adds one stroke to the corresponding tally. When the loop sees `(the, order)`, it opens the tally for “the” and adds one to the entry for “order”. Python's `Counter` lets an entry start at zero. The surrounding `defaultdict` creates a fresh counter when the program encounters a preceding token for the first time.
+Compare rows 1 and 3. Both contain “check the order”. In row 1 the program records its first observation of “order” after “the”. In row 3 it sees that pair again and changes the count from one to two. Row 4 adds a new entry for “evidence”. Building these tallies from examples is what training does in this model.
 
-After training, `the` has been followed by `order` twice, `record` once and `evidence` once. The model stores these observed frequencies. Adding a training sentence changes the counts. Generating a continuation without changing the training data does not.
+### How Python finds the pair to count
+
+Take row 1, “check the order”. Here are the two lists the loop uses for that sentence. In the second line, `[1:]` starts at position 1, which is the second item because Python counts positions from zero.
+
+```python
+sequence = ["<START>", "check", "the", "order", "<END>"]
+# sequence[1:] is      ["check", "the", "order", "<END>"]
+```
+
+Pair the first item of each list and you get `("<START>", "check")`. Try the third item of each list: “the” from the original and “order” from the shorter list. The loop uses `zip` to produce one such pair at a time, stopping when the shorter list runs out.
+
+```python
+from collections import Counter, defaultdict
+
+counts = defaultdict(Counter)
+for previous, following in zip(sequence, sequence[1:]):
+    counts[previous][following] += 1
+print(counts["the"]["order"])
+```
+
+On that third pass, substitute the two words into the second line to read it as `counts["the"]["order"] += 1`. The first pair of brackets selects the tally headed “the”. The second selects the entry for “order”. The instruction `+= 1` adds one to its current value. For this single sentence the example prints 1. In the full trainer the program creates the tallies once and keeps them across all four sentences. Row 1 of the training table shows the first update. Row 3 shows what happens when the program reaches the same pair in another sentence.
+
+**Where does the first zero come from?** The trainer uses Python’s `defaultdict` to create an empty tally when it encounters a preceding word for the first time. Each tally is a `Counter`, which supplies zero for a word it has yet to count. The same addition therefore works on the first observation and every later one.
 
 ## Conditional probability
 

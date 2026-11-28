@@ -16,7 +16,7 @@ A larger neural model could write more fluent text without acquiring a missing d
 
 [Company and supply-chain context](../../HARBOUR.md) · [Module 1 business situation](../../reference/harbour-learning-journey.md#module-1)
 
-Read the three scores as a list of relative preferences. The lab converts them into probabilities. Compare the original and shifted scores to see which comparison stays constant. The example supplies these scores by hand before discussing how a real model produces them.
+In the Lesson 1.5 notebook, locate `scores = [1.0, 0.0, -1.0]`. Which position has the largest score? The lab converts them into probabilities. Compare the original and shifted scores to see which comparison stays constant. The example supplies these scores by hand before discussing how a real model produces them.
 
 ## What carries across?
 

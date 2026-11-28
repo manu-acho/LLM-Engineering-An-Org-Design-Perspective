@@ -160,7 +160,7 @@ print(brief)
 
 ### Follow the values in the notebook
 
-Follow one field through both versions of the case. `copy.deepcopy` creates a second set of nested records so a change in the experiment stays there. The brackets in `invalid["customer_report"]["quantity"]` first select the report, then its count. When the code puts −1 there, validation interrupts the calculation. Find the line that catches the error. If the notebook still prints an earlier brief, check which copy produced it.
+In the Lesson 1.4 notebook, find the cell beginning `invalid = copy.deepcopy(lab.CASE)`. Compare its customer quantity with the original H-17 report of ten boxes. `copy.deepcopy` creates a second set of nested records so a change in the experiment stays there. The brackets in `invalid["customer_report"]["quantity"]` first select the report, then its count. When the code puts −1 there, validation interrupts the calculation. Find the line that catches the error. If the notebook still prints an earlier brief, check which copy produced it.
 
 ## What to remember
 

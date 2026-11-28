@@ -26,7 +26,7 @@ An operating contract states what information is required, what contribution is 
 
 A north investigator asks about a case. What information should reach the assistant? The `context` function first tries to read the case in that investigator's region. If permitted, it gathers active policies for the same region and keeps the source identifiers with the evidence. There is a second question when a decision is saved. Suppose the reviewer used policy version one and the case now requires version two. The store checks the version again and refuses the stale decision. Labelling a report as customer-supplied text tells the reader where it came from. The label itself cannot detect instructions hidden in the report.
 
-Open `src/ai_orgdesign/labs/m18.py` and follow each call into its supporting function. Ordinary Python functions receive values and return values; a class groups state and operations; a context manager controls a resource's lifetime. The [programming reference](../../reference/python-patterns.md) explains these patterns with small examples, and the [technical foundations](../../reference/technical-foundations.md) introduces transactions, concurrency and neural calculations before their use.
+Open `src/ai_orgdesign/labs/m18.py` in your checkout. In `demo`, compare the two calls to `context`. Both pass “north”. One asks for H-17 and the other for H-18. Follow the second call to `lookup` and explain why it stops before selecting policies. The [programming reference](../../reference/python-patterns.md) explains these patterns with small examples, and the [technical foundations](../../reference/technical-foundations.md) introduces transactions, concurrency and neural calculations before their use.
 
 ## Write acceptance and rejection conditions
 
@@ -51,7 +51,7 @@ Carry that answer into the design record: required input, permitted contribution
 ## Practical activity: Test instruction-like customer text without giving it application authority.
 
 
-The notebook is the easiest way to run this activity. Its first cell loads the course settings. `ROOT` records where the course files are, and `RUN_LIVE` records whether the optional provider call is enabled. The local steps can be read with live mode off. When running the snippets outside the notebook, use this setup once from a prepared checkout:
+The notebook is the easiest way to run this activity. The code cell beginning `from ai_orgdesign.workspace import project_root, live_mode` loads the course settings. `ROOT` records where the course files are, and `RUN_LIVE` records whether the optional provider call is enabled. The local steps can be read with live mode off. When running the snippets outside the notebook, use this setup once from a prepared checkout:
 
 ```python
 from ai_orgdesign.workspace import project_root, live_mode
@@ -96,7 +96,7 @@ A failed or incomplete result must remain visible. The [live-model guide](../../
 
 **Worked answer.** Two boxes. Customer text is evidence to interpret, not a source of tool permissions.
 
-The notebook has a cell for checking an independent answer. For the business decision, also identify who receives the work, how they decide whether to accept it and what they do if it needs correction.
+In the matching notebook, enter your prediction in **Quick recall check**. For a fresh problem, go to **Apply it to a new case** on this page or **Independent application: a new case** in the notebook. In your study notes, name the person receiving the result and what they would check before accepting it.
 
 For a step-by-step explanation of the included helpers, see [Read the application code](../../reference/application-code-walkthrough.md). It follows the inputs, representations, provider calls, application checks and persisted work without requiring another course.
 

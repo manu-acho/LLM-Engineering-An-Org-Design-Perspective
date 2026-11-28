@@ -28,7 +28,7 @@ Imagine two places at a workbench. If both are occupied, the next job waits for 
 
 The separate exercise records jobs in a local SQLite database. A worker claims a job by changing its record, but the database applies the change only if the job is still available. Another worker can reclaim it when the lease runs out. The `finish` operation checks both the current owner and the expiry time before accepting a result. The test supplies the clock values so the same example can be repeated without waiting.
 
-Open `src/ai_orgdesign/labs/m17.py` and follow each call into its supporting function. Ordinary Python functions receive values and return values; a class groups state and operations; a context manager controls a resource's lifetime. The [programming reference](../../reference/python-patterns.md) explains these patterns with small examples, and the [technical foundations](../../reference/technical-foundations.md) introduces transactions, concurrency and neural calculations before their use.
+Open `src/ai_orgdesign/labs/m17.py` in your checkout. In `demo`, compare the two calls to `store.claim` for worker B. Read the supplied times, 5 and 11, against worker A’s ten-second claim. Predict which call can take over the job. The [programming reference](../../reference/python-patterns.md) explains these patterns with small examples, and the [technical foundations](../../reference/technical-foundations.md) introduces transactions, concurrency and neural calculations before their use.
 
 ## Write acceptance and rejection conditions
 
@@ -70,7 +70,7 @@ Multiply a stable completion rate of twenty cases per hour by half an hour spent
 
 **Worked answer.** Ten cases. This calculation does not describe the separate example with a continually growing backlog.
 
-The notebook has a cell for checking an independent answer. For the business decision, also identify who receives the work, how they decide whether to accept it and what they do if it needs correction.
+In the matching notebook, enter your prediction in **Quick recall check**. For a fresh problem, go to **Apply it to a new case** on this page or **Independent application: a new case** in the notebook. In your study notes, name the person receiving the result and what they would check before accepting it.
 
 ### Programming practice
 
