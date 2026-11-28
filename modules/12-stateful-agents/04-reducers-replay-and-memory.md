@@ -20,7 +20,7 @@ Reject approval that relies on an obsolete case or policy version.
 
 A node can return an update such as `{"stage": "review"}` without recreating every field in the case. The framework combines that update with existing state. For a scalar stage, replacement can be appropriate. For a list of events, replacement might discard history.
 
-A reducer defines the combination rule. List addition appends one list to another. A message reducer can also use message identifiers to replace updated messages rather than blindly duplicate them. Read the actual reducer instead of treating “memory” as one undifferentiated feature.
+Warehouse has already added “dispatched twelve” to the case. The carrier now adds “receipt requested”. What should the investigator see? If the program replaces the notes field, only the carrier's note survives. If it appends the new note, both survive in order. The rule that decides how to combine an incoming change with the saved value is called a **reducer**. Now suppose the carrier corrects its original note. Giving each note an identifier lets a reducer replace that particular note without erasing the warehouse entry.
 
 ```python
 from typing import Annotated, TypedDict

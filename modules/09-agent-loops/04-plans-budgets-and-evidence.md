@@ -20,7 +20,7 @@ Inspect ceilings on rounds and tool calls as local execution boundaries rather t
 
 An assistant investigating a disputed delivery might propose: find the order, compare quantities, obtain policy, then draft a response. A fixed application can encode those steps directly. A model-selected loop becomes useful when the next evidence need depends on what was found. A missing receipt might require clarification before policy lookup is meaningful.
 
-The plan is a representation of intended work. Execution records establish which steps ran. A success check compares the resulting evidence with the defined task. Keep these objects separate, because a model can write a complete checklist without obtaining the necessary records.
+The assistant writes “check the carrier receipt” on its list. At that point, what does the adviser have? A proposed step. A log entry showing that the lookup ran adds evidence of execution. Open the returned record and check the shipment number and receipt status. Only that last check tells the adviser whether the lookup answered the question about this delivery.
 
 ## Specify completion before launching the loop
 

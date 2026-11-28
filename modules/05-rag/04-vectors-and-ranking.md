@@ -20,7 +20,9 @@ Compare lexical and neural similarity without interpreting either as policy auth
 
 Keyword search compares visible words. An embedding model maps text into vectors so related expressions can have useful numerical relationships even when their words differ. The embedding is learned; a two-dimensional illustration cannot reproduce that learning. It can make the comparison operation understandable.
 
-Imagine a query vector `[1, 1]`, a policy vector `[2, 2]` and an unrelated record `[1, -1]`. **Cosine similarity** compares their directions. The dot product of query and policy is four. Their lengths are the square roots of two and eight. Dividing four by the product of those lengths gives one. The unrelated record has dot product zero with the query, so its cosine is zero.
+How can a search recognise the same pattern when one document has twice as many word matches? For a small example, represent the query by the pair of numbers `[1, 1]` and a policy by `[2, 2]`. Both give the two positions equal weight. We want a score that recognises this even though the second pair has larger numbers.
+
+First multiply matching positions and add the products: `1 × 2 + 1 × 2 = 4`. That sum is the **dot product**. Next account for the size of each pair. The query's length is √(1² + 1²), or √2, and the policy's is √(2² + 2²), or √8. Their lengths multiply to four. Dividing the dot product by four gives one, the highest possible **cosine similarity**. For a contrasting pair, try `[1, −1]`. The two products now cancel, giving a similarity of zero. These numbers illustrate the ranking calculation. A strong match still needs to be checked against the policy text.
 
 ```python
 from math import sqrt

@@ -19,7 +19,8 @@ Compare two requests with different keys that refer to the same starting version
 ## Practical activity: Reject a different decision based on a stale case version.
 
 
-A `try` block attempts an operation. A matching `except` handles the stated failure. An `else` after the handler runs only when no exception occurred; here it can expose an expected refusal that failed to happen.
+
+What should happen when the second reviewer submits a decision against yesterday's version of the case? The store should refuse it. Put the attempted decision inside `try`. If the store raises the expected error, Python runs the matching `except` block. If the decision goes through, Python runs `else`. In this exercise that apparent success is precisely the fault the test is looking for.
 
 ### Predict and follow the values
 

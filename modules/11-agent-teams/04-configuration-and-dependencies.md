@@ -18,7 +18,7 @@ Diagnose a task cycle or dependency that prevents an apparently parallel plan fr
 
 ## Configuration changes behaviour
 
-A YAML file is structured text. Indentation groups fields. A key such as `agent` identifies a configured contributor; a `context` list names earlier outputs. A folded block introduced with `>` combines multiple written lines into a text value. The file is not Python, but the program can load it and use its values to construct Python objects.
+Look at the two jobs in the example below. Which one needs an earlier result before it can begin? Read the name under `context` to find the prerequisite, and the name beside `agent` to find the assigned contributor. These settings are written in **YAML**, a text format in which indentation shows which entries belong together. When you see `>`, the indented lines beneath it form one text value. A program reads these settings to construct the tasks it will run.
 
 In a configuration-based implementation, agent settings can describe a role, goal and background. Task configuration describes work, expected output and assigned agent. An `expected_output` description tells a model what is wanted. It does not independently test whether the output exists or is correct.
 

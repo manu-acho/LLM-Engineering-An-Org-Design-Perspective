@@ -10,13 +10,11 @@ Train the tiny model on four sentences and predict its next word. The exercise s
 
 ## Business context: Harbour
 
-Suppose someone has written “check the” on a note. In the four lines below, count only the words that come immediately after “the”. “Order” appears twice out of four, so it gets half the available chance. That is a probability given a particular preceding word. The lesson follows how the program counts those pairs, then how it uses the counts when it needs to add one more word.
+Suppose someone has written “check the” on a note. Which word would you suggest next, and what would make it a reasonable guess? Read the four notes below. Look at the word immediately after “the” in each one.
 
 Learning likely word sequences and investigating a delivery are different tasks. The small language model demonstrates learning, while the case still needs evidence.
 
 [Company and supply-chain context](../../HARBOUR.md) · [Module 1 business situation](../../reference/harbour-learning-journey.md#module-1)
-
-Start with the four strings in TRAINING_TEXT and count the words after “the” on paper. In Python, lab.train returns those counts grouped by preceding token. Print counts["the"] first. Only then inspect the probabilities and the whole generated phrase.
 
 ## A model small enough to inspect
 
@@ -35,19 +33,28 @@ A **bigram model** predicts the next token using only the previous token. “Bi�
 
 ## What training does
 
-`train` adds two boundary markers to each sentence. `<START>` marks its beginning and `<END>` its end. For the first sentence, the sequence is:
+In “check the order”, which word comes immediately after “check”? It is “the”. Ask the same question about “the” and the answer is “order”. The program records each observation as a pair. For example, `(the, order)` records one occasion when “order” followed “the”.
 
-```text
-<START> → check → the → order → <END>
-```
+The program can count the first and last words in the same way if we give them neighbours. Put a label called `<START>` before “check” and a label called `<END>` after “order”. The first row now tells us how this sentence starts, and the last row tells us where it ends.
 
-Write the marked sentence twice, with the second copy shifted one place to the left. Reading the columns gives `(<START>, check)`, `(check, the)`, `(the, order)` and `(order, <END>)`. In Python, `sequence[1:]` drops the first item to make the shifted copy, and `zip` pairs the items that now line up. The loop adds one to the count for each pair. `Counter` holds the counts, and `defaultdict` gives a previous token an empty counter the first time it appears.
+| Where are we in the first sentence? | What comes next? |
+| --- | --- |
+| `<START>` | `check` |
+| `check` | `the` |
+| `the` | `order` |
+| `order` | `<END>` |
+
+Now read the second sentence, “check the record”. It adds a different observation for “the”. Its tally now reads *order once, record once*. When the third sentence repeats “check the order”, the tally for “order” goes from one to two. That update is the learning step.
+
+How does Python get the two columns? `sequence` holds the marked sentence. `sequence[1:]` starts at its second item, so its first word is “check”. `zip(sequence, sequence[1:])` takes the first item from each list together, then the second item from each, continuing until the shorter list ends. Read down the table to see exactly what the loop receives.
+
+In the trainer, `counts[previous][following] += 1` adds one stroke to the corresponding tally. When the loop sees `(the, order)`, it opens the tally for “the” and adds one to the entry for “order”. Python's `Counter` lets an entry start at zero. The surrounding `defaultdict` creates a fresh counter when the program encounters a preceding token for the first time.
 
 After training, `the` has been followed by `order` twice, `record` once and `evidence` once. The model stores these observed frequencies. Adding a training sentence changes the counts. Generating a continuation without changing the training data does not.
 
 ## Conditional probability
 
-**Conditional probability** expresses a probability given some available condition. Here the condition is the previous token. At temperature one, the estimated probability of an observed following token is its pair count divided by all following-token counts for that previous token:
+If the previous word is “the”, how often was the next word “order”? Look only at the four occasions when “the” occurred. Two were followed by “order”, so the model gives “order” a two-in-four chance with its default settings. This is a **conditional probability**. The condition, here the word “the”, tells us which observations to count.
 
 ```text
 P(order | the) = 2 / 4 = 0.50
@@ -57,7 +64,7 @@ P(evidence | the) = 1 / 4 = 0.25
 
 Read the first line as “the probability of `order` given that the previous token is `the`”. The four examples account for all the choices after `the` in this model, so the probabilities total 1, or 100%. They describe the next piece of text. They say nothing about whether an order record is true.
 
-Direct division is all that is needed to follow this first run. The code takes a longer route so the same calculation can handle temperature, described below. It applies a logarithm to each positive count, then uses a function called `softmax` to turn the results into probabilities. [Lesson 1.5](05-neural-models.md#scores-and-probabilities) shows the steps of that function with numbers. At temperature one, exponentiating those log-counts recovers their relative frequencies. This formulation also lets the lesson inspect how temperature changes sharpness. `log` is the natural logarithm, the inverse of the exponential function `exp`. In this calculation, applying `exp` to `log(count)` recovers the count before normalisation.
+You can reproduce the default result with ordinary division. Take the count for “order”, two, and divide by the total after “the”, four. The result is one half. The helper also supports an experiment in which you give common words more or less weight. It does this by taking the logarithm of each count and passing the numbers to a function called `softmax`. At the default setting the exponential inside that function undoes the logarithm, so you get the same shares you calculated by hand. [Lesson 1.5](05-neural-models.md#scores-and-probabilities) works through how scores become shares.
 
 ## Select, append and repeat
 
@@ -69,7 +76,7 @@ check the order
 
 Follow the choices by hand first. After `<START>`, every example has `check`. After `check`, every example has `the`. At that point the program compares three possible next words and picks `order`. It then reads the counts for `order`, rather than using the counts for `the` again.
 
-The selection line uses `min` with a key `(-probability, token)`. The minus sign puts the highest probability first when searching for the smallest key. The token text breaks a tie alphabetically. A `lambda` is a small function written in place to compute that key.
+Which word should the program choose after “the”? “Order” has the largest share, 0.50. The Python line uses `min`, which selects the smallest value. To see why that works, put a minus sign in front of each share. Now −0.50 comes before −0.25, so “order” still wins. If two shares tie for first place, the word itself is the second part of the comparison and alphabetical order settles the tie. The small function introduced by `lambda` supplies these two comparison values for each word.
 
 After `order`, the next token is `<END>`, so generation stops. A hard token bound provides a second stopping condition. With a bound of two, the result is `check the`, and the stop reason is `length_limit`. A stopped response is not necessarily a completed response.
 
@@ -85,7 +92,7 @@ The lab requires a finite positive temperature and rejects zero. Its default gre
 
 ## Failure and alternatives
 
-The model cannot predict from an unobserved previous token such as `refund`. It raises an explicit error. A model with smoothing could assign probability to unseen combinations; a backoff model could use a less specific context. These are alternatives that solve particular sparsity problems. Neither turns four sentences into a general assistant.
+Suppose you type “refund”. None of the training sentences uses that word, so there is no tally to open. This trainer raises an error. One possible design would fall back to how common each word is across the whole collection when the specific tally is missing. That switch to less specific evidence is called **backoff**. Another design could give possible pairs a small starting allowance before counting examples. That is one form of **smoothing**. Either design needs a rule about which words the program knows.
 
 A longer-context n-gram model uses more previous tokens but requires more observed combinations. A neural model instead learns distributed numerical representations that can generalise beyond an exact pair table. Lesson 1.5 explains that distinction without pretending the tiny example contains a transformer.
 
@@ -113,10 +120,6 @@ new_counts = lab.train(new_training)
 assert dict(new_counts["the"]) == {"order": 2, "record": 3, "evidence": 1}
 assert lab.generate(new_counts)["text"] == "check the record"
 ```
-
-### Follow the values in the notebook
-
-Read the four training sentences with a pencil. Each time you meet “the”, mark the word immediately to its right. Your tally should be order twice, record once and evidence once. In Python, `counts["the"]` opens precisely that tally. Dividing each count by four gives 0.50, 0.25 and 0.25 respectively at the default temperature. Add one copy of “check the record” on paper. Which two words now tie at two out of five? This calculation concerns words. It tells the adviser nothing about the contents of a box.
 
 ## What to remember
 

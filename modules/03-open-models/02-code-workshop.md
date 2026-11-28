@@ -18,7 +18,7 @@ Read the printed sizes by asking what each axis counts. The final dimension coun
 
 ## Practical activity: Read dimensions from a real neural forward pass.
 
-A tensor is a numerical array. Its shape identifies the size of each dimension. A logit is a model score before conversion into probabilities.
+What is the program choosing between? This little model has eight possible next tokens. After reading one input sequence, it gives each possible token a score called a **logit**. Picture one row containing eight scores. The collection is a **tensor**, and its **shape**, `[1, 8]`, tells you how many rows and columns there are. Softmax converts the scores in that row into eight shares that add up to one.
 
 
 The notebook is the easiest way to run this activity. Its first cell loads the course settings. `ROOT` records where the course files are, and `RUN_LIVE` records whether the optional provider call is enabled. The local steps can be read with live mode off. When running the snippets outside the notebook, use this setup once from a prepared checkout:

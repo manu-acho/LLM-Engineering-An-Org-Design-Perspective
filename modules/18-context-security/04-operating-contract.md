@@ -24,7 +24,7 @@ An operating contract states what information is required, what contribution is 
 
 ## Follow the included implementation
 
-context calls the scoped case lookup before assembling active policies from the same tenant. The output identifies source records rather than merging them into a single authoritative paragraph. The decision store separately checks the policy version at commit time. This prevents a review based on policy version one from silently committing against a case requiring version two. A label describing evidence as untrusted data explains the intended boundary; it is not an automatic prompt-injection detector.
+A north investigator asks about a case. What information should reach the assistant? The `context` function first tries to read the case in that investigator's region. If permitted, it gathers active policies for the same region and keeps the source identifiers with the evidence. There is a second question when a decision is saved. Suppose the reviewer used policy version one and the case now requires version two. The store checks the version again and refuses the stale decision. Labelling a report as customer-supplied text tells the reader where it came from. The label itself cannot detect instructions hidden in the report.
 
 Open `src/ai_orgdesign/labs/m18.py` and follow each call into its supporting function. Ordinary Python functions receive values and return values; a class groups state and operations; a context manager controls a resource's lifetime. The [programming reference](../../reference/python-patterns.md) explains these patterns with small examples, and the [technical foundations](../../reference/technical-foundations.md) introduces transactions, concurrency and neural calculations before their use.
 

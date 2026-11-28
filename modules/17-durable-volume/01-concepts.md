@@ -34,7 +34,7 @@ A faster worker can overtake an earlier slow worker. If both update the same cas
 
 ## Ownership must survive a worker failure
 
-A **lease** gives one worker a temporary right to attempt a job. The lease expires unless renewed or completed. Expiration allows recovery when a worker disappears, but also permits overlap if the original worker is merely slow and continues after another takes ownership.
+A worker claims a job for ten seconds. Five seconds later the claim still belongs to that worker. At eleven seconds its original claim has expired. It may have crashed, or it may simply be late. This time-limited claim is called a **lease**. Once it expires, another worker may take over. If the first worker eventually sends a result, the service must check who currently owns the job before accepting it.
 
 The local job table records state, owner and expiry. claim uses a conditional database update to obtain ownership only when the job is queued or its existing lease has expired. finish checks the owner and unexpired lease again. That final check prevents the former owner from marking a reclaimed job complete.
 

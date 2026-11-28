@@ -34,7 +34,7 @@ A production service normally needs a managed identity and secret lifecycle, inc
 
 The local application stores its SQLite database under outputs. Restarting on the same machine with that directory preserves state. An ephemeral container filesystem may disappear on replacement. Several independently scaled instances cannot assume they share the same local file. A deployment must therefore choose appropriate persistent storage and define concurrency, backup and restore behaviour.
 
-A **migration** changes a database schema or data representation between software versions. A code rollback may not reverse a migration safely. Before a release, specify which versions can read the stored data and what recovery is possible after writes under the new schema. The teaching store creates its initial schema; it does not claim to implement production migrations.
+Suppose Harbour adds a field to store the policy version used for a review. How will tomorrow's software read cases saved yesterday? A **migration** changes the stored records or their layout so the software can use them. Before releasing the change, try opening an old case with the new software. Also ask whether the earlier software could read a case written since the change if the team had to switch back. The teaching store creates its initial layout. Planning that transition is a deployment exercise.
 
 ## Decide what the host should do
 

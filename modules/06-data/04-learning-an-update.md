@@ -20,7 +20,9 @@ A numerical optimisation example explains fitting. Its loss is not a measure of 
 
 Consider a deliberately tiny numerical task: predict `y` from `x` using `prediction = weight × x`. The training examples are `(1, 2)` and `(2, 4)`. Start with weight zero. Predictions are zero and zero, so squared errors are four and sixteen. Mean squared error is ten.
 
-The derivative of mean squared error with respect to this weight is the average of `2 × x × (prediction - target)`. At weight zero it is minus ten. That negative gradient says increasing the weight locally reduces the loss. A learning rate of 0.1 moves the weight to one. Predictions become one and two; mean squared error falls to 2.5.
+Would increasing the weight help? Try one instead of zero. The two predictions change from 0 and 0 to 1 and 2. The target values are 2 and 4, so the new squared errors are 1 and 4. Their average is 2.5, down from 10. We can see on paper that moving in this direction helped.
+
+The training loop needs a way to choose a direction and step size each time. The **gradient** gives the local slope of the error as the weight changes. For this particular average squared error, each example contributes `2 × input × (prediction − target)` to the slope. At weight zero the contributions are `2 × 1 × (0 − 2) = −4` and `2 × 2 × (0 − 4) = −16`. Their average is −10. The loop subtracts a fraction of that slope. With the chosen fraction of 0.1, the new weight is `0 − 0.1 × (−10) = 1`, exactly the change we just tried.
 
 ```python
 examples = [(1.0, 2.0), (2.0, 4.0)]

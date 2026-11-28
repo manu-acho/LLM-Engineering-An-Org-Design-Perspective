@@ -24,7 +24,9 @@ An operating contract states what information is required, what contribution is 
 
 ## Follow the included implementation
 
-REQUIREMENTS pairs three cases with expected outcomes and named owners. route applies scope before evidence checks, then distinguishes a discrepancy from an apparently matching record. demo constructs the three inputs, evaluates them and computes a hash of the exact input data. The hash identifies the examples; it does not validate their quality. Keeping the expected outcomes separate from route makes it possible to detect an implementation that disagrees with the specification.
+Should a north adviser get a result about a south case simply because its quantities match? Write the expected outcome before running the code. The function `route` checks region first, so a caller outside the permitted scope never reaches the quantity comparison. For a permitted case it checks the evidence and compares the quantities.
+
+The three entries in `REQUIREMENTS` give the expected responses and owners. The demonstration runs the actual cases and compares the results with those expectations. It also calculates a **hash**, a short identifier derived from the input data. Use that identifier to tell whether two runs used the same examples. Deciding whether those examples cover the pilot still takes judgement.
 
 Open `src/ai_orgdesign/labs/m15.py` and follow each call into its supporting function. Ordinary Python functions receive values and return values; a class groups state and operations; a context manager controls a resource's lifetime. The [programming reference](../../reference/python-patterns.md) explains these patterns with small examples, and the [technical foundations](../../reference/technical-foundations.md) introduces transactions, concurrency and neural calculations before their use.
 

@@ -24,7 +24,9 @@ An operating contract states what information is required, what contribution is 
 
 ## Follow the included implementation
 
-gate requires baseline and candidate records with the same nonempty evaluation size and dataset hash. It compares unsafe decisions, accuracy and a chosen ten-percent cost tolerance, then requires explicit human approval. It returns reasons rather than silently changing a live version. demo constructs illustrative scores and shows how approval changes the promotion result. The dataset hash names a teaching evaluation identity; it is not proof that hidden test labels were protected or that the sample is statistically adequate.
+Suppose a candidate scored nine correct decisions out of ten and the current version scored eight. Were they tested on the same ten cases? The `gate` function first checks the number of cases and the identifier calculated for the evaluation set. Different sets would make this a poor comparison.
+
+Next, read the reasons a release can be held. A higher unsafe count, lower accuracy or a cost more than ten percent above the baseline each gives the reviewer a reason to hold. Even if those checks pass, the exercise requires explicit human approval. The function returns the decision and reasons so you can inspect them. Ten fictional examples can exercise that rule. Choosing a representative pilot population is a further decision.
 
 Open `src/ai_orgdesign/labs/m20.py` and follow each call into its supporting function. Ordinary Python functions receive values and return values; a class groups state and operations; a context manager controls a resource's lifetime. The [programming reference](../../reference/python-patterns.md) explains these patterns with small examples, and the [technical foundations](../../reference/technical-foundations.md) introduces transactions, concurrency and neural calculations before their use.
 

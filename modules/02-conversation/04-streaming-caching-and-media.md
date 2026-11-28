@@ -36,7 +36,7 @@ def accumulate(deltas):
 assert list(accumulate(["Order", " O-17"])) == ["Order", "Order O-17"]
 ```
 
-The generator preserves `text` between iterations. If an interface appends these prefixes instead of replacing its display, it produces duplicated language. The bug is a contract mismatch. It is not evidence that the model repeated itself.
+The first update displays “Order”. The second supplies “Order O-17”, which already contains the first word. What happens if the screen adds that whole update to the end? You see “OrderOrder O-17”. The function remembers the text between updates and sends the whole answer so far. The screen therefore needs to replace what it shows each time. You can diagnose the duplicate by inspecting the two updates before changing the model.
 
 Measure **time to first visible text** separately from **time to complete answer**. Streaming can improve the former without improving the latter. Do not enable a “send to customer” action merely because a plausible prefix is visible.
 

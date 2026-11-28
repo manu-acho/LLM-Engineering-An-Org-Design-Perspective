@@ -48,7 +48,7 @@ SQLite is a database stored in a local file. A task board can represent goals an
 
 A database can coordinate access to records, but individual statements still need the right conditions. An unconditional update to `in_progress` records a claim without necessarily preventing another worker from claiming the same task. A stronger claim operation can update only a still-pending record and check whether it succeeded.
 
-A **transaction** groups database work under defined consistency rules. It can protect a state transition without guaranteeing that an external file write or remote message happened exactly once. Those effects may sit outside the transaction.
+Suppose a reviewer returns a case for more evidence. Harbour wants the new case status and the record of the decision to be saved together. If the database fails halfway through, saving only one would leave the next reviewer guessing. A **transaction** lets the database commit the grouped changes together or undo them together. An email sent outside the database is a separate action. To find out whether the adviser received it, you need evidence from the sending system.
 
 ## Agent-to-agent communication
 

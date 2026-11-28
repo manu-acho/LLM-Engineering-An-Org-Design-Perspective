@@ -30,7 +30,7 @@ A causal language model predicts a next token from an earlier prefix. During sup
 
 For input `[1, 2, 3, 4]` and labels `[-100, -100, 3, 4]`, the usual causal model loss shifts predictions and labels internally. The score after reading tokens 1 and 2 is assessed against target 3. The next prediction is assessed against 4. The prompt is visible even though its positions are not graded as completion targets.
 
-An attention mask does something different: it identifies real versus padded input positions. A completion mask identifies supervision positions. A causal mask prevents use of future positions. Keeping these distinct prevents a well-formed batch from quietly training the wrong objective.
+Imagine training on a short question followed by an answer. The model needs to read the question, and you want to grade its prediction of the answer. Three rules matter here. If blank positions were added to make all the examples the same length, a **padding attention mask** identifies which positions contain real input. A **causal mask** keeps each prediction from looking ahead at the answer it is supposed to predict. A **completion mask** selects which predictions count towards the training score. That is how the question can remain visible while only the answer is graded.
 
 ## From probability to loss
 

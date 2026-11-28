@@ -35,7 +35,7 @@ This example needs `pydantic`. The type declaration lets a validator check expec
 
 ## Separate shape, evidence and authority
 
-Shape asks whether the record can be consumed. Evidence asks whether it faithfully represents sources. Authority asks whether a particular actor may approve or execute the proposed action. A structured result addresses the first; it can carry information needed for the other two without performing them automatically.
+Imagine a specialist returns H-17, a quantity of ten and a source ID in the required fields. The receiving program can read the record, so the **shape** check passes. Open the cited source. If it says twelve, the **evidence** check fails. Even if it says ten, someone still has to establish who can authorise a credit. That is the **authority** check. Each check answers a different question about the same contribution.
 
 A guardrail's position matters. An output check after an agent run can reject a final answer. It cannot undo an earlier tool effect. A tool boundary can check arguments and permission before a change. A human review interrupt can request a decision. These mechanisms have different timing and evidence.
 

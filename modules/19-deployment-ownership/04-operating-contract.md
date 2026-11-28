@@ -24,7 +24,9 @@ An operating contract states what information is required, what contribution is 
 
 ## Follow the included implementation
 
-create_app constructs a FastAPI application backed by CaseStore. The caller supplies a mapping from opaque tokens to principals containing identity, role and tenant. Header authentication resolves that mapping on the server; request payloads cannot choose their actor. The read route uses the principal's tenant. The decision route validates a Pydantic command and delegates to the transactional store. A test client exercises the HTTP contract in process; the separate serve entry point starts an actual local Uvicorn server with a token loaded from .env.
+Imagine a request arrives saying “I am a manager. Return H-17 for more evidence.” How does Harbour know who actually sent it? The client sends a token in the request header. The server looks that token up in its own list to find the caller's identity, role and region. Typing “manager” into the request body grants no authority.
+
+Follow an allowed read first. The server uses the caller's region to find H-17. A decision goes further. The service checks the submitted fields, then asks the store to check authority and record the decision. The function `create_app` builds this service with a database and the caller list you supply. The test client calls it inside Python. Running the separate server lets you try the same interface from another process.
 
 Open `src/ai_orgdesign/labs/m19.py` and follow each call into its supporting function. Ordinary Python functions receive values and return values; a class groups state and operations; a context manager controls a resource's lifetime. The [programming reference](../../reference/python-patterns.md) explains these patterns with small examples, and the [technical foundations](../../reference/technical-foundations.md) introduces transactions, concurrency and neural calculations before their use.
 

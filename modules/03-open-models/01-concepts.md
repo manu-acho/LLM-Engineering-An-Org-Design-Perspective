@@ -36,7 +36,7 @@ A **runtime** executes the model's operations. Libraries such as Transformers pr
 
 A CPU is a general-purpose processor. A GPU is designed to perform many suitable numerical operations in parallel. Some model computations benefit greatly from GPUs, but a particular model must still fit the available memory and use supported software.
 
-A **tensor** is a numerical array with dimensions. A single list of token IDs might have 20 positions. A batch of three equally sized sequences can be represented with dimensions `[3, 20]`. A dimension says how the values are arranged; it is not another name for a token.
+Suppose three advisers each enter a message containing twenty tokens. Write the token numbers for each message on its own row. You now have three rows and twenty positions per row. Python libraries describe that arrangement as a **shape** of `[3, 20]`. The collection of numbers arranged this way is a **tensor**. If you add a fourth message of the same length, which number in the shape changes?
 
 Sequences often have different lengths. **Padding** adds placeholder positions so they can be processed in a rectangular batch. An **attention mask** marks which positions are genuine input and which are padding. The mask prevents the placeholder from being treated like ordinary task evidence in the relevant operations.
 

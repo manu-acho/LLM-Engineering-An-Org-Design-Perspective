@@ -20,7 +20,7 @@ Define what interoperability requires beyond two outputs being valid JSON.
 
 **Fictional case.** Harbour's regional teams use different agent runtimes. Each can return JSON and write to a common task board. One team marks `done` when a draft exists; another uses it when a reviewer accepts the result. The board appears integrated while its central status has two meanings.
 
-A common schema is useful for syntactic coordination. Agreeing what `done` means is semantic work. Deciding who carries rework cost and who may reject a contribution can involve conflicting interests. Carlile's syntactic, semantic and pragmatic boundaries help distinguish these tasks.
+Two teams can both send a field called `done`. That agreement lets each program read the other's message. Carlile calls this kind of boundary **syntactic**. Now ask what event sets the field. If one team uses it when a draft is written and the other when a reviewer accepts it, they still face a **semantic** boundary, a difference in meaning. Even after agreeing on the meaning they may disagree over who must redo rejected work. That is a **pragmatic** boundary because the choice changes the work each team carries.
 
 ## Complete an acceptance contract
 

@@ -24,7 +24,7 @@ The organisational opportunity is reuse: a maintained interface can serve severa
 
 ## Host, client and server
 
-An MCP **host** is the AI application managing the interaction. A **client** handles communication with a particular server. A **server** exposes capabilities such as tools or resources. The model may propose using a capability, but the surrounding runtime and service perform the actual operation.
+An adviser opens the Harbour assistant and asks for H-17. The assistant manages the conversation. A connection inside it sends the lookup request to a separate program that can read the record. In MCP, those three jobs have names. The assistant is the **host**, the part handling the connection is the **client**, and the program offering the lookup is the **server**. If the lookup fails, you can now ask a more precise question. Did the client reach the server, and did the server permit this read?
 
 In a case lookup, the host is the assistant application. Its client asks a server what operations are available. The server describes a lookup and, when a permitted request arrives, returns the record. This shows the purpose of the connection. It does not give the assistant a right to see another region or grant a credit.
 

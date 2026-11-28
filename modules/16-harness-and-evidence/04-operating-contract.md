@@ -24,7 +24,9 @@ An operating contract states what information is required, what contribution is 
 
 ## Follow the included implementation
 
-harness wraps the bounded loop from Module 9. It hashes a fixed instruction string, measures elapsed time with perf_counter, counts recorded tool calls and preserves the stop reason. It explicitly leaves provider_usage as None because the scripted planner makes no model request. estimate_cost multiplies token counts by assumed prices per million tokens and rejects negative inputs. The resulting number is illustrative arithmetic, not billed cost.
+Suppose the investigation stopped without producing a brief. Did it run out of chances to call a tool, or did the planner finish? The `harness` runs the investigation and records its stop reason, the number of tool calls and how long it took. It also records an identifier calculated from the instructions so you can tell which wording ran. The planner in this example is scripted, so there is no provider usage to report.
+
+To estimate what a live run might cost, the separate `estimate_cost` function needs counts and prices. At one currency unit per million input tokens, 1,000 input tokens would cost 0.001. Output tokens are priced separately and then added. The result is an estimate under the prices you supplied.
 
 Open `src/ai_orgdesign/labs/m16.py` and follow each call into its supporting function. Ordinary Python functions receive values and return values; a class groups state and operations; a context manager controls a resource's lifetime. The [programming reference](../../reference/python-patterns.md) explains these patterns with small examples, and the [technical foundations](../../reference/technical-foundations.md) introduces transactions, concurrency and neural calculations before their use.
 

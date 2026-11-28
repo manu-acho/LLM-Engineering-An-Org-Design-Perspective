@@ -46,7 +46,7 @@ A specialist model deployed across several clients may carry the first client's 
 
 ## Specialisation is consequential through a changing arrangement
 
-A pinned adapter, a category vocabulary and an override button are inspectable technical properties. Their relation to useful action depends on who uses them, which task they face and how revisions become legitimate. A specialised model is not the whole arrangement.
+Suppose a reviewer spots a damaged shipment filed under “quantity”. Can they correct this case? Can someone change how future cases are classified? An override button may allow the first action. The second also needs an owner for the permitted categories, a decision about the change and a way to tell which adapter version is in use. Pinning the adapter fixes its version so colleagues can investigate the same behaviour.
 
 For a case worker, an override may make a legitimate exception possible. For a process owner, accumulated override reasons may support identifying an obsolete category. Those possibilities require usable reasons, review capacity and a path to change the deployed rules. An unused override log actualises neither merely by existing.
 

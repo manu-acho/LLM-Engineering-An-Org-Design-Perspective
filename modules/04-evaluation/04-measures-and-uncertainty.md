@@ -57,7 +57,7 @@ def counts(actual, predicted):
     }
 ```
 
-The length check prevents `zip` from silently ignoring unmatched cases. Explicit Boolean labels prevent an error string from being interpreted as a positive label merely because non-empty strings are truthy in Python. Invalid outputs should have their own status before metric calculation.
+Imagine that you have three reviewed cases but only two predictions. Which prediction will be compared with the third case? Python's `zip` stops when the shorter list ends. Without the length check, the third case would disappear from the calculation. There is a second check on the values themselves. In Python, a nonempty string such as “error” counts as true in a simple yes-or-no test. Requiring an actual `True` or `False` keeps a failed prediction from being counted as a review flag. Record the failure so it remains visible in the evaluation.
 
 ## Compare systems on the same cases
 
